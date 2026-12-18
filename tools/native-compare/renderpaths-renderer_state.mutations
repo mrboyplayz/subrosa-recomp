@@ -1,0 +1,12 @@
+leave depth testing off after the reset
+    glEnable(GL_CULL_FACE);
+    glEnable(GL_DEPTH_TEST);
+}
+----
+    glEnable(GL_CULL_FACE);
+}
+====
+switch the back and front stencil operations
+glStencilOpSeparate(GL_BACK, back_ops[0], back_ops[1], back_ops[2]);
+----
+glStencilOpSeparate(GL_BACK, front_ops[0], front_ops[1], front_ops[2]);

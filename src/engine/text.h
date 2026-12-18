@@ -45,6 +45,7 @@ static inline const uint8_t *text_font_bytes(int font)
    arguments. Stops before a directive once capacity characters are written
    (a directive may still run past it). Returns the length written.
    0x14006E530 */
+char *text_format_buffer(char *out, const char *format, const uint64_t *arguments);
 int text_format(char *out, const char *format, int capacity, const uint64_t *arguments);
 
 /* Width of text in a font at a size: the sum of its characters' advances,

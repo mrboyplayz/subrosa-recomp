@@ -346,3 +346,10 @@ void text_draw_variadic(const char *format, float x, float y, float size, int fl
     __builtin_ms_va_end(list);
 #endif
 }
+
+/* 0x14007C920 */
+char *text_format_buffer(char *out, const char *format, const uint64_t *arguments)
+{
+    text_format(out, format, 1024, arguments);
+    return out;
+}

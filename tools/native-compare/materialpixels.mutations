@@ -1,0 +1,9 @@
+Wrong grain
+1.75f + 167.0f
+----
+1.75f + 157.0f
+====
+Shrink disk
+distance_squared < 2304 ? 192 : 0
+----
+distance_squared < 1024 ? 192 : 0

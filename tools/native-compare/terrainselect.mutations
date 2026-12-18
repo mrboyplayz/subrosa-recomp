@@ -1,0 +1,31 @@
+Leave invalid entries' lifetime unchanged
+            if (entries[i].tile < 0)
+                entries[i].remaining_frames = 0;
+----
+            if (entries[i].tile == -1)
+                entries[i].remaining_frames = 0;
+====
+Age entries twice per call
+                entries[i].remaining_frames--;
+----
+                entries[i].remaining_frames -= 2;
+====
+Include tiles exactly at the cutoff
+        if (distance_squared >= 16777216.0f) {
+----
+        if (distance_squared > 16777216.0f) {
+====
+Select the finer LOD exactly at its cutoff
+    while (lod < TERRAIN_LOD_COUNT - 1 && distance_squared >= limits[lod])
+----
+    while (lod < TERRAIN_LOD_COUNT - 1 && distance_squared > limits[lod])
+====
+Use a full cache level when no slots remain
+            while (lod < TERRAIN_LOD_COUNT - 1 && terrain_lod_usage[lod] >= terrain_lod_capacity(lod))
+----
+            while (lod < TERRAIN_LOD_COUNT - 1 && terrain_lod_usage[lod] > terrain_lod_capacity(lod))
+====
+Select by each subdivision corner
+            float x = ((float)multiply_int(subdivision->x, 128) + tile->origin[0]) + 64.0f;
+----
+            float x = (float)multiply_int(subdivision->x, 128) + tile->origin[0];

@@ -1,4 +1,5 @@
 #include "shared_client.h"
+#include "../engine/menu_draw.h"
 #include "../engine/menu.h"
 #include "../engine/audio.h"
 #include "../engine/math3d.h"
@@ -50,149 +51,9 @@ __int64 sr_menu_begin_grid()
 //----- (0000000140070BD0) ----------------------------------------------------
 __int64            sub_140070BD0(int a1, unsigned int a2,      char *a3,      char *a4)
 {
-  __int64 record_word_offset;
-  __int64 call_result;
-  int state_word;
-  __int64 cached_call_result;
-  char *text_cursor;
-  unsigned int *state_address;
-  char input_byte;
-  int call_result_2;
-  char *literal_text;
-  __int64 table_value;
-  unsigned int *state_address_2;
-  unsigned int *state_address_3;
-  char input_byte_2;
-  unsigned int state_word_2;
-  /* Stack locals keep their original frame adjacency (see frameify.py). */
-  _Alignas(16) unsigned char sr_frame_140070BD0[1424];
-#define unused_frame_slot_0 (*(__int64 (*))(void *)(sr_frame_140070BD0 + 0)) /* [rsp+0h] */
-#define scratch_buffer (*(_BYTE (*)[36])(void *)(sr_frame_140070BD0 + 80)) /* [rsp+50h] */
-#define callee_output_word (*(char (*))(void *)(sr_frame_140070BD0 + 116)) /* [rsp+74h] */
-#define selection_code (*(int (*))(void *)(sr_frame_140070BD0 + 384)) /* [rsp+180h] */
-#define unused_written_slot (*(char (*))(void *)(sr_frame_140070BD0 + 388)) /* [rsp+184h] */
-#define unused_frame_slot_1408 (*(__int64 (*))(void *)(sr_frame_140070BD0 + 1408)) /* [rsp+580h] */
-
-  record_word_offset = 517LL * a1;
-  if ( (int)dword_140404A6C[record_word_offset + 70315979] <= 1 && a2 <= 1 )
-  {
-    crt_sprintf(&selection_code, "%s/%s", a3, a4);
-    call_result = sub_14023A198(&selection_code, (__int64)scratch_buffer);
-    state_word = 0;
-    cached_call_result = call_result;
-    g_1601E12A0 = 0;
-    if ( (_DWORD)call_result != -1 )
-    {
-      do
-      {
-        if ( state_word >= 1024 )
-          break;
-        if ( (scratch_buffer[0] & 0x10) == 0 )
-        {
-          text_cursor = &callee_output_word;
-          state_address = &dword_140404A6C[32 * (__int64)state_word + 133657102];
-          do
-          {
-            input_byte = *text_cursor++;
-            *(_BYTE *)state_address = input_byte;
-            state_address = (unsigned int *)((char *)state_address + 1);
-          }
-          while ( input_byte );
-          ++g_1601E12A0;
-        }
-        call_result_2 = sub_14023A5C4(cached_call_result, (__int64)scratch_buffer);
-        state_word = g_1601E12A0;
-      }
-      while ( call_result_2 != -1 );
-    }
-    LOBYTE(dword_140404A6C[32 * (__int64)state_word + 133657102]) = 0;
-    sub_140239CCC(cached_call_result);
-    sub_14023AE00(
-      (unsigned __int64)&g_1601E12A4,
-      (int)g_1601E12A0,
-      0x80u,
-      (int (           *)(unsigned __int64, _BYTE *))sr_text_compare_bytes_alt);
-    LOBYTE(dword_140404A6C[record_word_offset + 70315984]) = 0;
-    LOBYTE(dword_140404A6C[record_word_offset + 70316240]) = 0;
-    *(_QWORD *)&dword_140404A6C[record_word_offset + 70315982] = -1;
-  }
-  dword_140404A6C[record_word_offset + 70315979] = 3;
-  dword_140404A6C[record_word_offset + 70315980] = a2;
-  if ( a2 <= 1 )
-  {
-    literal_text = "Open File";
-    if ( a2 )
-      literal_text = "Save File";
-    dword_140404A6C[record_word_offset + 70315981] = sub_140071C20(
-                                       (unsigned __int8 *)literal_text,
-                                       (float)((renderer_canvas_width) * 0.5) - 256.0,
-                                       (float)((renderer_canvas_height) * 0.5) - 160.0,
-                                       512.0,
-                                       0x43A00000u,
-                                       1095761920,
-                                       256);
-    sub_1400707C0(
-      "Files",
-      256.0,
-      128.0,
-      256.0,
-      0x41A00000u,
-      1u,
-      &dword_140404A6C[record_word_offset + 70315982],
-      (__int64)&g_1601E12A4,
-      0x80u,
-      g_1601E12A0);
-    table_value = (int)dword_140404A6C[record_word_offset + 70315982];
-    if ( (_DWORD)table_value != dword_140404A6C[record_word_offset + 70315983] && (int)table_value >= 0 && (int)table_value < (int)g_1601E12A0 )
-    {
-      state_address_2 = &dword_140404A6C[32 * table_value + 133657102];
-      state_address_3 = &dword_140404A6C[record_word_offset + 70315984];
-      do
-      {
-        input_byte_2 = *(_BYTE *)state_address_2;
-        state_address_2 = (unsigned int *)((char *)state_address_2 + 1);
-        *(_BYTE *)state_address_3 = input_byte_2;
-        state_address_3 = (unsigned int *)((char *)state_address_3 + 1);
-      }
-      while ( input_byte_2 );
-    }
-    sub_140070200("Filename", (__int64)&dword_140404A6C[record_word_offset + 70315984], 0x100u);
-    *(unsigned int *)&menu_x = 1134690304;
-    *(unsigned int *)&menu_y = 1082130432;
-    if ( (int)g_151042894 < 16 )
-    {
-      dword_140404A6C[2 * g_151042894 + 70317963] = menu_item_width;
-      dword_140404A6C[2 * g_151042894++ + 70317964] = menu_item_height;
-    }
-    menu_item_height = 1103101952;
-    menu_item_width = 1124073472;
-    if ( a2 )
-      selection_code = 1702256979;
-    else
-      selection_code = 1852141647;
-    unused_written_slot = 0;
-    if ( (unsigned int)sr_DrawMenuButton((unsigned __int8 *)&selection_code) )
-      crt_sprintf(&dword_140404A6C[record_word_offset + 70316240], "%s", (     char *)&dword_140404A6C[record_word_offset + 70315984]);
-    g_150F610F4 = 41;
-    sr_DrawMenuButton("Cancel");
-    state_word_2 = g_151042894;
-    if ( (int)g_151042894 > 0 )
-    {
-      --g_151042894;
-      menu_item_width = dword_140404A6C[2 * (state_word_2 - 1) + 70317963];
-      menu_item_height = dword_140404A6C[2 * (state_word_2 - 1) + 70317964];
-    }
-  }
-  dword_140404A6C[record_word_offset + 70315983] = dword_140404A6C[record_word_offset + 70315982];
-  sub_140077230();
-  return 0; /* the function has no caller */
+  menu_file_dialog(a1, a2, a3, a4);
+  return 0;
 }
-#undef unused_frame_slot_0
-#undef scratch_buffer
-#undef callee_output_word
-#undef selection_code
-#undef unused_written_slot
-#undef unused_frame_slot_1408
 
 //----- (0000000140070FF0) ----------------------------------------------------
 __int64            sub_140070FF0(
@@ -531,351 +392,78 @@ __int64 sub_1400722C0()
 //----- (0000000140072760) ----------------------------------------------------
 double sub_140072760(int a1,double a2,double a3)
 {
-  float x=*(float *)&a2,y=*(float *)&a3;
-  __int64 index=122LL*a1;
-  unsigned background=1059061760,inner=0;
-  unsigned flags=a1==g_150F61180;
-  if(flags)inner=1056964608;
-  if(a1==g_150F61188){background=1063256064;inner=1056964608;}
-  if(dword_140404A6C[index+70087119]){background=1048576000;inner=0;flags|=8;}
-  if(dword_140404A6C[index+70087115]==2 && **(_DWORD **)&dword_140404A6C[index+70087215]==dword_140404A6C[index+70087217]){inner=1052770304;flags|=4;}
-  void *callback=*(void **)&dword_140404A6C[index+70087149];
-  float width=*(float *)&dword_140404A6C[index+70087127],height=*(float *)&dword_140404A6C[index+70087128];
-  if(callback){
-    ((void (*)(unsigned,unsigned,float,float,float,float,unsigned))(uintptr_t)callback)(dword_140404A6C[index+70087146],dword_140404A6C[index+70087147],x,y,width,height,flags);
-    ((void (*)(unsigned,unsigned))(uintptr_t)glBindTexture)(3553,dword_140404A6C[3592*renderer_current_font+72777086]);
-  }else{
-    sr_renderer_draw_flat_rect(sr_export_float_lane_container(sr_text_float_bits(x)),sr_export_float_lane_container(sr_text_float_bits(y)),sr_text_float_bits(width),height,0,background,background,background,1065353216);
-    sr_renderer_draw_flat_rect(sr_export_float_lane_container(sr_text_float_bits(x+2.0f)),sr_export_float_lane_container(sr_text_float_bits(y+2.0f)),sr_text_float_bits(width-4.0f),height-4.0f,0,inner,inner,inner,1065353216);
-    sr_text_draw_recovered((char *)&dword_140404A6C[index+70087151],x+width*0.5f,y+height*0.5f,*(float *)&g_150F610E8,69,1.0f,1.0f,1.0f,1.0f,NULL);
-  }
-  return 0.0; /* callers ignore the legacy export result; native returns void */
+  menu_draw_button(a1, menu_coordinate(a2), menu_coordinate(a3));
+  return 0;
 }
 
 //----- (00000001400729D0) ----------------------------------------------------
 double            sub_1400729D0(int a1, double a2, float a3)
 {
-  __int64 record_word_offset;
-  double result;
-  void (           *callback_function)(_QWORD, _QWORD);
-
-  record_word_offset = 122LL * a1;
-  result = a2;
-  if ( (unsigned int)sr_menu_push_clip(
-                       *(float *)&a2,
-                       a3,
-                       *(float *)&dword_140404A6C[record_word_offset + 70087127],
-                       *(float *)&dword_140404A6C[record_word_offset + 70087128]) )
-  {
-    callback_function = *(void (           **)(_QWORD, _QWORD))&dword_140404A6C[record_word_offset + 70087149];
-    if ( callback_function )
-      callback_function(dword_140404A6C[record_word_offset + 70087146], dword_140404A6C[record_word_offset + 70087147]);
-    sr_menu_pop_clip();
-    return sr_camera_begin_2d();
-  }
-  return result;
+  menu_draw_custom(a1, menu_coordinate(a2), a3);
+  return 0;
 }
 
 //----- (0000000140072A90) ----------------------------------------------------
 double            sub_140072A90(int a1, double a2, double a3)
 {
-  double y_2 = a3; // xmm2_8: y arrives in xmm2 (0x140072ACD movaps xmm9, xmm2); Hex-Rays had lost it
-  int selection_code;
-  float scaled_value;
-  __int64 record_word_offset;
-  unsigned int masked_bits;
-  void (           *callback_function)(_QWORD, _QWORD);
-  double result;
-  __m128i converted_vector;
-  __m128i converted_vector_2;
-  /* Stack locals keep their original frame adjacency (see frameify.py). */
-  _Alignas(16) unsigned char sr_frame_140072A90[32];
-#define red (*(int (*))(void *)(sr_frame_140072A90 + 0)) /* [rsp+28h] */
-#define green (*(int (*))(void *)(sr_frame_140072A90 + 8)) /* [rsp+30h] */
-#define blue (*(int (*))(void *)(sr_frame_140072A90 + 16)) /* [rsp+38h] */
-
-  selection_code = 1056964608;
-  scaled_value = *(float *)&y_2;
-  record_word_offset = 122LL * a1;
-  masked_bits = **(_DWORD **)&dword_140404A6C[record_word_offset + 70087223];
-  if ( a1 == g_150F61180 )
-    selection_code = 1061158912;
-  callback_function = *(void (           **)(_QWORD, _QWORD))&dword_140404A6C[record_word_offset + 70087149];
-  if ( callback_function )
-  {
-    /* 0x140072B0D..0x140072B36: the row callback also takes x (xmm2), y (xmm3), the width and height
-       ([rsp+20h], [rsp+28h]) and whether this widget has the focus ([rsp+30h], edx from 0x140072AF2);
-       the C had passed only the first two. */
-    ((void (*)(int, unsigned int, float, float, float, float, unsigned int))callback_function)(
-      dword_140404A6C[record_word_offset + 70087146],
-      masked_bits,
-      *(float *)&a2,
-      *(float *)&y_2,
-      *(float *)&dword_140404A6C[record_word_offset + 70087127],
-      *(float *)&dword_140404A6C[record_word_offset + 70087128],
-      a1 == g_150F61180);
-    return sr_camera_begin_2d();
-  }
-  else
-  {
-    blue = selection_code;
-    green = selection_code;
-    red = selection_code;
-    result = a2;
-    /* 0x140072B78: width from [rbx+rsi+188h] (0x140072B42), not the third argument */
-    sr_renderer_draw_flat_rect(a2, y_2, dword_140404A6C[record_word_offset + 70087127], *(float *)&dword_140404A6C[record_word_offset + 70087128], 0, red, green, blue, 1056964608);
-    if ( masked_bits != -1 )
-    {
-      converted_vector = _mm_cvtsi32_si128(dword_140404A6C[record_word_offset + 70087128]); /* 0x140072B8A: the height */
-      *(float *)SR_VEC_LANES(128, converted_vector, i32) = (float)(*(float *)SR_VEC_LANES(128, converted_vector, i32) * 0.5) + scaled_value;
-      sr_text_draw_recovered((char *)(*(_QWORD *)&dword_140404A6C[record_word_offset + 70087217] + (int)(masked_bits * dword_140404A6C[record_word_offset + 70087219])), (float)(*(float *)&dword_140404A6C[record_word_offset + 70087127] * 0.5) + *(float *)&a2, sr_text_bits_float((unsigned)(uintptr_t)((unsigned int *)(unsigned int)_mm_cvtsi128_si32(converted_vector))), 13.0, 69u, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, NULL) /* 0x140072BFA */;
-    }
-    converted_vector_2 = _mm_cvtsi32_si128(dword_140404A6C[record_word_offset + 70087128]); /* 0x140072C08: the height */
-    *(float *)SR_VEC_LANES(128, converted_vector_2, i32) = (float)(*(float *)SR_VEC_LANES(128, converted_vector_2, i32) * 0.5) + scaled_value;
-    sr_text_draw_recovered((char *)&dword_140404A6C[record_word_offset + 70087151], (float)(*(float *)&a2 + *(float *)&dword_140404A6C[record_word_offset + 70087127]) + 4.0, sr_text_bits_float((unsigned)(uintptr_t)((unsigned int *)(unsigned int)_mm_cvtsi128_si32(converted_vector_2))), *(float *)&dword_140404A6C[record_word_offset + 70087133], 4u, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, NULL) /* 0x140072C67 */;
-  }
-  return result;
+  menu_draw_choice(a1, menu_coordinate(a2), menu_coordinate(a3));
+  return 0;
 }
-#undef red
-#undef green
-#undef blue
 
 //----- (0000000140072CA0) ----------------------------------------------------
 double sub_140072CA0(int a1,double a2,double a3)
 {
-  float x=*(float *)&a2,y=*(float *)&a3;
-  __int64 index=122LL*a1;
-  unsigned selected=a1==g_150F61180;
-  float inner=selected?0.25f:0.0f;
-  if(dword_140404A6C[index+70087215])
-    inner=selected?1.0f:0.875f;
-  float width=*(float *)&dword_140404A6C[index+70087127];
-  float height=*(float *)&dword_140404A6C[index+70087128];
-  void *callback=*(void **)&dword_140404A6C[index+70087149];
-  if(callback){
-    ((void (*)(unsigned,unsigned,float,float,float,float,unsigned))(uintptr_t)callback)(dword_140404A6C[index+70087146],dword_140404A6C[index+70087147],x,y,width,height,selected);
-    ((void (*)(unsigned,unsigned))(uintptr_t)glBindTexture)(3553,dword_140404A6C[3592*renderer_current_font+72777086]);
-  }else{
-    sr_renderer_draw_flat_rect(sr_export_float_lane_container(sr_text_float_bits(x)),sr_export_float_lane_container(sr_text_float_bits(y)),sr_text_float_bits(width),height,0,0x3f600000,0x3f600000,0x3f600000,0x3f800000);
-    sr_renderer_draw_flat_rect(sr_export_float_lane_container(sr_text_float_bits(x+2.0f)),sr_export_float_lane_container(sr_text_float_bits(y+2.0f)),sr_text_float_bits(width-4.0f),height-4.0f,0,0,0,0,0x3f800000);
-    float side=fmaxf(height-8.0f,4.0f);
-    sr_renderer_draw_flat_rect(sr_export_float_lane_container(sr_text_float_bits(x+4.0f)),sr_export_float_lane_container(sr_text_float_bits(y+4.0f)),sr_text_float_bits(side),side,0,0x3f000000,0x3f000000,0x3f000000,0x3f800000);
-    unsigned color=sr_text_float_bits(inner);
-    sr_renderer_draw_flat_rect(sr_export_float_lane_container(sr_text_float_bits(x+6.0f)),sr_export_float_lane_container(sr_text_float_bits(y+6.0f)),sr_text_float_bits(side-4.0f),side-4.0f,0,color,color,color,0x3f800000);
-    sr_text_draw_recovered((char *)&dword_140404A6C[index+70087151],(side+width)*0.5f+x,height*0.5f+y,*(float *)&g_150F610E8,69,1.0f,1.0f,1.0f,1.0f,NULL);
-  }
-  return 0.0; /* legacy result ignored; native routine returns void */
+  menu_draw_toggle(a1, menu_coordinate(a2), menu_coordinate(a3));
+  return 0;
 }
 
 //----- (0000000140072F90) ----------------------------------------------------
 __int64 sub_140072F90(int a1,double a2,double a3)
 {
-  __int64 index=122LL*a1;
-  float x=*(float *)&a2,y=*(float *)&a3;
-  float width=*(float *)&dword_140404A6C[index+70087127],height=*(float *)&dword_140404A6C[index+70087128],size=*(float *)&dword_140404A6C[index+70087133];
-  unsigned background=dword_140404A6C[index+70087116]?0x3ee00000:a1==g_150F61180?0x3ea00000:0x3e400000;
-  sr_renderer_draw_flat_rect(a2,a3,sr_text_float_bits(width),height,0,background,background,background,0x3f000000);
-  float middle=height*0.5f+y;
-  sr_text_draw_recovered((char *)&dword_140404A6C[index+70087151],x+width+4.0f,middle,size,68,1.0f,1.0f,1.0f,1.0f,NULL);
-  unsigned focused=a1==g_150F61174;
-  char *value=focused?(char *)&g_151042A40:*(char **)&dword_140404A6C[index+70087215];
-  if(dword_140404A6C[index+70087124]){
-    char masked[512];size_t n=strlen(value);if(n>31)n=31;memset(masked,'*',n);masked[n]=0;
-    sr_text_draw_recovered(masked,x,middle,size,68,1.0f,1.0f,1.0f,1.0f,NULL);
-  }else if(!focused&&dword_140404A6C[index+70087115]==4){
-    double formatted=(double)**(float **)&dword_140404A6C[index+70087217];uint64 arguments[1];memcpy(arguments,&formatted,8);
-    sr_text_draw_recovered("/f",x,middle,size,4,1.0f,1.0f,1.0f,1.0f,arguments);
-  }else if(!focused&&dword_140404A6C[index+70087115]==5){
-    uint64 arguments[1]={**(unsigned **)&dword_140404A6C[index+70087217]};
-    sr_text_draw_recovered("/i",x,middle,size,4,1.0f,1.0f,1.0f,1.0f,arguments);
-  }else sr_text_draw_recovered(value,x,middle,size,68,1.0f,1.0f,1.0f,1.0f,NULL);
-  if(focused){
-    float cursor=sr_menu_text_prefix_width(a1,(int)g_151042A34)+x;
-    sr_renderer_draw_flat_rect(sr_export_float_lane_container(sr_text_float_bits(cursor)),sr_export_float_lane_container(sr_text_float_bits(middle+size*0.25f)),sr_text_float_bits(size*0.5f),4.0f,0,0x3f800000,0x3f800000,0x3f800000,0x3f000000);
-    int first=(int)g_151042A34,last=(int)g_151042A30;
-    if(first!=last){
-      if(first>last){int temporary=first;first=last;last=temporary;}
-      float start=sr_menu_text_prefix_width(a1,first),span=sr_menu_text_prefix_width(a1,last)-start;
-      sr_renderer_draw_flat_rect(sr_export_float_lane_container(sr_text_float_bits(x+start)),a3,sr_text_float_bits(span),height,0,0x3f800000,0x3f800000,0x3f800000,0x3e800000);
-    }
-  }
-  return 0; /* legacy result ignored; native routine returns void */
+  menu_draw_edit(a1, menu_coordinate(a2), menu_coordinate(a3));
+  return 0;
 }
 
 //----- (0000000140073430) ----------------------------------------------------
 double sub_140073430(int a1,double a2,double a3)
 {
-  __int64 index=122LL*a1;
-  unsigned kind=dword_140404A6C[index+70087115],selected=a1==g_150F61180;
-  float x=*(float *)&a2,y=*(float *)&a3;
-  float width=*(float *)&dword_140404A6C[index+70087127],height=*(float *)&dword_140404A6C[index+70087128];
-  void *callback=*(void **)&dword_140404A6C[index+70087149];
-  if((kind&0xfffffffdu)==0)return sub_140072760(a1,a2,a3);
-  if(kind==1)return sub_1400742F0(a1,a2,a3);
-  if(kind-3u<=2u){sub_140072F90(a1,a2,a3);return 0.0;}
-  switch(kind){
-    case 6:
-      if(sr_menu_push_clip(x,y,width,height)){
-        if(callback)((void (*)(unsigned,unsigned,float,float,float,float,unsigned))(uintptr_t)callback)(dword_140404A6C[index+70087146],dword_140404A6C[index+70087147],x,y,width,height,0);
-        sr_menu_pop_clip();sr_camera_begin_2d();
-      }break;
-    case 7:{
-      unsigned color=selected||dword_140404A6C[index+70087116]?0x3ec00000:0x3e800000;
-      sr_renderer_draw_flat_rect(a2,a3,sr_text_float_bits(width),height,0,color,color,color,0x3f800000);
-      float low=*(float *)&dword_140404A6C[index+70087220],high=*(float *)&dword_140404A6C[index+70087221];
-      float knob=*(float *)&dword_140404A6C[index+70087219],value=**(float **)&dword_140404A6C[index+70087217];
-      float at=((value-low)*(height-knob))/(high-low)+y;
-      sr_renderer_draw_flat_rect(a2,sr_export_float_lane_container(sr_text_float_bits(at)),sr_text_float_bits(width),knob,0,0x3f000000,0x3f000000,0x3f000000,0x3f800000);
-      break;}
-    case 8:return sub_140073860(a1,a2,a3);
-    case 10:{
-      int value=**(int **)&dword_140404A6C[index+70087223];
-      if(callback){
-        ((void (*)(unsigned,unsigned,float,float,float,float,unsigned))(uintptr_t)callback)(dword_140404A6C[index+70087146],(unsigned)value,x,y,width,height,selected);
-        sr_camera_begin_2d();
-      }else{
-        unsigned color=selected?0x3f400000:0x3f000000;
-        sr_renderer_draw_flat_rect(a2,a3,sr_text_float_bits(width),height,0,color,color,color,0x3f000000);
-        if(value!=-1)sr_text_draw_recovered((char *)(*(uintptr_t *)&dword_140404A6C[index+70087217]+(int)((unsigned)value*dword_140404A6C[index+70087219])),width*0.5f+x,height*0.5f+y,13.0f,69,1.0f,1.0f,1.0f,1.0f,NULL);
-        sr_text_draw_recovered((char *)&dword_140404A6C[index+70087151],x+width+4.0f,height*0.5f+y,*(float *)&dword_140404A6C[index+70087133],4,1.0f,1.0f,1.0f,1.0f,NULL);
-      }break;}
-    case 11:return sub_140074040(a1,a2,a3);
-    case 12:return sub_140073D90(a1,a2,a3);
-    case 13:return sub_140072CA0(a1,a2,a3);
-  }
-  return 0.0; /* legacy result ignored; native dispatch returns void */
+  menu_draw_widget(a1, menu_coordinate(a2), menu_coordinate(a3));
+  return 0;
 }
 
 //----- (0000000140073860) ----------------------------------------------------
 double sub_140073860(int a1,double a2,double a3)
 {
-  __int64 index=122LL*a1;float x=*(float *)&a2,y=*(float *)&a3;
-  float width=*(float *)&dword_140404A6C[index+70087127],height=*(float *)&dword_140404A6C[index+70087128];
-  if(sr_menu_push_clip(x,y,width,height)){
-    sr_renderer_draw_flat_rect(a2,a3,sr_text_float_bits(width),height,0,0x3e000000,0x3e000000,0x3e000000,0x3f000000);
-    float gap=*(float *)&dword_140404A6C[index+70087230];
-    float cell_width=*(float *)&dword_140404A6C[index+70087228],cell_height=*(float *)&dword_140404A6C[index+70087229];
-    float cx=gap*0.5f+x,cy=(gap*0.5f+y)-*(float *)&dword_140404A6C[index+70087232];int column=0;
-    for(int item=0;item<(int)dword_140404A6C[index+70087220];item++){
-      void *callback=*(void **)&dword_140404A6C[index+70087149];
-      if(callback){
-        unsigned flags=(dword_140404A6C[index+70087223]==item?1:0)|(dword_140404A6C[index+70087222]==item?4:0);
-        ((void (*)(unsigned,unsigned,float,float,float,float,unsigned))(uintptr_t)callback)(dword_140404A6C[index+70087146],item,cx,cy,cell_width,cell_height,flags);
-      }else{
-        if(dword_140404A6C[index+70087222]==item || dword_140404A6C[index+70087223]==item){
-          unsigned color=dword_140404A6C[index+70087222]==item?0x3f400000:0x3f200000;
-          sr_renderer_draw_flat_rect(sr_export_float_lane_container(sr_text_float_bits(cx)),sr_export_float_lane_container(sr_text_float_bits(cy)),sr_text_float_bits(cell_width),cell_height,0,color,color,color,0x3f000000);
-        }
-        sr_text_draw_recovered((char *)(*(uintptr_t *)&dword_140404A6C[index+70087217]+(int)((unsigned)item*dword_140404A6C[index+70087219])),cx+4.0f,cy+3.5f,13.0f,0,1.0f,1.0f,1.0f,1.0f,NULL);
-      }
-      if(++column<(int)dword_140404A6C[index+70087227])cx+=cell_width+gap;
-      else{column=0;cx=gap*0.5f+x;cy+=gap+cell_height;}
-    }
-    int depth=(int)g_15104270C;
-    if(depth<=0 || --depth<=0){if(g_15104270C>0)g_15104270C=depth;((void (*)(unsigned))(uintptr_t)*(uint64 *)&glDisable)(3089);}
-    else{
-      g_15104270C=depth;__int64 i=4LL*depth;
-      *(unsigned int *)&g_151042A1C=dword_140404A6C[i+70317861];*(unsigned int *)&g_151042A20=dword_140404A6C[i+70317862];
-      g_151042A24=dword_140404A6C[i+70317863];g_151042A28=dword_140404A6C[i+70317864];
-      sr_camera_set_scissor(g_151042A1C,g_151042A20,*(float *)&g_151042A24,*(float *)&g_151042A28);
-    }
-    sr_camera_begin_2d();
-  }
-  return 0.0; /* legacy result ignored; native returns void */
+  menu_draw_grid(a1, menu_coordinate(a2), menu_coordinate(a3));
+  return 0;
 }
 
 //----- (0000000140073C40) ----------------------------------------------------
 __int64            sub_140073C40(int a1, double a2, double a3)
 {
-  double y_2 = a3; // xmm2_8: y arrives in xmm2 (0x140073C6C movaps xmm7, xmm2); Hex-Rays had lost it
-  int red;
-  __int64 record_word_offset;
-  float height_2;
-  double y_3;
-  __int64 unused_local;
-
-  red = 1048576000;
-  if ( a1 == g_150F61180 || dword_140404A6C[122 * a1 + 70087116] )
-    red = 1052770304;
-  record_word_offset = 122LL * a1;
-  /* 0x140073CDF: width from [rbx+rsi+188h] (0x140073CD6), not the third argument */
-  sr_renderer_draw_flat_rect(a2, y_2, dword_140404A6C[record_word_offset + 70087127], *(float *)&dword_140404A6C[record_word_offset + 70087128], 0, red, red, red, 1065353216);
-  height_2 = *(float *)&dword_140404A6C[record_word_offset + 70087219];
-  *(_QWORD *)&y_3 = **(unsigned int **)&dword_140404A6C[record_word_offset + 70087217];
-  *(float *)&y_3 = (float)((float)((float)(*(float *)&y_3 - *(float *)&dword_140404A6C[record_word_offset + 70087220])
-                                * (float)(*(float *)&dword_140404A6C[record_word_offset + 70087128] - height_2))
-                        / (float)(*(float *)&dword_140404A6C[record_word_offset + 70087221] - *(float *)&dword_140404A6C[record_word_offset + 70087220]))
-                + *(float *)&y_2;
-  return sr_renderer_draw_flat_rect(a2, y_3, 0x41800000 /* native XMM2 width 16.0f */, height_2, 0, 1056964608, 1056964608, 1056964608, 1065353216);
+  menu_draw_scroll(a1, menu_coordinate(a2), menu_coordinate(a3));
+  return 0;
 }
 
 //----- (0000000140073D90) ----------------------------------------------------
 double sub_140073D90(int a1,double a2,double a3)
 {
-  float x=*(float *)&a2,y=*(float *)&a3;
-  __int64 index=122LL*a1;
-  float width=*(float *)&dword_140404A6C[index+70087127],height=*(float *)&dword_140404A6C[index+70087128];
-  unsigned color=a1==g_150F61180||dword_140404A6C[index+70087116]?70087099:70087095;
-  sr_renderer_draw_flat_rect(sr_export_float_lane_container(sr_text_float_bits(x)),sr_export_float_lane_container(sr_text_float_bits(y)),sr_text_float_bits(width),height,0,dword_140404A6C[color],dword_140404A6C[color+1],dword_140404A6C[color+2],dword_140404A6C[color+3]);
-  float knob=*(float *)&dword_140404A6C[index+70087220];
-  float low=*(float *)&dword_140404A6C[index+70087217],high=*(float *)&dword_140404A6C[index+70087218];
-  float value=**(float **)&dword_140404A6C[index+70087215];
-  /* MAXSS/MINSS return their second operand for unordered inputs. */
-  float clamped=value>low?value:low;clamped=clamped<high?clamped:high;
-  float at=((clamped-low)*(width-knob))/(high-low)+x;
-  double formatted=(double)value;uint64 arguments[1];memcpy(arguments,&formatted,8);
-  sr_renderer_draw_flat_rect(sr_export_float_lane_container(sr_text_float_bits(at)),sr_export_float_lane_container(sr_text_float_bits(y+4.0f)),sr_text_float_bits(knob),height-8.0f,0,0x3f000000,0x3f000000,0x3f000000,0x3f800000);
-  sr_text_draw_recovered("/f",width*0.5f+x,height*0.5f+y,*(float *)&dword_140404A6C[index+70087133],5,1.0f,1.0f,1.0f,1.0f,arguments);
-  sr_text_draw_recovered((char *)&dword_140404A6C[index+70087151],x+width+4.0f,height*0.5f+y,*(float *)&dword_140404A6C[index+70087133],4,1.0f,1.0f,1.0f,1.0f,NULL);
-  return 0.0; /* legacy result ignored; native draw returns void */
+  menu_draw_float_slider(a1, menu_coordinate(a2), menu_coordinate(a3));
+  return 0;
 }
 
 //----- (0000000140074040) ----------------------------------------------------
 double sub_140074040(int a1,double a2,double a3)
 {
-  float x=*(float *)&a2,y=*(float *)&a3;
-  __int64 index=122LL*a1;
-  float width=*(float *)&dword_140404A6C[index+70087127],height=*(float *)&dword_140404A6C[index+70087128];
-  unsigned color=a1==g_150F61180||dword_140404A6C[index+70087116]?70087099:70087095;
-  sr_renderer_draw_flat_rect(sr_export_float_lane_container(sr_text_float_bits(x)),sr_export_float_lane_container(sr_text_float_bits(y)),sr_text_float_bits(width),height,0,dword_140404A6C[color],dword_140404A6C[color+1],dword_140404A6C[color+2],dword_140404A6C[color+3]);
-  float knob=*(float *)&dword_140404A6C[index+70087220];
-  int low=(int)dword_140404A6C[index+70087217],high=(int)dword_140404A6C[index+70087218];
-  int value=**(int **)&dword_140404A6C[index+70087215];
-  int clamped=value<low?low:value;clamped=clamped>high?high:clamped;
-  float at=((float)(int)((unsigned)clamped-(unsigned)low)*(width-knob))/(float)(int)((unsigned)high-(unsigned)low)+x;
-  uint64 arguments[1]={(unsigned)value};
-  sr_renderer_draw_flat_rect(sr_export_float_lane_container(sr_text_float_bits(at)),sr_export_float_lane_container(sr_text_float_bits(y+4.0f)),sr_text_float_bits(knob),height-8.0f,0,0x3f000000,0x3f000000,0x3f000000,0x3f800000);
-  sr_text_draw_recovered("/i",width*0.5f+x,height*0.5f+y,*(float *)&dword_140404A6C[index+70087133],5,1.0f,1.0f,1.0f,1.0f,arguments);
-  sr_text_draw_recovered((char *)&dword_140404A6C[index+70087151],x+width+4.0f,height*0.5f+y,*(float *)&dword_140404A6C[index+70087133],4,1.0f,1.0f,1.0f,1.0f,NULL);
-  return 0.0; /* legacy result ignored; native draw returns void */
+  menu_draw_integer_slider(a1, menu_coordinate(a2), menu_coordinate(a3));
+  return 0;
 }
 
 //----- (00000001400742F0) ----------------------------------------------------
 double sub_1400742F0(int a1,double a2,double a3)
 {
-  float x=*(float *)&a2,y=*(float *)&a3;
-  __int64 index=122LL*a1;
-  unsigned selected=a1==g_150F61180;
-  float inner=selected?0.25f:0.0f;
-  unsigned bits=dword_140404A6C[index+70087217];
-  if((bits & **(unsigned **)&dword_140404A6C[index+70087215])==bits)
-    inner=selected?1.0f:0.875f;
-  float width=*(float *)&dword_140404A6C[index+70087127];
-  float height=*(float *)&dword_140404A6C[index+70087128];
-  void *callback=*(void **)&dword_140404A6C[index+70087149];
-  if(callback){
-    ((void (*)(unsigned,unsigned,float,float,float,float,unsigned))(uintptr_t)callback)(dword_140404A6C[index+70087146],dword_140404A6C[index+70087147],x,y,width,height,selected);
-    ((void (*)(unsigned,unsigned))(uintptr_t)glBindTexture)(3553,dword_140404A6C[3592*renderer_current_font+72777086]);
-  }else{
-    sr_renderer_draw_flat_rect(sr_export_float_lane_container(sr_text_float_bits(x)),sr_export_float_lane_container(sr_text_float_bits(y)),sr_text_float_bits(width),height,0,0x3f600000,0x3f600000,0x3f600000,0x3f800000);
-    sr_renderer_draw_flat_rect(sr_export_float_lane_container(sr_text_float_bits(x+2.0f)),sr_export_float_lane_container(sr_text_float_bits(y+2.0f)),sr_text_float_bits(width-4.0f),height-4.0f,0,0,0,0,0x3f800000);
-    float side=fmaxf(height-8.0f,4.0f);
-    sr_renderer_draw_flat_rect(sr_export_float_lane_container(sr_text_float_bits(x+4.0f)),sr_export_float_lane_container(sr_text_float_bits(y+4.0f)),sr_text_float_bits(side),side,0,0x3f000000,0x3f000000,0x3f000000,0x3f800000);
-    unsigned color=sr_text_float_bits(inner);
-    sr_renderer_draw_flat_rect(sr_export_float_lane_container(sr_text_float_bits(x+6.0f)),sr_export_float_lane_container(sr_text_float_bits(y+6.0f)),sr_text_float_bits(side-4.0f),side-4.0f,0,color,color,color,0x3f800000);
-    sr_text_draw_recovered((char *)&dword_140404A6C[index+70087151],(side+width)*0.5f+x,height*0.5f+y,*(float *)&g_150F610E8,69,1.0f,1.0f,1.0f,1.0f,NULL);
-  }
-  return 0.0; /* legacy result ignored; native routine returns void */
+  menu_draw_mask(a1, menu_coordinate(a2), menu_coordinate(a3));
+  return 0;
 }
 
 //----- (0000000140075A40) ----------------------------------------------------

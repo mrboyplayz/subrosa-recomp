@@ -1,0 +1,89 @@
+tile block uses the wrong tile
+        int cell = add_int(first_tile, i);
+----
+        int cell = add_int(first_tile, i + 1);
+====
+tile block wraps the cell differently
+        int cell = add_int(first_tile, i);
+        float top = (float)(cell >> 4) * 0.0625f;
+----
+        int cell = add_int(first_tile, i);
+        float top = (float)(cell / 16) * 0.0625f;
+====
+tile block takes the other zig-zag branch
+        if ((i & ~2) != 0) {
+----
+        if ((i & 2) != 0) {
+====
+atlas text drops the pen advance
+            pen += size;
+----
+            pen += 1.0f;
+====
+atlas text maps uppercase as lowercase
+        cell = c - 52;
+----
+        cell = c - 65;
+====
+atlas text loses its character cap
+    const char *p = text;
+    float pen = 0.0f;
+    (void)unused;
+
+    begin_quads();
+    if (*p != '\0') {
+        do {
+            if (p - text >= 1000)
+----
+    const char *p = text;
+    float pen = 0.0f;
+    (void)unused;
+
+    begin_quads();
+    if (*p != '\0') {
+        do {
+            if (p - text >= 1001)
+====
+layered text advances at the wrong point
+            float right_x = glyph_advance(c, size) + glyph_x;
+----
+            float right_x = size + glyph_x;
+====
+layered text swaps its two colour keys
+            unsigned row = key >> 4;
+            unsigned column = key & 15;
+----
+            unsigned row = key & 15;
+            unsigned column = key >> 4;
+====
+layered text signs its glyph index
+            unsigned char c = (unsigned char)*p;
+----
+            signed char c = (signed char)*p;
+====
+layered text loses its fourth background vertex
+            position[0] = glyph_x;
+            renderer_batch_vertex2fv(position);
+
+            renderer_batch->color[0] = dword_1402B2550[3 * column];
+----
+            position[0] = glyph_x;
+
+            renderer_batch->color[0] = dword_1402B2550[3 * column];
+====
+layered text uses the second glyph UV pair
+            memcpy(uv, font + TEXT_FONT_TEXCOORDS + (int)c * 32, 8);
+----
+            memcpy(uv, font + TEXT_FONT_TEXCOORDS + (int)c * 32 + 8, 8);
+====
+layered text swaps the flat quad's vertical coordinates
+            position[1] = bottom_y;
+            renderer_batch_vertex2fv(position);
+            position[0] = glyph_x;
+            renderer_batch_vertex2fv(position);
+----
+            position[1] = y;
+            renderer_batch_vertex2fv(position);
+            position[0] = glyph_x;
+            renderer_batch_vertex2fv(position);
+====

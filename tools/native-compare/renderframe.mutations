@@ -1,0 +1,35 @@
+bind vertex buffer as framebuffer
+0x183E990C0ULL
+----
+0x183E9B0C0ULL
+====
+skip the smallest mip
+level < 10;
+----
+level < 9;
+====
+use the output mip for the sample
+(float)(level - 1)
+----
+(float)level
+====
+reverse the first cubemap face
+rotation + 3, half_pi); break;
+----
+rotation + 3, minus_half_pi); break;
+====
+collapse a quad edge
+                1.0f, 1.0f, 0.0f,
+----
+                1.0f, 0.0f, 0.0f,
+====
+leave depth writes disabled
+    glDepthMask(GL_TRUE);
+}
+
+#define highlight
+----
+    glDepthMask(GL_FALSE);
+}
+
+#define highlight

@@ -194,3 +194,33 @@ uint32_t menu_slider(const unsigned char *label, int32_t *value,
         menu_slider_from_x((int32_t)index, menu_mouse_x - widget->screen[0]);
     return index;
 }
+
+extern int64_t sub_140071C20(unsigned char *, float, float, float, float, int, int16_t);
+
+/* 0x14006F380. A diagnostic popup retained in the executable. */
+unsigned menu_test_popup(const unsigned char *label)
+{
+    uint32_t index = make_widget(label);
+    if (index == UINT32_MAX)
+        return 0;
+    MenuWidget *widget = finish_widget(index, 0, label);
+    if (!menu_input_blocked && menu_click && (int)index == menu_hovered_widget)
+        widget->value_word = 1;
+    if (!widget->value_word)
+        return 0;
+    int panel = sub_140071C20((unsigned char *)"Test4", 64, 64, 320, 320, 0x41500000, 768);
+    unsigned result = 0;
+    if (menu_button((const unsigned char *)"ADD 10")) {
+        result = 10;
+        widget->value_word = 0;
+    }
+    menu_layout->y += 512;
+    if (menu_button((const unsigned char *)"ADD 11")) {
+        result = 11;
+        widget->value_word = 0;
+    }
+    menu_end_panel();
+    if (panel == -1 || panel != menu_active_parent)
+        widget->value_word = 0;
+    return result;
+}

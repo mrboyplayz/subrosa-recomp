@@ -1,0 +1,9 @@
+lower the surface-mark queue cap
+surface_mark_count < 0x4000
+----
+surface_mark_count < 0x3FFF
+====
+multiply material range offsets by two
+multiply_int(3, range->first_triangle)
+----
+multiply_int(6, range->first_triangle)

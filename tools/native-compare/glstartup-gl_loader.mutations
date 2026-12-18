@@ -1,0 +1,24 @@
+cap procedure loading below 3.3
+gl_loader_minor = 3;
+----
+gl_loader_minor = 2;
+====
+skip the ES-CM prefix
+"OpenGL ES-CM ", "OpenGL ES-CL ", "OpenGL ES "
+----
+"OpenGL ES-CL ", "OpenGL ES "
+====
+skip the leading legacy extension boundary
+(match == extensions || match[-1] == ' ') && (*after == '\0' || *after == ' ')
+----
+(*after == '\0' || *after == ' ')
+====
+skip the clip control loader
+    gl_load_clip_control(resolve);
+----
+
+====
+collect one fewer indexed extension
+index < (uint32_t)gl_extension_count;
+----
+index + 1 < (uint32_t)gl_extension_count;

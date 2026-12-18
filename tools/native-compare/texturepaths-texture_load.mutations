@@ -1,0 +1,24 @@
+load the client image upside down
+(ptrdiff_t)(height - 1 - y) * width
+----
+(ptrdiff_t)y * width
+====
+skip the caller choice to free client pixels
+texture_upload_with_mipmaps(slot, mipmaps, free_pixels);
+----
+texture_upload_with_mipmaps(slot, mipmaps, 0);
+====
+change the fallback material colors
+{{255, 64, 128}, {32, 192, 0}}
+----
+{{255, 128, 64}, {32, 192, 0}}
+====
+lower the anisotropy setting
+GL_TEXTURE_MAX_ANISOTROPY, 16.0f
+----
+GL_TEXTURE_MAX_ANISOTROPY, 8.0f
+====
+swap the material directory
+"texturematerial", material->name
+----
+"texture", material->name

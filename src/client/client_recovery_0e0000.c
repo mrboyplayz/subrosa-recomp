@@ -1,4 +1,10 @@
 #include "shared_client.h"
+#include "../engine/world_images.h"
+#include "../engine/menu_servers.h"
+#include "../engine/client_bootstrap.h"
+#include "../engine/menu_screens.h"
+#include "../engine/render_display.h"
+#include "../engine/texture_load.h"
 #include "../engine/round_settings.h"
 
 //----- (00000001400E3960) ----------------------------------------------------
@@ -786,118 +792,15 @@ LABEL_119:
 //----- (00000001400E5EB0) ----------------------------------------------------
 __int64 sub_1400E5EB0()
 {
-  /* Stack locals keep their original frame adjacency (see frameify.py). */
-  _Alignas(16) unsigned char sr_frame_1400E5EB0[112];
-#define unused_frame_slot_0 (*(__int64 (*))(void *)(sr_frame_1400E5EB0 + 0)) /* [rsp+0h] */
-#define scratch_buffer (*(_BYTE (*)[64])(void *)(sr_frame_1400E5EB0 + 32)) /* [rsp+20h] */
-#define unused_frame_slot_96 (*(__int64 (*))(void *)(sr_frame_1400E5EB0 + 96)) /* [rsp+60h] */
-
-  g_1602E12E0 = 0;
-  crt_chdir(&g_182A7D340);
-  crt_sprintf(scratch_buffer, "client2.csk");
-  return crt_chdir(&g_182A7D140); /* 0x1400E5EF1: the result of this call is still in rax at the exit */
+  return client_reset_record_count();
 }
-#undef unused_frame_slot_0
-#undef scratch_buffer
-#undef unused_frame_slot_96
 
 //----- (00000001400E65F0) ----------------------------------------------------
 __int64 sub_1400E65F0()
 {
-  int iteration_count;
-  unsigned int *i;
-  __int64 scaled_index;
-  __int64 scaled_index_2;
-       char *state_address;
-  __int64 file_handle;
-  __int64 scaled_index_3;
-  FILE *file_handle_2;
-  __int64 allocated_buffer;
-  __int64 element_count;
-  int table_value;
-  __int64 scaled_index_4;
-  int scaled_index_5;
-  __int64 file_handle_3;
-  FILE *file_handle_4;
-  __int64 allocated_buffer_2;
-  __int64 element_count_2;
-  int table_value_2;
-  int scaled_index_6;
-  /* Stack locals keep their original frame adjacency (see frameify.py). */
-  _Alignas(16) unsigned char sr_frame_1400E65F0[608];
-#define unused_frame_slot_0 (*(__int64 (*))(void *)(sr_frame_1400E65F0 + 0)) /* [rsp+0h] */
-#define scratch_buffer (*(char (*)[512])(void *)(sr_frame_1400E65F0 + 80)) /* [rsp+50h] */
-#define unused_frame_slot_592 (*(__int64 (*))(void *)(sr_frame_1400E65F0 + 592)) /* [rsp+250h] */
-
-  iteration_count = 0;
-  if ( (int)g_1A4CFF8D4 > 0 )
-  {
-    for ( i = &g_1A4CFF8D8; ; ++i )
-    {
-      scaled_index = (int)*i;
-      scaled_index_2 = 46 * scaled_index;
-      state_address = (     char *)&dword_140404A6C[46 * scaled_index + 421784739];
-      crt_sprintf(scratch_buffer, "texture/%s.png", state_address);
-      file_handle = crt_fopen(scratch_buffer, "rb");
-      scaled_index_3 = 46 * scaled_index;
-      file_handle_2 = (FILE *)file_handle;
-      if ( file_handle )
-      {
-        sub_14020C4A8(file_handle, 0, 2u);
-        dword_140404A6C[scaled_index_3 + 421784755] = ftell_sr(file_handle_2);
-        sub_14020C4A8((__int64)file_handle_2, 0, 0);
-        allocated_buffer = sr_path_malloc((int)dword_140404A6C[scaled_index_2 + 421784755]);
-        element_count = (int)dword_140404A6C[scaled_index_2 + 421784755];
-        *(_QWORD *)&dword_140404A6C[scaled_index_2 + 421784757] = allocated_buffer;
-        fread_sr((void *)(uintptr_t)(allocated_buffer), 1, element_count, (FILE *)(uintptr_t)(file_handle_2));
-        crt_fclose((__int64)file_handle_2);
-      }
-      else
-      {
-        dword_140404A6C[scaled_index_3 + 421784755] = 0;
-      }
-      table_value = dword_140404A6C[scaled_index_2 + 421784755];
-      scaled_index_4 = 2 * scaled_index;
-      scaled_index_5 = dword_140404A6C[2 * scaled_index_4 + 283827814];
-      if ( table_value <= 0 )
-        sub_140138590(scaled_index_5, 0, 0x2901u, 0x2901u, 0x2601u, 0x2601u, 255, 64, 128, 0);
-      else
-        sub_1400EE0A0(scaled_index_5, table_value, *(_QWORD *)&dword_140404A6C[scaled_index_2 + 421784757], 1, 0x2901u, 0x2901u, 0x2601u, 0x2703u, 0);
-      glTexParameterf(3553, 34046, 16.0f /* native XMM2 */);
-      crt_sprintf(scratch_buffer, "texturematerial/%s.png", state_address);
-      file_handle_3 = crt_fopen(scratch_buffer, "rb");
-      file_handle_4 = (FILE *)file_handle_3;
-      if ( !file_handle_3 )
-        break;
-      sub_14020C4A8(file_handle_3, 0, 2u);
-      dword_140404A6C[scaled_index_2 + 421784759] = ftell_sr(file_handle_4);
-      sub_14020C4A8((__int64)file_handle_4, 0, 0);
-      allocated_buffer_2 = sr_path_malloc((int)dword_140404A6C[scaled_index_2 + 421784759]);
-      element_count_2 = (int)dword_140404A6C[scaled_index_2 + 421784759];
-      *(_QWORD *)&dword_140404A6C[scaled_index_2 + 421784761] = allocated_buffer_2;
-      fread_sr((void *)(uintptr_t)(allocated_buffer_2), 1, element_count_2, (FILE *)(uintptr_t)(file_handle_4));
-      crt_fclose((__int64)file_handle_4);
-      table_value_2 = dword_140404A6C[scaled_index_2 + 421784759];
-      scaled_index_6 = dword_140404A6C[2 * scaled_index_4 + 283827815];
-      if ( table_value_2 <= 0 )
-        goto LABEL_13;
-      sub_1400EE0A0(scaled_index_6, table_value_2, *(_QWORD *)&dword_140404A6C[scaled_index_2 + 421784761], 1, 0x2901u, 0x2901u, 0x2601u, 0x2703u, 0);
-LABEL_14:
-      glTexParameterf(3553, 34046, 16.0f /* native XMM2 */);
-      if ( ++iteration_count >= (int)g_1A4CFF8D4 )
-        return 0; /* compatibility result discarded by all reviewed callers */
-    }
-    scaled_index_6 = dword_140404A6C[2 * scaled_index_4 + 283827815];
-    dword_140404A6C[scaled_index_2 + 421784759] = 0;
-LABEL_13:
-    sub_140138590(scaled_index_6, 0, 0x2901u, 0x2901u, 0x2601u, 0x2601u, 32, 192, 0, 0);
-    goto LABEL_14;
-  }
-  return 0; /* compatibility result discarded by all reviewed callers */
+  texture_load_world_materials();
+  return 0;
 }
-#undef unused_frame_slot_0
-#undef scratch_buffer
-#undef unused_frame_slot_592
 
 //----- (00000001400E6960) ----------------------------------------------------
 __int64 sub_1400E6960()
@@ -1288,212 +1191,22 @@ __int64            sub_1400E7270(int a1, char *a2)
 //----- (00000001400E7410) ----------------------------------------------------
 double            sub_1400E7410(int a1)
 {
-  __int64 record_word_offset;
-  __int64 record_word_offset_2;
-  int table_value;
-  int scaled_index;
-  int table_value_2;
-  int scaled_index_2;
-
-  record_word_offset = 46LL * a1;
-  record_word_offset_2 = 2LL * a1;
-  table_value = dword_140404A6C[record_word_offset + 421784755];
-  scaled_index = dword_140404A6C[4 * a1 + 283827814];
-  if ( table_value <= 0 )
-    sub_140138590(scaled_index, 0, 0x2901u, 0x2901u, 0x2601u, 0x2601u, 255, 64, 128, 0);
-  else
-    sub_1400EE0A0(scaled_index, table_value, *(_QWORD *)&dword_140404A6C[record_word_offset + 421784757], 1, 0x2901u, 0x2901u, 0x2601u, 0x2703u, 0);
-  glTexParameterf(3553, 34046, 16.0f /* native XMM2 */);
-  table_value_2 = dword_140404A6C[record_word_offset + 421784759];
-  scaled_index_2 = dword_140404A6C[2 * record_word_offset_2 + 283827815];
-  if ( table_value_2 <= 0 )
-    sub_140138590(scaled_index_2, 0, 0x2901u, 0x2901u, 0x2601u, 0x2601u, 32, 192, 0, 0);
-  else
-    sub_1400EE0A0(scaled_index_2, table_value_2, *(_QWORD *)&dword_140404A6C[record_word_offset + 421784761], 1, 0x2901u, 0x2901u, 0x2601u, 0x2703u, 0);
-  return (*(double (**)(unsigned, unsigned, float))(unsigned int *)&glTexParameterf)(3553, 34046, 16.0f /* native XMM2 */);
+  texture_upload_world_material(a1);
+  return 0.0;
 }
 
 //----- (00000001400E7590) ----------------------------------------------------
 __int64            sub_1400E7590(char *a1)
 {
-  __int64 result;
-  unsigned __int8 *allocation_buffer;
-  signed int state_word;
-  unsigned int cached_callee_output_word;
-  int state_word_2;
-  unsigned int scaled_index;
-  signed int iteration_count;
-  unsigned int state_word_3;
-  int running_total;
-  int element_index;
-  int record_byte_offset;
-  int running_total_2;
-  int table_value;
-  int table_value_2;
-  int table_value_3;
-  int table_value_4;
-  int scaled_index_2;
-  unsigned int callee_output_word;
-
-  result = sub_140170C30(a1, (int *)&g_1B0037420, (int *)&g_1B0037424, &callee_output_word, 0);
-  allocation_buffer = (unsigned __int8 *)result;
-  if ( result )
-  {
-    state_word = g_1B0037424;
-    cached_callee_output_word = callee_output_word;
-    state_word_2 = g_1B0037420;
-    scaled_index = callee_output_word * g_1B0037420;
-    iteration_count = 0;
-    callee_output_word *= g_1B0037420;
-    if ( (int)g_1B0037424 > 0 )
-    {
-      state_word_3 = g_1862AE010;
-      running_total = 0;
-      do
-      {
-        element_index = 0;
-        if ( state_word_2 > 0 )
-        {
-          record_byte_offset = running_total;
-          running_total_2 = running_total;
-          do
-          {
-            table_value = allocation_buffer[running_total_2];
-            table_value_2 = allocation_buffer[running_total_2 + 1];
-            table_value_3 = allocation_buffer[running_total_2 + 2];
-            if ( cached_callee_output_word == 4 )
-              table_value_4 = allocation_buffer[record_byte_offset + 3];
-            else
-              table_value_4 = 255;
-            scaled_index_2 = state_word_2 * (state_word - iteration_count - 1);
-            if ( state_word_3 )
-              dword_140404A6C[element_index + 468765295 + scaled_index_2] = (table_value_3 << 8) + table_value_4 + (table_value_2 << 16) + (table_value << 24);
-            else
-              dword_140404A6C[element_index + 468765295 + scaled_index_2] = (table_value_4 << 24) + table_value + (table_value_3 << 16) + (table_value_2 << 8);
-            state_word_2 = g_1B0037420;
-            ++element_index;
-            state_word = g_1B0037424;
-            running_total_2 += cached_callee_output_word;
-            record_byte_offset += 4;
-          }
-          while ( element_index < (int)g_1B0037420 );
-          scaled_index = callee_output_word;
-        }
-        ++iteration_count;
-        running_total += scaled_index;
-      }
-      while ( iteration_count < state_word );
-    }
-    free(allocation_buffer);
-    return 1;
-  }
-  return result;
+  return world_image_decode_file(a1);
 }
 
 //----- (00000001400E7720) ----------------------------------------------------
 __int64            sub_1400E7720(int a1, __int64 a2)
 {
-  __m128i *allocation_buffer;
-  signed int state_word;
-  unsigned int table_value;
-  int state_word_2;
-  unsigned int scaled_index;
-  signed int iteration_count;
-  unsigned int state_word_3;
-  int running_total;
-  int element_index;
-  int record_byte_offset;
-  int running_total_2;
-  int table_value_2;
-  int table_value_3;
-  int table_value_4;
-  int table_value_5;
-  int scaled_index_2;
-  /* Stack locals keep their original frame adjacency (see frameify.py). */
-  _Alignas(16) unsigned char sr_frame_1400E7720[304];
-#define unused_frame_slot_0 (*(_BYTE (*)[32])(void *)(sr_frame_1400E7720 + 0)) /* [rsp+0h] */
-#define scratch_buffer (*(unsigned int (*)[4])(void *)(sr_frame_1400E7720 + 48)) /* [rsp+30h] */
-#define scratch_buffer_2 (*(_BYTE (*)[16])(void *)(sr_frame_1400E7720 + 64)) /* [rsp+40h] */
-#define unused_written_slot (*(__int64 (*))(void *)(sr_frame_1400E7720 + 80)) /* [rsp+50h] */
-#define unused_written_slot_2 (*(int (*))(void *)(sr_frame_1400E7720 + 112)) /* [rsp+70h] */
-#define unused_written_slot_3 (*(int (*))(void *)(sr_frame_1400E7720 + 248)) /* [rsp+F8h] */
-#define unused_written_slot_4 (*(__int64 (*))(void *)(sr_frame_1400E7720 + 256)) /* [rsp+100h] */
-#define unused_written_slot_5 (*(__int64 (*))(void *)(sr_frame_1400E7720 + 264)) /* [rsp+108h] */
-#define unused_written_slot_6 (*(__int64 (*))(void *)(sr_frame_1400E7720 + 272)) /* [rsp+110h] */
-#define integer_sum (*(__int64 (*))(void *)(sr_frame_1400E7720 + 280)) /* [rsp+118h] */
-#define unused_frame_slot_288 (*(__int64 (*))(void *)(sr_frame_1400E7720 + 288)) /* [rsp+120h] */
-
-  if ( !a1 )
-    return 0; /* the function has no caller */
-  unused_written_slot = 0;
-  unused_written_slot_2 = 0;
-  unused_written_slot_6 = a2;
-  integer_sum = a2 + a1;
-  unused_written_slot_5 = integer_sum;
-  unused_written_slot_4 = a2;
-  unused_written_slot_3 = 0;
-  allocation_buffer = sub_140166160((__int64)scratch_buffer_2, (int *)&g_1B0037420, (int *)&g_1B0037424, scratch_buffer, 0);
-  if ( !allocation_buffer )
-    return 0; /* the function has no caller */
-  state_word = g_1B0037424;
-  table_value = scratch_buffer[0];
-  state_word_2 = g_1B0037420;
-  scaled_index = scratch_buffer[0] * g_1B0037420;
-  iteration_count = 0;
-  scratch_buffer[0] *= g_1B0037420;
-  if ( (int)g_1B0037424 > 0 )
-  {
-    state_word_3 = g_1862AE010;
-    running_total = 0;
-    do
-    {
-      element_index = 0;
-      if ( state_word_2 > 0 )
-      {
-        record_byte_offset = running_total;
-        running_total_2 = running_total;
-        do
-        {
-          table_value_2 = SR_VEC_PTR_LANES(128, allocation_buffer, u8)[running_total_2];
-          table_value_3 = SR_VEC_PTR_LANES(128, allocation_buffer, u8)[running_total_2 + 1];
-          table_value_4 = SR_VEC_PTR_LANES(128, allocation_buffer, u8)[running_total_2 + 2];
-          if ( table_value == 4 )
-            table_value_5 = SR_VEC_PTR_LANES(128, allocation_buffer, u8)[record_byte_offset + 3];
-          else
-            table_value_5 = 255;
-          scaled_index_2 = state_word_2 * (state_word - iteration_count - 1);
-          if ( state_word_3 )
-            dword_140404A6C[element_index + 468765295 + scaled_index_2] = (table_value_4 << 8) + table_value_5 + (table_value_3 << 16) + (table_value_2 << 24);
-          else
-            dword_140404A6C[element_index + 468765295 + scaled_index_2] = (table_value_5 << 24) + table_value_2 + (table_value_4 << 16) + (table_value_3 << 8);
-          state_word_2 = g_1B0037420;
-          ++element_index;
-          state_word = g_1B0037424;
-          running_total_2 += table_value;
-          record_byte_offset += 4;
-        }
-        while ( element_index < (int)g_1B0037420 );
-        scaled_index = scratch_buffer[0];
-      }
-      ++iteration_count;
-      running_total += scaled_index;
-    }
-    while ( iteration_count < state_word );
-  }
-  free(allocation_buffer);
-  return 0; /* the function has no caller */
+  world_image_decode_encoded(a1, (const void *)(uintptr_t)a2);
+  return 0;
 }
-#undef unused_frame_slot_0
-#undef scratch_buffer
-#undef scratch_buffer_2
-#undef unused_written_slot
-#undef unused_written_slot_2
-#undef unused_written_slot_3
-#undef unused_written_slot_4
-#undef unused_written_slot_5
-#undef unused_written_slot_6
-#undef integer_sum
-#undef unused_frame_slot_288
 
 //----- (00000001400E7C40) ----------------------------------------------------
 __int64            sub_1400E7C40(int a1, char *a2)
@@ -3404,66 +3117,7 @@ __int64            sub_1400ED9D0(
         unsigned int a6,
         unsigned int a7)
 {
-  __int64 input_value;
-  char *text_cursor;
-  __int64 result;
-  signed __int64 state_address;
-  char input_byte;
-  unsigned int state_word;
-  __int64 scaled_index;
-  unsigned int *state_address_2;
-  unsigned int *state_address_3;
-  void **saved_allocated_buffer;
-  __int64 allocated_buffer;
-  signed int iteration_count;
-  signed int i;
-  signed int scaled_index_2;
-
-  input_value = a1;
-  text_cursor = a2;
-  result = sub_1400E7590(a2);
-  if ( (_DWORD)result )
-  {
-    state_address = (char *)&g_18402CC20 - text_cursor;
-    do
-    {
-      input_byte = *text_cursor;
-      text_cursor[state_address] = *text_cursor;
-      ++text_cursor;
-    }
-    while ( input_byte );
-    state_word = g_1B0037420;
-    scaled_index = 44 * input_value;
-    state_address_2 = &dword_140404A6C[44 * input_value + 284024933];
-    state_address_3 = &dword_140404A6C[44 * input_value + 284024934];
-    dword_140404A6C[scaled_index + 284024938] = a4;
-    *state_address_2 = state_word;
-    saved_allocated_buffer = (void **)&dword_140404A6C[44 * input_value + 284024945];
-    *state_address_3 = g_1B0037424;
-    dword_140404A6C[scaled_index + 284024939] = a5;
-    dword_140404A6C[scaled_index + 284024940] = a6;
-    dword_140404A6C[scaled_index + 284024941] = a7;
-    dword_140404A6C[scaled_index + 284024935] = 1;
-    dword_140404A6C[scaled_index + 284024936] = 6408;
-    dword_140404A6C[scaled_index + 284024937] = 6408;
-    dword_140404A6C[scaled_index + 284024943] = 0;
-    free(*saved_allocated_buffer);
-    allocated_buffer = sr_path_malloc((int)(4 * *state_address_2 * *state_address_3));
-    iteration_count = 0;
-    for ( *saved_allocated_buffer = (void *)allocated_buffer; iteration_count < (int)*state_address_3; ++iteration_count )
-    {
-      for ( i = 0; i < (int)*state_address_2; *((_DWORD *)*saved_allocated_buffer + scaled_index_2) = dword_140404A6C[scaled_index_2 + 468765295] )
-      {
-        scaled_index_2 = i + *state_address_2 * iteration_count;
-        ++i;
-      }
-    }
-    if ( a3 )
-      sub_14009A370(input_value);
-    sub_14014D3E0(input_value, 1);
-    return 1;
-  }
-  return result;
+  return world_image_load(a1, a2, a3, a4, a5, a6, a7);
 }
 
 //----- (00000001400EDB70) ----------------------------------------------------
@@ -3476,141 +3130,13 @@ __int64            sub_1400EDB70(
         unsigned int a6,
         unsigned int a7)
 {
-  __int64 input_value;
-  char *text_cursor;
-  __int64 result;
-  signed __int64 state_address;
-  char input_byte;
-  unsigned int state_word;
-  __int64 scaled_index;
-  unsigned int *state_address_2;
-  unsigned int *state_address_3;
-  void **saved_allocated_buffer;
-  __int64 allocated_buffer;
-  signed int iteration_count;
-  signed int i;
-  signed int scaled_index_2;
-
-  input_value = a1;
-  text_cursor = a2;
-  result = sub_1400E7590(a2);
-  if ( (_DWORD)result )
-  {
-    state_address = (char *)&g_18402CC20 - text_cursor;
-    do
-    {
-      input_byte = *text_cursor;
-      text_cursor[state_address] = *text_cursor;
-      ++text_cursor;
-    }
-    while ( input_byte );
-    state_word = g_1B0037420;
-    scaled_index = 44 * input_value;
-    state_address_2 = &dword_140404A6C[44 * input_value + 284024933];
-    state_address_3 = &dword_140404A6C[44 * input_value + 284024934];
-    dword_140404A6C[scaled_index + 284024938] = a4;
-    *state_address_2 = state_word;
-    saved_allocated_buffer = (void **)&dword_140404A6C[44 * input_value + 284024945];
-    *state_address_3 = g_1B0037424;
-    dword_140404A6C[scaled_index + 284024939] = a5;
-    dword_140404A6C[scaled_index + 284024940] = a6;
-    dword_140404A6C[scaled_index + 284024941] = a7;
-    dword_140404A6C[scaled_index + 284024935] = 1;
-    dword_140404A6C[scaled_index + 284024936] = 6408;
-    dword_140404A6C[scaled_index + 284024937] = 6408;
-    dword_140404A6C[scaled_index + 284024943] = 0;
-    free(*saved_allocated_buffer);
-    allocated_buffer = sr_path_malloc((int)(4 * *state_address_2 * *state_address_3));
-    iteration_count = 0;
-    for ( *saved_allocated_buffer = (void *)allocated_buffer; iteration_count < (int)*state_address_3; ++iteration_count )
-    {
-      for ( i = 0; i < (int)*state_address_2; *((_DWORD *)*saved_allocated_buffer + scaled_index_2) = dword_140404A6C[scaled_index_2 + 468765295] )
-      {
-        scaled_index_2 = i + *state_address_2 * iteration_count;
-        ++i;
-      }
-    }
-    if ( a3 )
-      sub_14009A370(input_value);
-    sub_14014D3E0(input_value, 1);
-    return 1;
-  }
-  return result;
+  return world_image_load_copy(a1, a2, a3, a4, a5, a6, a7);
 }
 
 //----- (00000001400EDD10) ----------------------------------------------------
 void            sub_1400EDD10(int a1, char *a2, int a3, int a4, unsigned int a5, unsigned int a6)
 {
-  __int64 input_value;
-  char *text_cursor;
-  signed __int64 state_address;
-  char input_byte;
-  __int64 scaled_index;
-  unsigned int *state_address_2;
-  unsigned int *state_address_3;
-  void **saved_allocated_buffer;
-  __int64 allocated_buffer;
-  int element_index;
-  signed int state_word;
-  unsigned int loaded_word;
-  signed int i;
-
-  input_value = a1;
-  text_cursor = a2;
-  if ( strcmp_sr((     char *)&g_18402CC20, a2) )
-  {
-    if ( !(unsigned int)sub_1400E7590(text_cursor) )
-      return;
-    state_address = (char *)&g_18402CC20 - text_cursor;
-    do
-    {
-      input_byte = *text_cursor;
-      text_cursor[state_address] = *text_cursor;
-      ++text_cursor;
-    }
-    while ( input_byte );
-  }
-  scaled_index = 44 * input_value;
-  state_address_2 = &dword_140404A6C[44 * input_value + 284024933];
-  state_address_3 = &dword_140404A6C[44 * input_value + 284024934];
-  saved_allocated_buffer = (void **)&dword_140404A6C[44 * input_value + 284024945];
-  dword_140404A6C[scaled_index + 284024935] = 1;
-  dword_140404A6C[scaled_index + 284024936] = 6408;
-  dword_140404A6C[scaled_index + 284024933] = a5;
-  dword_140404A6C[scaled_index + 284024934] = a6;
-  dword_140404A6C[scaled_index + 284024937] = 6408;
-  dword_140404A6C[scaled_index + 284024943] = 0;
-  dword_140404A6C[scaled_index + 284024938] = 33071;
-  dword_140404A6C[scaled_index + 284024939] = 33071;
-  dword_140404A6C[scaled_index + 284024940] = 9729;
-  dword_140404A6C[scaled_index + 284024941] = 9729;
-  free(*saved_allocated_buffer);
-  allocated_buffer = sr_path_malloc((int)(4 * *state_address_2 * *state_address_3));
-  element_index = 0;
-  *saved_allocated_buffer = (void *)allocated_buffer;
-  if ( (int)*state_address_3 > 0 )
-  {
-    state_word = g_1B0037420;
-    do
-    {
-      if ( element_index < (int)g_1B0037424 )
-      {
-        loaded_word = *state_address_2;
-        for ( i = 0; i < (int)*state_address_2; ++i )
-        {
-          if ( i < state_word )
-          {
-            *((_DWORD *)*saved_allocated_buffer + (int)(i + element_index * loaded_word)) = dword_140404A6C[a3 + 468765295 + i + state_word * (element_index + a4)];
-            state_word = g_1B0037420;
-          }
-          loaded_word = *state_address_2;
-        }
-      }
-      ++element_index;
-    }
-    while ( element_index < (int)*state_address_3 );
-  }
-  sub_14014D3E0(input_value, 0);
+  world_image_load_crop(a1, a2, a3, a4, a5, a6);
 }
 
 //----- (00000001400EDED0) ----------------------------------------------------
@@ -3624,81 +3150,7 @@ __int64            sub_1400EDED0(
         unsigned int a7,
         int a8)
 {
-  __int64 input_value;
-  char *text_cursor;
-  unsigned int state_word;
-  unsigned int state_word_2;
-  signed __int64 state_address;
-  char input_byte;
-  __int64 scaled_index;
-  unsigned int *state_address_2;
-  unsigned int *state_address_3;
-  void **saved_allocated_buffer;
-  __int64 allocated_buffer;
-  signed int iteration_count;
-  unsigned int loaded_word;
-  signed int i;
-  signed int scaled_index_2;
-
-  input_value = a1;
-  text_cursor = a2;
-  if ( !(unsigned int)sub_1400E7590(a2) )
-    return 0;
-  state_word = g_1B0037420;
-  if ( (state_word & (state_word - 1)) != 0 )
-    return 0;
-  state_word_2 = g_1B0037424;
-  if ( (state_word_2 & (state_word_2 - 1)) != 0 )
-    return 0;
-  state_address = (char *)&g_18402CC20 - text_cursor;
-  do
-  {
-    input_byte = *text_cursor;
-    text_cursor[state_address] = *text_cursor;
-    ++text_cursor;
-  }
-  while ( input_byte );
-  scaled_index = 44 * input_value;
-  state_address_2 = &dword_140404A6C[44 * input_value + 284024933];
-  state_address_3 = &dword_140404A6C[44 * input_value + 284024934];
-  dword_140404A6C[scaled_index + 284024938] = a4;
-  dword_140404A6C[scaled_index + 284024939] = a5;
-  saved_allocated_buffer = (void **)&dword_140404A6C[44 * input_value + 284024945];
-  dword_140404A6C[scaled_index + 284024940] = a6;
-  *state_address_2 = state_word;
-  *state_address_3 = state_word_2;
-  dword_140404A6C[scaled_index + 284024935] = 1;
-  dword_140404A6C[scaled_index + 284024936] = 6408;
-  dword_140404A6C[scaled_index + 284024937] = 6408;
-  dword_140404A6C[scaled_index + 284024943] = 0;
-  dword_140404A6C[scaled_index + 284024941] = a7;
-  free(*saved_allocated_buffer);
-  allocated_buffer = sr_path_malloc((int)(4 * *state_address_2 * *state_address_3));
-  iteration_count = 0;
-  for ( *saved_allocated_buffer = (void *)allocated_buffer; iteration_count < (int)*state_address_3; ++iteration_count )
-  {
-    loaded_word = *state_address_2;
-    for ( i = 0; i < (int)*state_address_2; loaded_word = *state_address_2 )
-    {
-      scaled_index_2 = i + loaded_word * iteration_count;
-      if ( g_1862AE010 )
-      {
-        LOBYTE(dword_140404A6C[scaled_index_2 + 468765295]) = 0;
-        dword_140404A6C[scaled_index_2 + 468765295] |= a8;
-      }
-      else
-      {
-        HIBYTE(dword_140404A6C[scaled_index_2 + 468765295]) = 0;
-        dword_140404A6C[scaled_index_2 + 468765295] |= a8 << 24;
-      }
-      ++i;
-      *((_DWORD *)*saved_allocated_buffer + scaled_index_2) = dword_140404A6C[scaled_index_2 + 468765295];
-    }
-  }
-  if ( a3 )
-    sub_14009A370(input_value);
-  sub_14014D3E0(input_value, 0);
-  return 1;
+  return world_image_load_with_alpha(a1, a2, a3, a4, a5, a6, a7, a8);
 }
 
 //----- (00000001400EE0A0) ----------------------------------------------------
@@ -3713,165 +3165,8 @@ __int64            sub_1400EE0A0(
         unsigned int a8,
         int a9)
 {
-  int input_value;
-  int input_value_2;
-  __m128i *allocation_buffer;
-  int state_word;
-  signed int state_word_2;
-  unsigned int cached_callee_output_word;
-  unsigned int scaled_index;
-  signed int iteration_count;
-  unsigned int state_word_3;
-  int running_total;
-  int element_index;
-  int record_byte_offset;
-  int running_total_2;
-  int table_value;
-  int table_value_2;
-  int table_value_3;
-  int table_value_4;
-  int integer_difference;
-  unsigned int state_word_4;
-  unsigned int *state_address;
-  __int64 allocated_buffer;
-  signed int iteration_count_2;
-  unsigned int loaded_word;
-  signed int i;
-  signed int scaled_index_2;
-  _Alignas(8) unsigned char offset_operand[224];
-  /* Stack locals keep their original frame adjacency (see frameify.py). */
-  _Alignas(16) unsigned char sr_frame_1400EE0A0[304];
-#define unused_frame_slot_0 (*(__int64 (*))(void *)(sr_frame_1400EE0A0 + 0)) /* [rsp+0h] */
-#define callee_output_word (*(unsigned int (*))(void *)(sr_frame_1400EE0A0 + 48)) /* [rsp+30h] */
-#define input_value_3 (*(int (*))(void *)(sr_frame_1400EE0A0 + 52)) /* [rsp+34h] */
-#define input_value_4 (*(int (*))(void *)(sr_frame_1400EE0A0 + 56)) /* [rsp+38h] */
-#define unused_frame_slot_288 (*(__int64 (*))(void *)(sr_frame_1400EE0A0 + 288)) /* [rsp+120h] */
-
-  input_value_3 = a4;
-  input_value = a4;
-  input_value_4 = a1;
-  input_value_2 = a1;
-  if ( a2 )
-  {
-    (*(_QWORD *)(void *)(offset_operand+16)) = 0;
-    (*(_DWORD *)(void *)(offset_operand+48)) = 0;
-    (*(_QWORD *)(void *)(offset_operand+208)) = a3;
-    (*(_QWORD *)(void *)(offset_operand+216)) = a3 + a2;
-    (*(_QWORD *)(void *)(offset_operand+200)) = (*(_QWORD *)(void *)(offset_operand+216));
-    (*(_QWORD *)(void *)(offset_operand+192)) = a3;
-    (*(_DWORD *)(void *)(offset_operand+184)) = 0;
-    allocation_buffer = sub_140166160((__int64)offset_operand, (int *)&g_1B0037420, (int *)&g_1B0037424, &callee_output_word, 0);
-    if ( allocation_buffer )
-    {
-      state_word = g_1B0037420;
-      state_word_2 = g_1B0037424;
-      cached_callee_output_word = callee_output_word;
-      scaled_index = callee_output_word * g_1B0037420;
-      iteration_count = 0;
-      callee_output_word *= g_1B0037420;
-      if ( (int)g_1B0037424 > 0 )
-      {
-        state_word_3 = g_1862AE010;
-        running_total = 0;
-        do
-        {
-          element_index = 0;
-          if ( state_word > 0 )
-          {
-            record_byte_offset = running_total;
-            running_total_2 = running_total;
-            do
-            {
-              table_value = SR_VEC_PTR_LANES(128, allocation_buffer, u8)[running_total_2];
-              table_value_2 = SR_VEC_PTR_LANES(128, allocation_buffer, u8)[running_total_2 + 1];
-              table_value_3 = SR_VEC_PTR_LANES(128, allocation_buffer, u8)[running_total_2 + 2];
-              if ( cached_callee_output_word == 4 )
-                table_value_4 = SR_VEC_PTR_LANES(128, allocation_buffer, u8)[record_byte_offset + 3];
-              else
-                table_value_4 = 255;
-              integer_difference = state_word_2 - iteration_count;
-              if ( state_word_3 )
-                dword_140404A6C[element_index + 468765295 + state_word * (integer_difference - 1)] = (table_value_3 << 8) + table_value_4 + (table_value_2 << 16) + (table_value << 24);
-              else
-                dword_140404A6C[element_index + 468765295 + state_word * (integer_difference - 1)] = (table_value_4 << 24) + table_value + (table_value_3 << 16) + (table_value_2 << 8);
-              state_word = g_1B0037420;
-              ++element_index;
-              state_word_2 = g_1B0037424;
-              running_total_2 += cached_callee_output_word;
-              record_byte_offset += 4;
-            }
-            while ( element_index < (int)g_1B0037420 );
-            scaled_index = callee_output_word;
-          }
-          ++iteration_count;
-          running_total += scaled_index;
-        }
-        while ( iteration_count < state_word_2 );
-        input_value_2 = input_value_4;
-        input_value = input_value_3;
-      }
-      free(allocation_buffer);
-      if ( ((g_1B0037420 - 1) & g_1B0037420) == 0 )
-      {
-        state_word_4 = g_1B0037424;
-        if ( ((g_1B0037424 - 1) & g_1B0037424) == 0 )
-        {
-          state_address = &dword_140404A6C[44 * input_value_2 + 284024933];
-          *state_address = g_1B0037420;
-          state_address[1] = state_word_4;
-          LOBYTE(g_18402CC20) = 0;
-          state_address[5] = a5;
-          state_address[6] = a6;
-          state_address[7] = a7;
-          state_address[8] = a8;
-          state_address[2] = 1;
-          state_address[3] = 6408;
-          state_address[4] = 6408;
-          state_address[10] = 0;
-          free(*((void **)state_address + 6));
-          allocated_buffer = sr_path_malloc((int)(4 * *state_address * state_address[1]));
-          iteration_count_2 = 0;
-          *((_QWORD *)state_address + 6) = allocated_buffer;
-          if ( (int)state_address[1] > 0 )
-          {
-            do
-            {
-              loaded_word = *state_address;
-              for ( i = 0; i < (int)*state_address; loaded_word = *state_address )
-              {
-                scaled_index_2 = i + loaded_word * iteration_count_2;
-                if ( g_1862AE010 )
-                {
-                  LOBYTE(dword_140404A6C[scaled_index_2 + 468765295]) = 0;
-                  dword_140404A6C[scaled_index_2 + 468765295] |= a9;
-                }
-                else
-                {
-                  HIBYTE(dword_140404A6C[scaled_index_2 + 468765295]) = 0;
-                  dword_140404A6C[scaled_index_2 + 468765295] |= a9 << 24;
-                }
-                ++i;
-                *(_DWORD *)(*((_QWORD *)state_address + 6) + 4LL * scaled_index_2) = dword_140404A6C[scaled_index_2 + 468765295];
-              }
-              ++iteration_count_2;
-            }
-            while ( iteration_count_2 < (int)state_address[1] );
-            input_value = input_value_3;
-          }
-          if ( input_value )
-            sub_14009A370(input_value_2);
-          sub_14014D3E0(input_value_2, 0);
-        }
-      }
-    }
-  }
-  return 0; /* native EAX=0 on the shared epilogue */
+  return world_image_load_encoded(a1, a2, (const void *)(uintptr_t)a3, a4, a5, a6, a7, a8, a9);
 }
-#undef unused_frame_slot_0
-#undef callee_output_word
-#undef input_value_3
-#undef input_value_4
-#undef unused_frame_slot_288
 
 //----- (00000001400EE5F0) ----------------------------------------------------
 __int64            sub_1400EE5F0(int a1, int a2)
@@ -6967,616 +6262,51 @@ __int64 sub_1400FA3A0()
 //----- (00000001400FB0A0) ----------------------------------------------------
 __int64 sub_1400FB0A0()
 {
-  unsigned int call_result;
-  __int64 unused_local;
-  __int64 unused_frame_slot_0;
-  __int64 unused_local_2;
-  __int64 unused_local_3;
-  __int64 unrecovered_register_value;
-  __int64 unrecovered_register_value_2;
-  __int64 unused_local_4;
-  __int64 unused_local_5;
-  __int64 unused_local_6;
-  __int64 unused_local_7;
-  unsigned int inet_addr_sr_result;
-  __int64 element_index;
-  char table_value;
-  signed int i;
-  int call_result_2;
-  __int64 iteration_count;
-  char masked_bits;
-  void **buffer_cursor;
-  /* Stack locals keep their original frame adjacency (see frameify.py). */
-  _Alignas(16) unsigned char sr_frame_1400FB0A0[688];
-#define scratch_buffer (*(_DWORD (*)[20])(void *)(sr_frame_1400FB0A0 + 0)) /* [rsp+0h] */
-#define scratch_buffer_2 (*(_DWORD (*)[16])(void *)(sr_frame_1400FB0A0 + 96)) /* [rsp+60h] */
-#define scratch_buffer_3 (*(_BYTE (*)[512])(void *)(sr_frame_1400FB0A0 + 160)) /* [rsp+A0h] */
-#define unused_frame_slot_672 (*(__int64 (*))(void *)(sr_frame_1400FB0A0 + 672)) /* [rsp+2A0h] */
-
-  sub_140198FA7();
-  g_16B097ED4 = 39;
-  call_result = sub_140237448(nullptr);
-  srand(call_result);
-  *(_QWORD *)&g_183F7C2F8 = 0;
-  glClearColor(0.03529411926865578f,0.062745101749897f,0.08235294371843338f,0.0f) /* native XMM0-3 */;
-  glClear(16640);
-  sr_camera_begin_2d();
-  sr_text_draw_recovered("generating", 512.0, sr_text_bits_float((unsigned)(uintptr_t)((unsigned int *)(unsigned int)_mm_cvtsi128_si32(_mm_cvtsi32_si128((int)(0x43200000u))))), 20.0, 1u, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, NULL) /* 0x1400FB184 */;
-  sub_140198EF3();
-  sr_menu_reset();
-  *(_OWORD *)&menu_item_width = xmmword_140279780;
-  sub_140139E90(unrecovered_register_value_2, unrecovered_register_value, 0.0 /* unused native input */);
-  g_175FD13A0 = xmmword_140279810;
-  g_175FD13E4 = 1061158912;
-  g_175FD13E0 = 1115684864;
-  g_175FD13B0 = xmmword_140279710;
-  g_175FD13C0 = xmmword_140279490;
-  g_175FD13D0 = xmmword_140279490;
-  sr_math_mat3_rotate_rows((__int64)&g_175FD13BC, (float *)&g_175FD13BC, sr_export_float_lane_container(1070141403));
-  g_16E486868 = 3;
-  g_16E48686C = 3;
-  g_16E486848 = -1;
-  g_16E486864 = -1;
-  sub_14013CDF0();
-  glClearColor(0.03529411926865578f,0.062745101749897f,0.08235294371843338f,0.0f) /* native XMM0-3 */;
-  glClear(16640);
-  sr_camera_begin_2d();
-  scratch_buffer[16] = 1065353216;
-  scratch_buffer[14] = 1065353216;
-  scratch_buffer[12] = 1065353216;
-  scratch_buffer[10] = 1065353216;
-  scratch_buffer[8] = 1;
-  sr_text_draw_recovered("connecting", 512.0, sr_text_bits_float((unsigned)(uintptr_t)((unsigned int *)(unsigned int)_mm_cvtsi128_si32(_mm_cvtsi32_si128((int)(0x43200000u))))), 20.0, 1u, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, NULL) /* 0x1400FB2CD */;
-  sub_140198EF3();
-  if ( !(unsigned int)sr_ConnectMasterServer() )
-  {
-    inet_addr_sr_result = inet_addr_sr("66.226.72.227");
-    g_18329C1E0 = ntohl_sr(inet_addr_sr_result);
-    LOWORD(g_18329C1E4) = 27592;
-  }
-  sub_1400E5F10();
-  if ( (unsigned int)sub_140198AF0((__int64)scratch_buffer_3) )
-  {
-    scratch_buffer_3[63] = 0;
-    element_index = 0;
-    do
-    {
-      table_value = scratch_buffer_3[element_index];
-      *((_BYTE *)(unsigned int *)&g_151E4594C + element_index++) = table_value;
-    }
-    while ( table_value );
-    HIBYTE(g_151E45968) = 0;
-  }
-  g_1829F8BC0 = sub_140198A50((unsigned int *)&g_1829F8BC8);
-  g_1829F8FDC = sub_1401988C0(4u);
-  for ( i = 0; i < (int)g_1829F8FDC; ++i )
-    sub_140198820(
-      (__int64 *)&dword_140404A6C[132LL * i + 278384989],
-      (__int64)&dword_140404A6C[132 * i + 278384992],
-      i,
-      4u);
-  g_1602E12E0 = 0;
-  crt_chdir(&g_182A7D340);
-  crt_sprintf(scratch_buffer_2, "client2.csk");
-  crt_chdir(&g_182A7D140);
-  sub_14008EAD0(1);
-  g_18539D3A0 = 1;
-  call_result_2 = sub_140198F9B();
-  game_type = 0;
-  g_16B165F44 = call_result_2 - 1000;
-  iteration_count = 0;
-  g_183EBFCE0 = 25200;
-  do
-  {
-    masked_bits = *((_BYTE *)&g_151E45B4C + iteration_count);
-    *((_BYTE *)(unsigned int *)&g_1AD04ADD4 + iteration_count++) = masked_bits;
-  }
-  while ( masked_bits );
-  g_1AD04B1F4 = 1;
-  game_connected = 1;
-  *(_QWORD *)&g_151E4614C = 0;
-  sr_ClientMain();
-  closesocket_sr((int)g_18539D3C8);
-  g_18539D3A8 = 0;
-  sub_1401E0F20(*(void **)&g_187BDE460);
-  buffer_cursor = (void **)&g_187BDE660;
-  do
-    sub_1401E2C30(*buffer_cursor++);
-  while ( (__int64)buffer_cursor < (__int64)&g_187BDE6A0 );
-  return 0; /* the function has no caller */
+  client_bootstrap();
+  return 0;
 }
-#undef scratch_buffer
-#undef scratch_buffer_2
-#undef scratch_buffer_3
-#undef unused_frame_slot_672
 
 //----- (00000001400FB4D0) ----------------------------------------------------
 __int64 sub_1400FB4D0()
 {
-  unsigned int *buffer_cursor;
-  __int64 file_handle;
-  __int64 file_handle_2;
-  __int64 remaining_count;
-  __int64 remaining_count_2;
-  unsigned int loaded_word;
-  /* Stack locals keep their original frame adjacency (see frameify.py). */
-  _Alignas(16) unsigned char sr_frame_1400FB4D0[96];
-#define unused_frame_slot_0 (*(__int64 (*))(void *)(sr_frame_1400FB4D0 + 0)) /* [rsp+0h] */
-#define destination_buffer (*(_BYTE (*)[4])(void *)(sr_frame_1400FB4D0 + 64)) /* [rsp+40h] */
-#define destination_buffer_2 (*(_WORD (*)[2])(void *)(sr_frame_1400FB4D0 + 68)) /* [rsp+44h] */
-#define FileName (*(char (*)[13])(void *)(sr_frame_1400FB4D0 + 72)) /* [rsp+48h] */
-#define unused_written_slot (*(__int16 (*))(void *)(sr_frame_1400FB4D0 + 85)) /* [rsp+55h] */
-#define unused_written_slot_2 (*(char (*))(void *)(sr_frame_1400FB4D0 + 87)) /* [rsp+57h] */
-#define unused_frame_slot_88 (*(__int64 (*))(void *)(sr_frame_1400FB4D0 + 88)) /* [rsp+58h] */
-
-  unused_written_slot = 0;
-  unused_written_slot_2 = 0;
-  strcpy(FileName, "scsht000.tga");
-  glReadBuffer(1029);
-  buffer_cursor = &g_1839A3100;
-  glReadPixels(0, 0, 512, 512, 6408, 5121, &g_1839A3100);
-  file_handle = crt_fopen(FileName, "wb");
-  file_handle_2 = file_handle;
-  if ( file_handle )
-  {
-    destination_buffer[0] = 0;
-    crt_fread((__int64)destination_buffer, 1, 1, file_handle);
-    destination_buffer[0] = 0;
-    crt_fread((__int64)destination_buffer, 1, 1, file_handle_2);
-    destination_buffer[0] = 2;
-    crt_fread((__int64)destination_buffer, 1, 1, file_handle_2);
-    destination_buffer_2[0] = 0;
-    crt_fread((__int64)destination_buffer_2, 2, 1, file_handle_2);
-    destination_buffer_2[0] = 0;
-    crt_fread((__int64)destination_buffer_2, 2, 1, file_handle_2);
-    destination_buffer[0] = 0;
-    crt_fread((__int64)destination_buffer, 1, 1, file_handle_2);
-    destination_buffer_2[0] = 0;
-    crt_fread((__int64)destination_buffer_2, 2, 1, file_handle_2);
-    destination_buffer_2[0] = 0;
-    crt_fread((__int64)destination_buffer_2, 2, 1, file_handle_2);
-    destination_buffer_2[0] = 512;
-    crt_fread((__int64)destination_buffer_2, 2, 1, file_handle_2);
-    destination_buffer_2[0] = 512;
-    crt_fread((__int64)destination_buffer_2, 2, 1, file_handle_2);
-    destination_buffer[0] = 24;
-    crt_fread((__int64)destination_buffer, 1, 1, file_handle_2);
-    destination_buffer[0] = 0;
-    crt_fread((__int64)destination_buffer, 1, 1, file_handle_2);
-    remaining_count = 512;
-    do
-    {
-      remaining_count_2 = 512;
-      do
-      {
-        loaded_word = *buffer_cursor;
-        sub_14020BCA8(BYTE2(*buffer_cursor), file_handle_2);
-        sub_14020BCA8(SBYTE1(loaded_word), file_handle_2);
-        sub_14020BCA8(loaded_word, file_handle_2);
-        ++buffer_cursor;
-        --remaining_count_2;
-      }
-      while ( remaining_count_2 );
-      --remaining_count;
-    }
-    while ( remaining_count );
-    crt_fclose(file_handle_2);
-  }
-  return 0; /* the function has no caller */
+  render_display_capture_tga();
+  return 0;
 }
-#undef unused_frame_slot_0
-#undef destination_buffer
-#undef destination_buffer_2
-#undef FileName
-#undef unused_written_slot
-#undef unused_written_slot_2
-#undef unused_frame_slot_88
 
 //----- (00000001400FB870) ----------------------------------------------------
 __int64 sub_1400FB870()
 {
-  int drawmenubutton_result;
-  unsigned int state_word;
-  __int64 result;
-
-  if ( (int)g_151042894 < 16 )
-  {
-    dword_140404A6C[2 * g_151042894 + 70317963] = menu_item_width;
-    dword_140404A6C[2 * g_151042894++ + 70317964] = menu_item_height;
-  }
-  menu_item_width = 1128267776;
-  menu_item_height = 1103101952;
-  g_150F610F4 = 41;
-  drawmenubutton_result = sr_DrawMenuButton("Back");
-  state_word = g_183EBFAA4;
-  if ( drawmenubutton_result )
-    state_word = 0;
-  g_183EBFAA4 = state_word;
-  *(unsigned int *)&menu_x = 1107296256;
-  menu_y = menu_y + 64.0;
-  sr_DrawMenuButtonSelectable("Female", (int *)&g_151E461E8, 0);
-  sr_DrawMenuButtonSelectable("Male", (int *)&g_151E461E8, 1);
-  sr_DrawMenuSlider("Head", (int *)&g_151E461EC, 0, 4, 1);
-  sr_DrawMenuSlider("Eyes", (int *)&g_151E461FC, 0, 7, 1);
-  sr_DrawMenuSlider("Hair", (int *)&g_151E461F8, 0, 8, 1);
-  sr_DrawMenuSlider("Hair Color", (int *)&g_151E461F4, 0, 11, 1);
-  sr_DrawMenuSlider("Skin", (int *)&g_151E461F0, 0, 5, 1);
-  result = g_151042894;
-  if ( (int)g_151042894 > 0 )
-  {
-    --g_151042894;
-    result = (int)result - 1;
-    menu_item_width = dword_140404A6C[2 * (int)result + 70317963];
-    menu_item_height = dword_140404A6C[2 * (int)result + 70317964];
-  }
-  return result;
+  return menu_appearance();
 }
 
 //----- (00000001400FC480) ----------------------------------------------------
 __int64 sub_1400FC480()
 {
-  int drawmenubutton_result;
-  unsigned int state_word;
-  __int64 result;
-  unsigned int state_word_2;
-  char masked_bits;
-  signed int cached_packet_out_byte;
-  __int128 state_word_3;
-  signed int iteration_count;
-  __int128 state_word_4;
-  signed int cached_packet_out_byte_2;
-  int byte_count;
-  int cached_packet_in_byte;
-  int cached_packet_in_bit;
-  __int64 integer_sum;
-  int remaining_amount;
-  char running_total;
-  int integer_difference;
-  signed int cached_packet_in_byte_2;
-  __int128 masked_bits_2;
-  __int128 masked_bits_3;
-  int unrecovered_register_value;
-
-  menu_item_width = 1126170624;
-  menu_item_height = 1101004800;
-  g_150F610F4 = 41;
-  drawmenubutton_result = sr_DrawMenuButton("Cancel");
-  state_word = g_183EBFAA4;
-  if ( drawmenubutton_result )
-    state_word = 1;
-  g_183EBFAA4 = state_word;
-  if ( !g_16B15FF3C )
-  {
-    *(unsigned int *)&menu_x = 1138229248;
-    *(unsigned int *)&menu_y = 1131413504;
-    menu_item_width = 1126170624;
-    menu_item_height = 1101004800;
-    g_150F61100 = 1;
-    sub_140070200("Password", (__int64)(unsigned int *)&g_16B15FF40, 0x18u);
-    menu_y = menu_y + 16.0;
-    result = sr_DrawMenuButton("Connect");
-    if ( (_DWORD)result )
-      g_16B15FF3C = 1;
-    return result;
-  }
-  if ( (unsigned int)sub_140198F9B() - g_16B15FF24 <= 0xC8 )
-  {
-    masked_bits = unrecovered_register_value;
-  }
-  else
-  {
-    g_16B15FF24 = sub_140198F9B();
-    state_word_2 = g_16B15FF3C;
-    if ( g_16B15FF3C == 1 )
-    {
-      masked_bits = 75;
-      packet_out_data = dword_1402B2658;
-      *(unsigned int *)((char *)&g_18539D408 + 1) = g_1603612E4;
-      *(unsigned int *)((char *)&g_18539D40C + 1) = g_1603612F4;
-      *(unsigned int *)((char *)&g_18539D410 + 1) = g_1AD04B1E8;
-      *(_WORD *)((char *)&g_18539D414 + 1) = g_1AD04B1EC;
-      *(_QWORD *)&packet_out_byte = 19;
-      LOBYTE(g_18539D408) = 75;
-      sub_140130350(g_18329C1E0, g_18329C1E4, 0);
-      state_word_2 = g_16B15FF3C;
-    }
-    else
-    {
-      masked_bits = unrecovered_register_value;
-    }
-    if ( state_word_2 == 2 )
-    {
-      masked_bits = 2;
-      *(_QWORD *)&packet_out_byte = 5;
-      LOBYTE(g_18539D408) = 2;
-      packet_out_data = dword_1402B2658;
-      sr_net_write_bits(&dword_1402B231C, 8);
-      cached_packet_out_byte = packet_out_byte;
-      if ( (int)packet_out_byte < 0x10000 )
-      {
-        if ( (int)packet_out_bit > 0 )
-        {
-          cached_packet_out_byte = packet_out_byte + 1;
-          packet_out_bit = 0;
-          ++packet_out_byte;
-        }
-        *(unsigned int *)((char *)&packet_out_data + cached_packet_out_byte) = g_1603612E4;
-        cached_packet_out_byte = packet_out_byte + 4;
-        packet_out_byte = cached_packet_out_byte;
-        if ( cached_packet_out_byte < 0x10000 )
-        {
-          if ( (int)packet_out_bit > 0 )
-          {
-            ++cached_packet_out_byte;
-            packet_out_bit = 0;
-            packet_out_byte = cached_packet_out_byte;
-          }
-          *(unsigned int *)((char *)&packet_out_data + cached_packet_out_byte) = g_1603612F8;
-          cached_packet_out_byte = packet_out_byte + 4;
-          packet_out_byte = cached_packet_out_byte;
-          if ( cached_packet_out_byte < 0x10000 )
-          {
-            if ( (int)packet_out_bit > 0 )
-            {
-              ++cached_packet_out_byte;
-              packet_out_bit = 0;
-              packet_out_byte = cached_packet_out_byte;
-            }
-            state_word_3 = g_151E4595C;
-            *(_OWORD *)((char *)&packet_out_data + cached_packet_out_byte) = g_151E4594C;
-            *(_OWORD *)((char *)&g_18539D414 + cached_packet_out_byte) = state_word_3;
-            cached_packet_out_byte = packet_out_byte + 32;
-            packet_out_byte += 32;
-          }
-        }
-      }
-      if ( cached_packet_out_byte < 0x10000 )
-      {
-        if ( (int)packet_out_bit > 0 )
-        {
-          ++cached_packet_out_byte;
-          packet_out_bit = 0;
-          packet_out_byte = cached_packet_out_byte;
-        }
-        *(unsigned int *)((char *)&packet_out_data + cached_packet_out_byte) = g_151E461E8
-                                                                    + 2
-                                                                    * (g_151E461EC
-                                                                     + 16
-                                                                     * (g_151E461F0
-                                                                      + 8
-                                                                      * (g_151E461F4
-                                                                       + 16
-                                                                       * (g_151E461F8
-                                                                        + 16 * g_151E461FC))));
-        iteration_count = packet_out_byte + 4;
-        packet_out_byte = iteration_count;
-        if ( iteration_count < 0x10000 )
-        {
-          if ( (int)packet_out_bit > 0 )
-          {
-            ++iteration_count;
-            packet_out_bit = 0;
-            packet_out_byte = iteration_count;
-          }
-          state_word_4 = g_16B15FF50;
-          *(_OWORD *)((char *)&packet_out_data + iteration_count) = g_16B15FF40;
-          *(_OWORD *)((char *)&g_18539D414 + iteration_count) = state_word_4;
-          packet_out_byte += 32;
-        }
-      }
-      sr_net_write_bits(&dword_1402B26C8, 8);
-      cached_packet_out_byte_2 = packet_out_byte;
-      if ( (int)packet_out_byte < 0x10000 )
-      {
-        if ( (int)packet_out_bit > 0 )
-        {
-          cached_packet_out_byte_2 = packet_out_byte + 1;
-          packet_out_bit = 0;
-          ++packet_out_byte;
-        }
-        *(unsigned int *)((char *)&packet_out_data + cached_packet_out_byte_2) = g_1603612F0;
-        packet_out_byte += 4;
-      }
-      sub_140130350(g_1AD04B1D4, g_1AD04B1D8, *(__int64 *)&g_1AD04B1E0);
-    }
-  }
-  result = sub_14011C760();
-  if ( (int)result > 0 )
-  {
-    byte_count = unrecovered_register_value;
-    do
-    {
-      cached_packet_in_byte = packet_in_byte;
-      if ( (int)packet_in_byte >= 0x10000
-        || (signed int)(packet_in_byte + 1) > (int)packet_in_length )
-      {
-        cached_packet_in_bit = packet_in_bit;
-      }
-      else
-      {
-        cached_packet_in_bit = packet_in_bit;
-        if ( (int)packet_in_bit > 0 )
-        {
-          cached_packet_in_byte = ++packet_in_byte;
-          cached_packet_in_bit = 0;
-          packet_in_bit = 0;
-        }
-        integer_sum = cached_packet_in_byte++;
-        masked_bits = *((_BYTE *)&packet_in_data + integer_sum);
-        packet_in_byte = cached_packet_in_byte;
-      }
-      switch ( masked_bits )
-      {
-        case 75:
-          if ( cached_packet_in_byte < 0x10000 && cached_packet_in_byte + 4 <= (int)packet_in_length )
-          {
-            if ( cached_packet_in_bit > 0 )
-            {
-              ++cached_packet_in_byte;
-              packet_in_bit = 0;
-              packet_in_byte = cached_packet_in_byte;
-            }
-            g_1603612F8 = *(unsigned int *)((char *)&packet_in_data + cached_packet_in_byte);
-            packet_in_byte = cached_packet_in_byte + 4;
-          }
-          g_16B15FF3C = 2;
-          break;
-        case 6:
-          if ( cached_packet_in_byte < 0x10000 && cached_packet_in_byte + 4 <= (int)packet_in_length )
-          {
-            if ( cached_packet_in_bit > 0 )
-            {
-              ++cached_packet_in_byte;
-              packet_in_bit = 0;
-              packet_in_byte = cached_packet_in_byte;
-            }
-            game_unknown_1a4d2dce4 = *(unsigned int *)((char *)&packet_in_data + cached_packet_in_byte);
-            packet_in_byte = cached_packet_in_byte + 4;
-          }
-          sr_net_read_bits(&game_type, 4);
-          sr_net_read_bits(&g_183EBFCB0, 4);
-          sr_net_read_bits(&g_183EBFCC4, 8);
-          cached_packet_in_byte_2 = packet_in_byte;
-          if ( (int)packet_in_byte < 0x10000
-            && (signed int)(packet_in_byte + 32) <= (int)packet_in_length )
-          {
-            if ( (int)packet_in_bit > 0 )
-            {
-              cached_packet_in_byte_2 = packet_in_byte + 1;
-              packet_in_bit = 0;
-              ++packet_in_byte;
-            }
-            masked_bits_2 = *(_OWORD *)((char *)&packet_in_data + cached_packet_in_byte_2);
-            masked_bits_3 = *(_OWORD *)((char *)&g_1853AD434 + cached_packet_in_byte_2);
-            packet_in_byte = cached_packet_in_byte_2 + 32;
-            g_183EBFAB0 = masked_bits_2;
-            g_183EBFAC0 = masked_bits_3;
-          }
-          sr_net_read_angle((float *)(unsigned int *)&game_sun_angle, 16);
-          sr_net_read_angle((float *)(unsigned int *)&game_unknown_183ebfd58, 16);
-          if ( game_type == 7 )
-            sr_net_read_bits(&g_183F7A604, 8);
-          g_16B15FF3C = 3;
-          g_183EBFAA4 = 0;
-          return sub_140095B00();
-        case 3:
-          remaining_amount = 6;
-          if ( cached_packet_in_byte < 0x10000 )
-          {
-            if ( cached_packet_in_byte <= (int)packet_in_length )
-            {
-              byte_count = 0;
-              running_total = 0;
-              while ( 1 )
-              {
-                integer_difference = 8 - cached_packet_in_bit;
-                byte_count |= (~(-1 << remaining_amount)
-                      & (*((unsigned __int8 *)&packet_in_data + cached_packet_in_byte) >> SLOBYTE(packet_in_bit))) << running_total;
-                if ( remaining_amount < (unsigned int)(8 - cached_packet_in_bit) )
-                  break;
-                cached_packet_in_bit = 0;
-                packet_in_bit = 0;
-                if ( remaining_amount == integer_difference )
-                {
-                  packet_in_byte = ++cached_packet_in_byte;
-                  goto LABEL_60;
-                }
-                ++cached_packet_in_byte;
-                remaining_amount -= integer_difference;
-                running_total += integer_difference;
-                packet_in_byte = cached_packet_in_byte;
-                if ( remaining_amount <= 0 )
-                  goto LABEL_60;
-              }
-              cached_packet_in_bit += remaining_amount;
-              packet_in_bit = cached_packet_in_bit;
-            }
-LABEL_60:
-            if ( cached_packet_in_byte < 0x10000 && cached_packet_in_byte + byte_count <= (int)packet_in_length )
-            {
-              if ( cached_packet_in_bit > 0 )
-              {
-                ++cached_packet_in_byte;
-                packet_in_bit = 0;
-                packet_in_byte = cached_packet_in_byte;
-              }
-              crt_memcpy(
-                (__m128i *)&g_16B160340,
-                (     __m128i *)((char *)&packet_in_data + cached_packet_in_byte),
-                byte_count);
-              packet_in_byte = byte_count + cached_packet_in_byte;
-            }
-          }
-          *((_BYTE *)&g_16B160340 + byte_count) = 0;
-          g_16B15FF3C = 4;
-          break;
-      }
-      result = sub_14011C760();
-    }
-    while ( (int)result > 0 );
-  }
-  return result;
+  return menu_connect();
 }
 
 //----- (00000001400FCB50) ----------------------------------------------------
 void sub_1400FCB50()
 {
-  unsigned int state_word;
-
-  state_word = g_16B15FF3C;
-  if ( g_16B15FF3C - 1 <= 1 )
-  {
-    sr_text_draw_recovered("Connecting", 512.0, sr_text_bits_float((unsigned)(uintptr_t)((unsigned int *)(unsigned int)_mm_cvtsi128_si32(_mm_cvtsi32_si128((int)(0x43200000u))))), 20.0, 1u, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, NULL) /* 0x1400FCBBC */;
-    state_word = g_16B15FF3C;
-  }
-  if ( state_word == 4 )
-    sr_text_draw_recovered((char *)&g_16B160340, 512.0, sr_text_bits_float((unsigned)(uintptr_t)((unsigned int *)(unsigned int)_mm_cvtsi128_si32(_mm_cvtsi32_si128((int)(0x43200000u))))), 20.0, 1u, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, NULL) /* 0x1400FCC19 */;
+  menu_connecting();
 }
 
 //----- (00000001400FCC30) ----------------------------------------------------
 __int64 sub_1400FCC30()
 {
-  __int64 result;
-  unsigned int state_word;
-
-  menu_item_width = 1126170624;
-  menu_item_height = 1101004800;
-  g_150F610F4 = 41;
-  result = sr_DrawMenuButton("Back");
-  state_word = g_183EBFAA4;
-  if ( (_DWORD)result )
-    state_word = 0;
-  g_183EBFAA4 = state_word;
-  return result;
+  return menu_back();
 }
 
 //----- (00000001400FCC90) ----------------------------------------------------
 void sub_1400FCC90()
 {
-  sr_text_draw_recovered("Design//Programming",16.0f,64.0f,16.0f,0,0.75f,0.75f,0.75f,1.0f,NULL);
-  sr_text_draw_recovered("Alex Austin",16.0f,96.0f,16.0f,0,1.0f,1.0f,1.0f,1.0f,NULL);
-  sr_text_draw_recovered("Art",16.0f,144.0f,16.0f,0,0.75f,0.75f,0.75f,1.0f,NULL);
-  sr_text_draw_recovered("Sofia da Silva",16.0f,176.0f,16.0f,0,1.0f,1.0f,1.0f,1.0f,NULL);
-  sr_text_draw_recovered("Design//Art",16.0f,224.0f,16.0f,0,0.75f,0.75f,0.75f,1.0f,NULL);
-  sr_text_draw_recovered("Brendon Chung",16.0f,256.0f,16.0f,0,1.0f,1.0f,1.0f,1.0f,NULL);
-  sr_text_draw_recovered("Luke Hetherington",16.0f,272.0f,16.0f,0,1.0f,1.0f,1.0f,1.0f,NULL);
-  sr_text_draw_recovered("Production",16.0f,320.0f,16.0f,0,0.75f,0.75f,0.75f,1.0f,NULL);
-  sr_text_draw_recovered("Justin Woodward",16.0f,352.0f,16.0f,0,1.0f,1.0f,1.0f,1.0f,NULL);
-  sr_text_draw_recovered("Community Manager",16.0f,400.0f,16.0f,0,0.75f,0.75f,0.75f,1.0f,NULL);
-  sr_text_draw_recovered("W1nters",16.0f,432.0f,16.0f,0,1.0f,1.0f,1.0f,1.0f,NULL);
+  menu_credits();
 }
 
 //----- (00000001400FDD80) ----------------------------------------------------
 void sub_1400FDD80()
 {
-  sr_CSDrawText("Name", 4.0, (unsigned int *)(unsigned int)_mm_cvtsi128_si32(_mm_cvtsi32_si128((int)(0x42000000u))), 20.0);
-  sr_text_draw_recovered("Ping", 480.0, sr_text_bits_float((unsigned)(uintptr_t)((unsigned int *)(unsigned int)_mm_cvtsi128_si32(_mm_cvtsi32_si128((int)(0x42000000u))))), 20.0, 2u, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, NULL) /* 0x1400FDE3F */;
-  sr_text_draw_recovered("Players", 560.0, sr_text_bits_float((unsigned)(uintptr_t)((unsigned int *)(unsigned int)_mm_cvtsi128_si32(_mm_cvtsi32_si128((int)(0x42000000u))))), 20.0, 2u, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, NULL) /* 0x1400FDE8B */;
-  sr_text_draw_recovered("Game Type", 672.0, sr_text_bits_float((unsigned)(uintptr_t)((unsigned int *)(unsigned int)_mm_cvtsi128_si32(_mm_cvtsi32_si128((int)(0x42000000u))))), 20.0, 2u, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, NULL) /* 0x1400FDED7 */;
-  sr_text_draw_recovered("Version", 784.0, sr_text_bits_float((unsigned)(uintptr_t)((unsigned int *)(unsigned int)_mm_cvtsi128_si32(_mm_cvtsi32_si128((int)(0x42000000u))))), 20.0, 2u, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, NULL) /* 0x1400FDF23 */;
-  sr_text_draw_recovered("Password", 878.0, sr_text_bits_float((unsigned)(uintptr_t)((unsigned int *)(unsigned int)_mm_cvtsi128_si32(_mm_cvtsi32_si128((int)(0x42000000u))))), 20.0, 2u, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, NULL) /* 0x1400FDF6F */;
-  sr_text_draw_recovered("/i", 4.0, sr_text_bits_float((unsigned)(uintptr_t)((unsigned int *)(unsigned int)_mm_cvtsi128_si32(_mm_cvtsi32_si128((int)(0x43C80000u))))), 12.0, 0u, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, (const uint64[]){g_16B0A7EE4}) /* 0x1400FDFD3 */;
-  sr_text_draw_recovered("/i", 4.0, sr_text_bits_float((unsigned)(uintptr_t)((unsigned int *)(unsigned int)_mm_cvtsi128_si32(_mm_cvtsi32_si128((int)(0x43CE0000u))))), 12.0, 0u, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, (const uint64[]){g_16B15FF2C}) /* 0x1400FE02F */;
+  menu_server_headings();
 }
 
 //----- (00000001400FE050) ----------------------------------------------------
@@ -7644,101 +6374,16 @@ __int64 sub_1400FE050()
 //----- (00000001400FE5D0) ----------------------------------------------------
 void sub_1400FE5D0()
 {
-  sr_text_draw_recovered("Sub Rosa", 512.0, sr_text_bits_float((unsigned)(uintptr_t)((unsigned int *)(unsigned int)_mm_cvtsi128_si32(_mm_cvtsi32_si128((int)(0x43200000u))))), 16.0, 1u, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, NULL) /* 0x1400FE62E */;
-  sr_text_draw_recovered("ALPHA /i/c", 512.0, sr_text_bits_float((unsigned)(uintptr_t)((unsigned int *)(unsigned int)_mm_cvtsi128_si32(_mm_cvtsi32_si128((int)(0x43300000u))))), 16.0, 1u, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, NULL) /* 0x1400FE697 */;
-  sr_text_draw_recovered((char *)off_1402B2810, 512.0, sr_text_bits_float((unsigned)(uintptr_t)((unsigned int *)(unsigned int)_mm_cvtsi128_si32(_mm_cvtsi32_si128((int)(0x43400000u))))), 14.0, 65u, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, NULL) /* 0x1400FE6E9 */;
-  if ( g_1829F8BC0 )
-    sr_text_draw_recovered("Steam", 16.0, sr_text_bits_float((unsigned)(uintptr_t)((unsigned int *)(unsigned int)_mm_cvtsi128_si32(_mm_cvtsi32_si128((int)(0x44090000u))))), 12.0, 0u, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, NULL) /* 0x1400FE745 */;
+  menu_version();
 }
 
 //----- (00000001400FE870) ----------------------------------------------------
 // local variable allocation has failed, the output may be wrong!
 __int64            sub_1400FE870(__int64 a1, int a2, double a3, double a4, float a5, float a6, char a7)
 {
-  double x = a3; // xmm2_8: x arrives in xmm2 (0x1400FE8C0 movaps xmm12, xmm2); Hex-Rays had lost it
-  __m128i masked_bits;
-  __int64 input_value;
-  __int64 unused_local;
-  __m128i masked_bits_2;
-  int red;
-  __int64 table_value;
-  float text_size;
-  float text_x;
-  unsigned int scaled_index;
-  __m128i saved_masked_bits;
-  /* Stack locals keep their original frame adjacency (see frameify.py). */
-  _Alignas(16) unsigned char sr_frame_1400FE870[608];
-#define unused_frame_slot_0 (*(__int64 (*))(void *)(sr_frame_1400FE870 + 0)) /* [rsp+0h] */
-#define unused_written_slot (*(int (*))(void *)(sr_frame_1400FE870 + 32)) /* [rsp+20h] */
-#define unused_written_slot_2 (*(int (*))(void *)(sr_frame_1400FE870 + 40)) /* [rsp+28h] */
-#define unused_written_slot_3 (*(int (*))(void *)(sr_frame_1400FE870 + 48)) /* [rsp+30h] */
-#define unused_written_slot_4 (*(int (*))(void *)(sr_frame_1400FE870 + 56)) /* [rsp+38h] */
-#define unused_written_slot_5 (*(int (*))(void *)(sr_frame_1400FE870 + 64)) /* [rsp+40h] */
-#define text (*(char (*)[512])(void *)(sr_frame_1400FE870 + 80)) /* [rsp+50h] */
-#define unused_frame_slot_592 (*(__int64 (*))(void *)(sr_frame_1400FE870 + 592)) /* [rsp+250h] */
-
-  masked_bits = *(__m128i_u *)&a4;
-  input_value = a2;
-  /* 0x1400FE908: width a5 ([rsp+2F0h], 0x1400FE8D0), not the third argument */
-  sr_renderer_draw_flat_rect(x, a4, sr_text_float_bits(a5), a6, 0, 1061158912, 1061158912, 1061158912, 1065353216);
-  masked_bits_2 = *(__m128i_u *)&a4;
-  *(float *)SR_VEC_LANES(128, masked_bits_2, i32) = *(float *)&a4 + 2.0;
-  if ( (a7 & 1) != 0 )
-    red = 1056964608;
-  else
-    red = 1048576000;
-  /* 0x1400FE97E: x + 2 (0x1400FE932), width - 4 (0x1400FE919); the C had passed x and an undefined width */
-  sr_renderer_draw_flat_rect(
-    sr_export_float_lane_container(sr_text_float_bits(*(float *)&x + 2.0f)),
-    *(double *)SR_VEC_LANES(128, masked_bits_2, i64),
-    sr_text_float_bits(a5 - 4.0f),
-    a6 - 4.0,
-    0,
-    red,
-    red,
-    red,
-    1065353216);
-  table_value = (int)dword_140404A6C[input_value + 280649319];
-  text_size = 16.0;
-  if ( !dword_140404A6C[3597 * table_value + 71856270] || dword_140404A6C[table_value + 284023074] )
-    text_size = 12.0;
-  unused_written_slot_5 = 1065353216;
-  unused_written_slot_4 = 1065353216;
-  unused_written_slot_3 = 1065353216;
-  text_x = (float)(a5 * 0.5) + *(float *)&x;
-  unused_written_slot_2 = 1065353216;
-  unused_written_slot = 1;
-  sr_text_draw_recovered((char *)(((intptr_t)dword_140404A6C - 0x404a6cLL) + 14388 * table_value + 291638372), text_x, sr_text_bits_float((unsigned)(uintptr_t)((unsigned int *)(unsigned int)_mm_cvtsi128_si32(masked_bits_2))), text_size, 1u, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, NULL) /* 0x1400FEA10 */;
-  scaled_index = dword_140404A6C[3597 * dword_140404A6C[input_value + 280649319] + 71856265];
-  crt_sprintf(text, "%03d-%04d", scaled_index / 0x2710, scaled_index % 0x2710);
-  unused_written_slot_5 = 1065353216;
-  saved_masked_bits = masked_bits;
-  *(float *)SR_VEC_LANES(128, saved_masked_bits, i32) = *(float *)SR_VEC_LANES(128, masked_bits, i32) + 18.0;
-  unused_written_slot_4 = 1065353216;
-  unused_written_slot_3 = 1065353216;
-  unused_written_slot_2 = 1065353216;
-  unused_written_slot = 1;
-  sr_text_draw_recovered(text, text_x, sr_text_bits_float((unsigned)(uintptr_t)((unsigned int *)(unsigned int)_mm_cvtsi128_si32(saved_masked_bits))), 12.0, 1u, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, NULL) /* 0x1400FEA9E */;
-  if ( dword_140404A6C[dword_140404A6C[input_value + 280649319] + 284023074] )
-  {
-    *(float *)SR_VEC_LANES(128, masked_bits, i32) = *(float *)SR_VEC_LANES(128, masked_bits, i32) + 30.0;
-    unused_written_slot_5 = 1065353216;
-    unused_written_slot_4 = 1065353216;
-    unused_written_slot_3 = 1065353216;
-    unused_written_slot_2 = 1065353216;
-    unused_written_slot = 1;
-    sr_text_draw_recovered("MUTED", text_x, sr_text_bits_float((unsigned)(uintptr_t)((unsigned int *)(unsigned int)_mm_cvtsi128_si32(masked_bits))), 16.0, 1u, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f, NULL) /* 0x1400FEAFD */;
-  }
-  return 0; /* no result: rax is residue at 0x1400FEB02 */
+  menu_mute_row((unsigned)a1, a2, menu_coordinate(a3), menu_coordinate(a4), a5, a6, a7);
+  return 0;
 }
-#undef unused_frame_slot_0
-#undef unused_written_slot
-#undef unused_written_slot_2
-#undef unused_written_slot_3
-#undef unused_written_slot_4
-#undef unused_written_slot_5
-#undef text
-#undef unused_frame_slot_592
 
 //----- (00000001400FF3C0) ----------------------------------------------------
 double            sub_1400FF3C0(__int64 a1, int a2)

@@ -1,0 +1,9 @@
+drop the horizontal sky falloff
+float facing = dot * dot + 1.0f;
+----
+float facing = 1.0f;
+====
+use equal weights for ambient directions
+expf(-(color * up)) * 0.75f
+----
+expf(-(color * up)) * 0.5f

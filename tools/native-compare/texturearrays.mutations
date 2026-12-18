@@ -1,0 +1,9 @@
+Wrong noise bias
+(noise + noise) + 130.0f
+----
+(noise + noise) + 120.0f
+====
+Wrong mask height
+mask.height * 128.0f
+----
+mask.height * 64.0f

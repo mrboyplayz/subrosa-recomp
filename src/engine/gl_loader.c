@@ -1,5 +1,8 @@
 #include <stddef.h>
 #include <stdint.h>
+#include <stdio.h>
+#include <string.h>
+#include "crt.h"
 #include "gl_loader.h"
 #include "memory.h"
 
@@ -865,4 +868,178 @@ static const GlSlot gl_load_3_3_slots[] = {
 void gl_load_3_3(GlResolver resolve)
 {
     load_group(&unk_140404888, gl_load_3_3_slots, sizeof gl_load_3_3_slots / sizeof gl_load_3_3_slots[0], resolve);
+}
+
+enum {
+    GL_VERSION = 0x1F02,
+    GL_EXTENSIONS = 0x1F03,
+    GL_NUM_EXTENSIONS = 0x821D,
+};
+
+extern int32_t dword_140404A68;
+extern long long j__realloc_base_sr(long long buffer, long long bytes);
+
+#define gl_version_minor SR_GLOBAL(int32_t, 0x140404A6CULL)
+#define gl_loader_major SR_GLOBAL(int32_t, 0x144980D98ULL)
+#define gl_loader_minor SR_GLOBAL(int32_t, 0x144980D9CULL)
+#define gl_extension_string SR_GLOBAL(const char *, 0x144980DA0ULL)
+#define gl_extension_count SR_GLOBAL(int32_t, 0x144980DA8ULL)
+#define gl_extension_list SR_GLOBAL(char **, 0x144980DB0ULL)
+
+typedef const char *(*GlStringQuery)(unsigned int name);
+typedef const char *(*GlIndexedStringQuery)(unsigned int name, unsigned int index);
+typedef void (*GlIntegerQuery)(unsigned int name, int *value);
+
+static int version_at_least(int major, int minor, int required_major, int required_minor)
+{
+    return major > required_major || (major == required_major && minor >= required_minor);
+}
+
+/* 0x140091880. Keep the actual version and cap procedure loading at GL 3.3. */
+uint32_t gl_read_version(void)
+{
+    static const char *const prefixes[] = {"OpenGL ES-CM ", "OpenGL ES-CL ", "OpenGL ES "};
+    static const struct {
+        int major, minor;
+        int32_t *flag;
+    } version_flags[] = {
+        {1, 1, &dword_140302FF0}, {1, 2, &dword_140302FF4},
+        {1, 3, &unk_140404090}, {1, 4, &unk_140404094}, {1, 5, &unk_140404128},
+        {2, 0, &unk_14040412C}, {2, 1, &unk_1404044B0},
+        {3, 0, &unk_1404044B4}, {3, 1, &unk_140404788},
+        {3, 2, &unk_14040478C}, {3, 3, &unk_140404888},
+    };
+    const char *version = (*(GlStringQuery *)(void *)slot_glGetString)(GL_VERSION);
+    if (!version)
+        return 0;
+    for (size_t i = 0; i < sizeof prefixes / sizeof prefixes[0]; i++) {
+        size_t length = strlen(prefixes[i]);
+        if (strncmp(version, prefixes[i], length) == 0) {
+            version += length;
+            break;
+        }
+    }
+
+    int32_t major = 0, minor = 0;
+    sscanf(version, "%d.%d", &major, &minor);
+    dword_140404A68 = major;
+    gl_version_minor = minor;
+    SR_GLOBAL(int32_t, 0x144980CB0ULL) = version_at_least(major, minor, 1, 0);
+    for (size_t i = 0; i < sizeof version_flags / sizeof version_flags[0]; i++)
+        *version_flags[i].flag = version_at_least(major, minor, version_flags[i].major, version_flags[i].minor);
+    if (unk_140404888) {
+        gl_loader_major = 3;
+        gl_loader_minor = 3;
+    } else {
+        gl_loader_major = major;
+        gl_loader_minor = minor;
+    }
+    return (uint32_t)major;
+}
+
+static int collect_indexed_extensions(void)
+{
+    gl_extension_count = 0;
+    (*(GlIntegerQuery *)(void *)slot_glGetIntegerv)(GL_NUM_EXTENSIONS, &gl_extension_count);
+    if (gl_extension_count > 0) {
+        size_t bytes = (size_t)gl_extension_count * sizeof(char *);
+        char **list = (char **)(uintptr_t)j__realloc_base_sr((long long)(uintptr_t)gl_extension_list, (long long)bytes);
+        if (!list)
+            return 0;
+        gl_extension_list = list;
+    }
+    if (!gl_extension_list)
+        return 0;
+
+    for (uint32_t index = 0; index < (uint32_t)gl_extension_count; index++) {
+        const char *extension = (*(GlIndexedStringQuery *)(void *)slot_glGetStringi)(GL_EXTENSIONS, index);
+        size_t length = strlen(extension) + 1;
+        char *copy = crt_malloc(length);
+        if (copy)
+            memcpy(copy, extension, length);
+        gl_extension_list[index] = copy;
+    }
+    return 1;
+}
+
+/* 0x14009E070. Collect extension data and leave it available to the caller. */
+int gl_read_extensions(void)
+{
+    if (gl_loader_major >= 3)
+        return collect_indexed_extensions();
+    gl_extension_string = (*(GlStringQuery *)(void *)slot_glGetString)(GL_EXTENSIONS);
+    return 1;
+}
+
+static const char clip_control_name[] = "GL_ARB_clip_control";
+
+static int legacy_has_clip_control(const char *extensions)
+{
+    while (extensions) {
+        const char *match = strstr(extensions, clip_control_name);
+        if (!match)
+            break;
+        const char *after = match + sizeof clip_control_name - 1;
+        if ((match == extensions || match[-1] == ' ') && (*after == '\0' || *after == ' '))
+            return 1;
+        extensions = after;
+    }
+    return 0;
+}
+
+/* 0x140091BA0. Consume the extension list to detect ARB_clip_control. */
+int gl_find_clip_control(void)
+{
+    if (!gl_read_extensions())
+        return 0;
+    int supported = 0;
+    if (gl_loader_major < 3) {
+        supported = legacy_has_clip_control(gl_extension_string);
+    } else {
+        for (int i = 0; i < gl_extension_count; i++) {
+            const char *extension = gl_extension_list[i];
+            if (extension && strcmp(extension, clip_control_name) == 0) {
+                supported = 1;
+                break;
+            }
+        }
+    }
+    unk_14040488C = supported;
+
+    if (gl_extension_list) {
+        for (int i = 0; i < gl_extension_count; i++)
+            crt_free(gl_extension_list[i]);
+        crt_free(gl_extension_list);
+        gl_extension_list = NULL;
+    }
+    return 1;
+}
+
+/* 0x1400A6700. Load core procedures, then discover and load clip control. */
+int gl_initialize(GlResolver resolve)
+{
+    dword_140404A68 = 0;
+    gl_version_minor = 0;
+    GlStringQuery query = (GlStringQuery)(uintptr_t)resolve("glGetString");
+    *(GlStringQuery *)(void *)slot_glGetString = query;
+    if (!query || !query(GL_VERSION))
+        return 0;
+
+    gl_read_version();
+    gl_load_1_0(resolve);
+    gl_load_1_1(resolve);
+    gl_load_1_2(resolve);
+    gl_load_1_3(resolve);
+    gl_load_1_4(resolve);
+    gl_load_1_5(resolve);
+    gl_load_2_0(resolve);
+    gl_load_2_1(resolve);
+    gl_load_3_0(resolve);
+    gl_load_3_1(resolve);
+    gl_load_3_2(resolve);
+    gl_load_3_3(resolve);
+    if (!gl_find_clip_control())
+        return 0;
+    gl_load_clip_control(resolve);
+    return dword_140404A68 != 0 || gl_version_minor != 0;
 }

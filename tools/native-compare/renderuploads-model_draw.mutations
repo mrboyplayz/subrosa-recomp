@@ -1,0 +1,4 @@
+halve the adjacency upload size
+multiply_int(24, mesh->triangle_count)
+----
+multiply_int(12, mesh->triangle_count)

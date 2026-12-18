@@ -1,4 +1,5 @@
 #include "shared_client.h"
+#include "../engine/shader_program.h"
 
 //----- (000000014001A1C0) ----------------------------------------------------
 #ifndef SR_FRAME_TYPES
@@ -3213,83 +3214,8 @@ _BOOL8            sub_14003ED30(
 //----- (0000000140077710) ----------------------------------------------------
 void sub_140077710()
 {
-  __int64 unused_local;
-  __int64 unused_frame_slot_0;
-  __int64 unused_local_2;
-  __int64 unused_local_3;
-  int iteration_count;
-  __int64 unused_local_4;
-  __int64 unused_local_5;
-  unsigned int *state_address;
-  __int16 scaled_index;
-  __int64 unused_local_6;
-  /* Stack locals keep their original frame adjacency (see frameify.py). */
-  _Alignas(16) unsigned char sr_frame_140077710[32];
-#define integer_difference (*(int (*))(void *)(sr_frame_140077710 + 0)) /* [rsp+60h] */
-#define byte_cursor (*(char * (*))(void *)(sr_frame_140077710 + 8)) /* [rsp+68h] */
-#define byte_cursor_2 (*(char * (*))(void *)(sr_frame_140077710 + 16)) /* [rsp+70h] */
-
-  renderer_ui_program = glCreateProgram();
-  g_1ABD4AC04 = glCreateShader(35633);
-  g_1ABD4AC08 = glCreateShader(35632);
-  byte_cursor = (char *)sr_mem_1402b21b0;
-  byte_cursor_2 = (char *)sr_mem_1402b2320;
-  glShaderSource(g_1ABD4AC04, 1, (const char *const *)&byte_cursor, nullptr);
-  glCompileShader(g_1ABD4AC04);
-  glAttachShader(renderer_ui_program, g_1ABD4AC04);
-  glShaderSource(g_1ABD4AC08, 1, (const char *const *)&byte_cursor_2, nullptr);
-  glCompileShader(g_1ABD4AC08);
-  glAttachShader(renderer_ui_program, g_1ABD4AC08);
-  glLinkProgram(renderer_ui_program);
-  glUseProgram(renderer_ui_program);
-  renderer_ui_matrix_uniform = glGetUniformLocation(renderer_ui_program, "modelviewprojectionmatrix");
-  g_1ABD4AC34 = glGetUniformLocation(renderer_ui_program, "tex_color");
-  glUniform1i(g_1ABD4AC34, 0);
-  glGenVertexArrays(1, &g_1ABD4AC98);
-  glGenBuffers(1, &renderer_quad_buffer);
-  glGenTextures(1, &renderer_white_texture);
-  glBindTexture(3553, renderer_white_texture);
-  glTexParameteri(3553, 10242, 33071);
-  glTexParameteri(3553, 10243, 33071);
-  glTexParameteri(3553, 10240, 9728);
-  glTexParameteri(3553, 10241, 9728);
-  integer_difference = -1;
-  iteration_count = 0;
-  glTexImage2D(3553,
-    0,
-    6408,
-    1,
-    1,
-    0,
-    6408,
-    5121,
-    &integer_difference);
-  glGenBuffers(1, &g_1AD299468);
-  glGenBuffers(1, &g_1AD29946C);
-  glBindVertexArray(g_1ABD4AC98);
-  glBindBuffer(34962, g_1AD299468);
-  glBufferData(34962, 2359296, 0, 35040);
-  state_address = &g_1AD299474;
-  do
-  {
-    state_address += 3;
-    scaled_index = 4 * iteration_count++;
-    *((_WORD *)state_address - 8) = scaled_index;
-    *((_WORD *)state_address - 5) = scaled_index;
-    *((_WORD *)state_address - 7) = scaled_index + 1;
-    *((_WORD *)state_address - 6) = scaled_index + 2;
-    *((_WORD *)state_address - 3) = scaled_index + 3;
-    *((_WORD *)state_address - 4) = scaled_index + 2;
-  }
-  while ( iteration_count < 0x4000 );
-  glBindBuffer(34963, g_1AD29946C);
-  glBufferData(34963, 196608, &g_1AD299470, 35044);
-  glBindBuffer(34963, 0);
-  g_1AD059444 = -1;
+  renderer_initialize_ui();
 }
-#undef integer_difference
-#undef byte_cursor
-#undef byte_cursor_2
 
 //----- (00000001401885C0) ----------------------------------------------------
 __int64            sub_1401885C0(int *a1, int a2, int a3)

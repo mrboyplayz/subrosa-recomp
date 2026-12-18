@@ -43,7 +43,7 @@ typedef struct RendererBatch {
 #define renderer_batch (&SR_GLOBAL(RendererBatch, 0x1AD059440ULL))
 
 void renderer_batch_vertex3f(float x, float y, float z);   /* 0x14007D420 */
-void renderer_batch_vertex2f(float x, float y);            /* 0x14007D230 */
+uint32_t renderer_batch_vertex2f(float x, float y);        /* 0x14007D230, returns the float offset */
 void renderer_batch_vertex3fv(const float *position);      /* 0x14007D520 */
 void renderer_batch_vertex2fv(const float *position);      /* 0x14007D320 */
 void renderer_batch_flush(void);                           /* 0x14006E0D0 */
@@ -78,6 +78,7 @@ typedef struct RendererQuadScratch {
 #define renderer_ui_program        SR_GLOBAL(uint32_t, 0x1ABD4AC00ULL)
 #define renderer_ui_matrix_uniform SR_GLOBAL(int32_t, 0x1ABD4AC14ULL)
 #define renderer_ui_matrix         (renderer_camera->model_view_projection)
+#define renderer_white_texture     SR_GLOBAL(uint32_t, 0x1ABD4AC94ULL)
 #define renderer_quad_buffer       SR_GLOBAL(uint32_t, 0x1ABD4AC9CULL)
 
 /* One image inside an atlas texture. 48 bytes. */

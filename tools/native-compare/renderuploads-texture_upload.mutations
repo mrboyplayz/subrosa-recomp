@@ -1,0 +1,4 @@
+average the same pixel twice
+top[sample] + top[sample + 4] + bottom[sample] + bottom[sample + 4]
+----
+top[sample] + top[sample] + bottom[sample] + bottom[sample + 4]

@@ -1,4 +1,7 @@
+#include "../engine/client_bootstrap.h"
 #include "shared_client.h"
+#include "../engine/world_block_maintenance.h"
+#include "../engine/renderer_state.h"
 #include "../engine/record_slots.h"
 
 // 14012250F: conditional instruction was optimized away because edx.4==2
@@ -88,53 +91,7 @@ __int64            sub_140127900(__int64 a1, __int64 a2)
 //----- (000000014012AF00) ----------------------------------------------------
 void sub_14012AF00()
 {
-  unsigned int *state_address;
-  __int64 running_total;
-  unsigned __int64 running_total_2;
-  unsigned int *buffer_cursor;
-  __int64 remaining_count;
-  __int64 i;
-  __int64 table_value;
-
-  state_address = &g_154164248;
-  running_total = 0;
-  running_total_2 = 0;
-  do
-  {
-    if ( *(state_address - 3074) )
-    {
-      buffer_cursor = state_address;
-      remaining_count = 512;
-      do
-      {
-        if ( (*buffer_cursor & 0xE0000000) == 0x80000000 )
-          *buffer_cursor &= 0xFF00FFFF;
-        buffer_cursor[2560] = 0;
-        ++buffer_cursor;
-        --remaining_count;
-      }
-      while ( remaining_count );
-      for ( i = 0; i < 4; ++i )
-      {
-        if ( running_total_2 <= 0x6C413B8 )
-        {
-          table_value = (int)dword_140404A6C[running_total + 83200503 + i];
-          dword_140404A6C[running_total + 83200503 + i] = -1;
-          if ( (unsigned int)table_value <= 0x3FF )
-          {
-            dword_140404A6C[8969 * table_value + 73991662] = -1;
-            sub_1401941F0(0, table_value);
-            sub_1401941F0(3, table_value);
-            sub_1401941F0(5, table_value);
-          }
-        }
-      }
-    }
-    running_total_2 += 27720LL;
-    state_address += 6930;
-    running_total += 6930;
-  }
-  while ( (__int64)state_address < (__int64)&g_15ADAC248 );
+  world_reset_block_meshes();
 }
 
 //----- (000000014012BD30) ----------------------------------------------------
@@ -272,8 +229,7 @@ void            sub_14012C100(float *a1, float *a2)
 //----- (000000014012C450) ----------------------------------------------------
 __int64 sub_14012C450()
 {
-  crt_chdir(&g_182A7D340);
-  return crt_chdir(&g_182A7D140);
+  return client_visit_profile();
 }
 
 //----- (000000014012C6D0) ----------------------------------------------------
@@ -1990,17 +1946,10 @@ __int64            sub_1401386C0(
         unsigned int a9,
         unsigned int a10)
 {
-  unsigned int input_value;
-  unsigned int input_value_2;
-
-  input_value = a4;
-  input_value_2 = a3;
-  glStencilFuncSeparate(1029, a1, a3, a4);
-  glStencilMaskSeparate(1029, 0xFFFFFFFFLL);
-  glStencilOpSeparate(1029, a5, a6, a7);
-  glStencilFuncSeparate(1028, a2, input_value_2, input_value);
-  glStencilMaskSeparate(1028, 0xFFFFFFFFLL);
-  return ((__int64 (*)(_QWORD, _QWORD, _QWORD, _QWORD))glStencilOpSeparate)(1028, a8, a9, a10);
+  const unsigned back[3] = {a5, a6, a7};
+  const unsigned front[3] = {a8, a9, a10};
+  renderer_set_stencil_faces(a1, a2, (int)a3, (unsigned)a4, back, front);
+  return 0;
 }
 
 //----- (0000000140139560) ----------------------------------------------------

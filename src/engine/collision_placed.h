@@ -45,4 +45,20 @@ int collision_capsule_placed_mesh(PlacedMeshHit *hit, const PlacedMesh *mesh,
                                   const float (*placed)[3], const float from[3],
                                   const float to[3], float radius);
 
+/* 0x140033B50: place the mesh before testing the capsule. */
+int collision_capsule_mesh(PlacedMeshHit *hit, const PlacedMesh *mesh,
+                           const float position[3], const float rotation[9],
+                           const float from[3], const float to[3], float radius);
+
+/* 0x1400DA960: trace a segment against the placed mesh. On a miss only the
+   fraction is set to 1. A quad uses its first triangle's normal for both halves. */
+int collision_trace_placed_mesh(CollisionMeshHit *hit, const PlacedMesh *mesh,
+                                const float (*placed)[3], const float from[3],
+                                const float to[3]);
+
+/* 0x1400DA8E0: place the mesh before tracing the segment. */
+int collision_trace_mesh(CollisionMeshHit *hit, const PlacedMesh *mesh,
+                         const float position[3], const float rotation[9],
+                         const float from[3], const float to[3]);
+
 #endif

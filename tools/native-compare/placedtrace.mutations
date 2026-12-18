@@ -1,0 +1,30 @@
+Skip the capsule mesh translation
+    collision_place_mesh(placed, mesh, position, rotation);
+    return collision_capsule_placed_mesh(hit, mesh, placed, from, to, radius);
+----
+    const float origin[3] = {0};
+    collision_place_mesh(placed, mesh, origin, rotation);
+    return collision_capsule_placed_mesh(hit, mesh, placed, from, to, radius);
+====
+Ignore the segment mesh rotation
+    collision_place_mesh(placed, mesh, position, rotation);
+    return collision_trace_placed_mesh(hit, mesh, placed, from, to);
+----
+    const float identity[9] = {1,0,0, 0,1,0, 0,0,1};
+    collision_place_mesh(placed, mesh, position, identity);
+    return collision_trace_placed_mesh(hit, mesh, placed, from, to);
+====
+Skip the second half of every quad
+            if (g->faces[face].corner_count == 4)
+                trace_placed_triangle(hit, normal, from, to, a, c, d);
+----
+====
+Keep the last accepted face instead of the closest
+    if (fraction >= hit->fraction)
+        return;
+----
+====
+Report misses with zero fraction
+    hit->fraction = 1.0f;
+----
+    hit->fraction = 0.0f;

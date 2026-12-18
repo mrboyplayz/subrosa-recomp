@@ -1,0 +1,9 @@
+Drop head smoothing
+view->position, head, 0.5f
+----
+view->position, head, 1.0f
+====
+Wrong damping
+correction[i] * 0.5f
+----
+correction[i] * 0.125f

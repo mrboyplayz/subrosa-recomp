@@ -1,0 +1,4 @@
+swap red and blue in the TGA stream
+screenshot_put_byte((rgba >> 16) & 255u, file);
+----
+screenshot_put_byte(rgba & 255u, file);

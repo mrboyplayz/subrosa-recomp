@@ -55,13 +55,15 @@ unsigned int net_replication_distance_priority(float distance)
    the value transfers. */
 uint64_t net_replication_encode_delta(uint32_t *field, int reference, int use_delta, int full_bits)
 {
-    if (!use_delta) {
+    uint32_t delta = use_delta ? *field - (uint32_t)reference : 0;
+    /* Outside [-256, 255] (0x14010E85F) the full value goes out as when
+       deltas are off. */
+    if (!use_delta || ((uint32_t)(delta + 8) > 0xF && (uint32_t)(delta + 256) > 0x1FF)) {
         uint32_t marker = 1;
         net_write_bits(&marker, 1);
         net_write_bits(&marker, 1);
         return (uint64_t)net_write_bits(field, full_bits);
     }
-    uint32_t delta = *field - (uint32_t)reference;
     if ((uint32_t)(delta + 8) <= 0xF) {
         uint32_t zero = 0;
         inline_write_bits(zero, 1);

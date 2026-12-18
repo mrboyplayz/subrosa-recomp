@@ -23,7 +23,6 @@
 /* GL names, as in world_particles.c. */
 #define gl_buffer_name(index)  (&SR_GLOBAL(uint32_t, 0x183E9B0C0ULL))[2 * (index)]
 #define gl_texture_name(index) SR_GLOBAL(uint32_t, 0x183F7CC2CULL + 176ULL * (uint64_t)(int64_t)(index))
-#define renderer_white_texture SR_GLOBAL(uint32_t, 0x1ABD4AC94ULL)
 
 /* Textures and the buffer used here. */
 #define effect_texture          SR_GLOBAL(int32_t, 0x183EBE43CULL)   /* holes, drops and sparks */

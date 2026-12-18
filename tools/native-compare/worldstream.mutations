@@ -1,0 +1,29 @@
+Ignore stream index allocation failure
+    if (world_stream_vertex_error || world_stream_index_error)
+----
+    if (world_stream_vertex_error)
+====
+Bind the second index buffer name
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, model_buffers[2 * (int64_t)world_stream_index_buffer_slot]);
+----
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, model_buffers[2 * (int64_t)world_stream_index_buffer_slot + 1]);
+====
+Read normals at the wrong byte offset
+        glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, WORLD_STREAM_VERTEX_BYTES, (const void *)(uintptr_t)36);
+----
+        glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, WORLD_STREAM_VERTEX_BYTES, (const void *)(uintptr_t)32);
+====
+Skip the last material slot
+    for (int material = 0; material < WORLD_STREAM_MATERIALS; material++) {
+----
+    for (int material = 0; material < WORLD_STREAM_MATERIALS - 1; material++) {
+====
+Use the lit world shader for array textures
+    WorldStreamProgram shader = stream_program(material == world_stream_arrays_material);
+----
+    WorldStreamProgram shader = stream_program(0);
+====
+Leave the last texture unit active after drawing
+        if (mode == 0)
+            glActiveTexture(GL_TEXTURE0);
+----

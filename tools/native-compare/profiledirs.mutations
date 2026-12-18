@@ -1,0 +1,21 @@
+wrong count
+SR_GLOBAL(uint32_t, 0x1602E12E0ULL) = 0;
+----
+SR_GLOBAL(uint32_t, 0x1602E12E0ULL) = 1;
+====
+wrong filename
+crt_sprintf(filename, "client2.csk");
+----
+crt_sprintf(filename, "client.csk");
+====
+wrong profile path
+return &SR_GLOBAL(unsigned char, 0x182A7D340ULL);
+----
+return &SR_GLOBAL(unsigned char, 0x182A7D140ULL);
+====
+skip return to game
+crt_chdir(profile_directory());
+    return crt_chdir(game_directory());
+----
+crt_chdir(profile_directory());
+    return 0;

@@ -19,6 +19,16 @@ typedef struct SceneEntry {
 _Static_assert(sizeof(SceneEntry) == 0x78, "scene entry stride");
 #define scene_queue_count SR_GLOBAL(int32_t, 0x18417E1B4ULL)
 #define scene_queue (&SR_GLOBAL(SceneEntry, 0x1841821B8ULL))
+#define scene_order (&SR_GLOBAL(int32_t, 0x18417E1B8ULL))
+#define scene_mark_count SR_GLOBAL(int32_t, 0x1841FA224ULL)
+
+typedef struct SceneMark {
+    float corners[4][3], normal[3], distance;
+    int32_t facing;
+} SceneMark;
+_Static_assert(sizeof(SceneMark) == 68, "scene mark stride");
+#define scene_marks (&SR_GLOBAL(SceneMark, 0x1841FA228ULL))
+void scene_build_world_queue(void); /* 0x1400212E0 */
 
 /* Appends an entry unless the queue is full (4,096): the model twice, the
  * four texture words, flags, position and rotation, scale 1 and four zeros.

@@ -1,0 +1,14 @@
+Drop transform feedback varying
+*record, 3, off_140301DB0
+----
+*record, 2, off_140301DB0
+====
+Wrong sampler
+glUniform1i(*depth, 0)
+----
+glUniform1i(*depth, 2)
+====
+Wrong sky field
+*uniform_location(record, 0x14), 1, unk_1402F61B8
+----
+*uniform_location(record, 0x18), 1, unk_1402F61B8

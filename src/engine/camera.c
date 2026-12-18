@@ -149,6 +149,35 @@ void camera_begin_perspective(int x, int y, int width, int height,
     reset_view_and_model();
 }
 
+void camera_begin_target_perspective(int x, int y, int width, int height,
+                                     float z_near, float z_far, float tan_half_fov)
+{
+    float x_scale = 1.0f / renderer_canvas_width;
+    float y_scale = 1.0f / renderer_canvas_height;
+    int32_t rows_below = truncate_float(renderer_canvas_height - (float)add_int(y, height));
+    int32_t left = truncate_float((float)multiply_int(x, renderer_target_width) * x_scale);
+    int32_t bottom = truncate_float((float)multiply_int(rows_below, renderer_target_height) * y_scale);
+    int32_t pixel_width = truncate_float((float)multiply_int(width, renderer_target_width) * x_scale);
+    int32_t pixel_height = truncate_float((float)multiply_int(height, renderer_target_height) * y_scale);
+    glViewport(left, bottom, pixel_width, pixel_height);
+    glScissor(left, bottom, pixel_width, pixel_height);
+
+    float *projection = renderer_camera->projection;
+    float aspect = (float)height / (float)width;
+    memset(projection, 0, sizeof renderer_camera->projection);
+    projection[0] = z_near / (z_near * tan_half_fov);
+    projection[5] = z_near / ((aspect * tan_half_fov) * z_near);
+    projection[11] = -1.0f;
+    if (renderer_reverse_depth) {
+        projection[14] = z_near;
+    } else {
+        float z_scale = 1.0f / (z_far - z_near);
+        projection[10] = -((z_near + z_far) * z_scale);
+        projection[14] = (z_scale * z_near) * (z_far * -2.0f);
+    }
+    reset_view_and_model();
+}
+
 void camera_set_view(const float eye[3], const float rotation[9])
 {
     RendererCamera *camera = renderer_camera;

@@ -1,0 +1,16 @@
+swap the fragment and geometry sources
+const char *sources[] = {vertex, fragment, geometry};
+----
+const char *sources[] = {vertex, geometry, fragment};
+====
+reverse the last UI triangle
+        *index++ = (uint16_t)(vertex + 2);
+        *index++ = (uint16_t)(vertex + 3);
+----
+        *index++ = (uint16_t)(vertex + 3);
+        *index++ = (uint16_t)(vertex + 2);
+====
+skip the last client texture
+i < 2048;
+----
+i < 2047;

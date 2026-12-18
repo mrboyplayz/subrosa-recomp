@@ -1,0 +1,9 @@
+Wrong normal mode
+!flat_shading && mode != -2
+----
+0
+====
+Wrong boundary adjacency
+other == -1 ? i : 3 * other
+----
+other == -1 ? 0 : 3 * other

@@ -1,0 +1,17 @@
+use the recovered decompiler clear color
+glClearColor(0.125f, 0.125f, 0.125f, 0.0f);
+        glStencilMask(UINT32_MAX);
+----
+glClearColor(0.375f, 0.375f, 0.375f, 0.0f);
+        glStencilMask(UINT32_MAX);
+====
+draw the sky into all six faces
+        if (face != 2)
+            render_frame_draw_sky_face(1.0f, rotation);
+----
+        render_frame_draw_sky_face(1.0f, rotation);
+====
+invert the clip depth convention
+renderer_reverse_depth ? GL_ZERO_TO_ONE : GL_NEGATIVE_ONE_TO_ONE
+----
+renderer_reverse_depth ? GL_NEGATIVE_ONE_TO_ONE : GL_ZERO_TO_ONE

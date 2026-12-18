@@ -1,4 +1,6 @@
 #include "shared_client.h"
+#include "../engine/gl_proc.h"
+#include "../engine/render_support.h"
 #include "../engine/record_slots.h"
 #include "../engine/physics.h"
 
@@ -1484,28 +1486,7 @@ __int64            sub_1400A65B0(_DWORD *a1, int *a2)
 //----- (00000001400A6670) ----------------------------------------------------
 __int64 sub_1400A6670()
 {
-  __int64 int64_result;
-  __int64 result;
-  unsigned int saved_call_status;
-
-  int64_result = ((__int64 (           *)(     __int16 *))LoadLibraryW)(L"opengl32.dll");
-  g_144980D88 = int64_result;
-  if ( !int64_result )
-    return 0;
-  g_144980D90 = ((__int64 (           *)(__int64,      char *))GetProcAddress)(
-                                            int64_result,
-                                            "wglGetProcAddress");
-  if ( !g_144980D90 )
-    return 0;
-  result = sub_1400A6700((__int64 (           *)(     char *))sub_14009E190);
-  saved_call_status = result;
-  if ( g_144980D88 )
-  {
-    ((void (*)(void))FreeLibrary)();
-    result = saved_call_status;
-    g_144980D88 = 0;
-  }
-  return result;
+  return (unsigned)gl_initialize_windows();
 }
 
 // 14026E2F8: invalid function type 'HMODULE (__stdcall *LoadLibraryW)(LPCWSTR lpLibFileName)' has been ignored
@@ -1645,107 +1626,8 @@ __int64            sub_1400A7620(     __m128i *a1)
 //----- (00000001400A7A40) ----------------------------------------------------
 void            sub_1400A7A40(float a1, float a2, float a3, float a4, float a5)
 {
-  float input_value = a2; // xmm1_4: y0 (0x1400A7A7C); Hex-Rays had lost it
-  float input_value_2 = a3; // xmm2_4: x1 (0x1400A7A62)
-  float cached_input_value;
-  float cached_input_value_2;
-  float component_delta;
-  float component_delta_2;
-  float square_root;
-  float scaled_ratio;
-  float scaled_ratio_2;
-  char iteration_count;
-  __int64 element_index;
-  float component_delta_3;
-  float weighted_sum;
-  float weighted_sum_2;
-  float weighted_sum_3;
-  float weighted_sum_4;
-  float component_sum;
-  float component_sum_2;
-  __int64 unrecovered_register_value;
-  __int64 unrecovered_register_value_2;
-  __int64 masked_bits;
-  float weighted_sum_5;
-  float weighted_sum_6;
-  float weighted_sum_7;
-  float weighted_sum_8;
-  float component_sum_3;
-  float component_sum_4;
-  __int64 void_2;
-  /* Stack locals keep their original frame adjacency (see frameify.py). */
-  _Alignas(16) unsigned char sr_frame_1400A7A40[16];
-#define position (*(float (*))(void *)(sr_frame_1400A7A40 + 0)) /* [rsp+20h] */
-#define unused_written_slot (*(float (*))(void *)(sr_frame_1400A7A40 + 4)) /* [rsp+24h] */
-#define unused_written_slot_2 (*(int (*))(void *)(sr_frame_1400A7A40 + 8)) /* [rsp+28h] */
-
-  cached_input_value = input_value_2;
-  cached_input_value_2 = input_value;
-  component_delta = a4 - input_value;
-  component_delta_2 = input_value_2 - a1;
-  square_root = fsqrt((float)(component_delta * component_delta) + (float)(component_delta_2 * component_delta_2));
-  if ( square_root == 0.0 )
-  {
-    scaled_ratio = 0.0;
-    scaled_ratio_2 = 0.0;
-  }
-  else
-  {
-    scaled_ratio = component_delta_2 * (float)(1.0 / square_root);
-    scaled_ratio_2 = component_delta * (float)(1.0 / square_root);
-  }
-  iteration_count = 0;
-  g_1AD059440 = 2;
-  element_index = 0;
-  g_1AD059448 = 0;
-  unused_written_slot_2 = 0;
-  component_delta_3 = -scaled_ratio;
-  g_1AD05944C = 9;
-  do
-  {
-    weighted_sum = a5 * *(float *)&dword_140404A6C[2 * element_index + 346696314];
-    weighted_sum_2 = a5 * *(float *)&dword_140404A6C[2 * element_index + 346696315];
-    weighted_sum_3 = (float)(scaled_ratio * weighted_sum_2) + (float)(scaled_ratio_2 * weighted_sum);
-    weighted_sum_4 = (float)(component_delta_3 * weighted_sum) + (float)(scaled_ratio_2 * weighted_sum_2);
-    if ( (unsigned __int64)element_index >= 0x20 )
-    {
-      component_sum = weighted_sum_3 + a1;
-      component_sum_2 = weighted_sum_4 + cached_input_value_2;
-    }
-    else
-    {
-      component_sum = weighted_sum_3 + cached_input_value;
-      component_sum_2 = weighted_sum_4 + a4;
-    }
-    unused_written_slot = component_sum_2;
-    position = component_sum;
-    sr_renderer_batch_vertex3fv((unsigned int *)&position, a2, a3);
-    masked_bits = ++iteration_count & 0x3F;
-    weighted_sum_5 = a5 * *(float *)&dword_140404A6C[2 * masked_bits + 346696314];
-    weighted_sum_6 = a5 * *(float *)&dword_140404A6C[2 * masked_bits + 346696315];
-    weighted_sum_7 = (float)(scaled_ratio * weighted_sum_6) + (float)(scaled_ratio_2 * weighted_sum_5);
-    weighted_sum_8 = (float)(component_delta_3 * weighted_sum_5) + (float)(scaled_ratio_2 * weighted_sum_6);
-    if ( (iteration_count & 0x3Fu) >= 0x20 )
-    {
-      component_sum_3 = weighted_sum_7 + a1;
-      component_sum_4 = weighted_sum_8 + cached_input_value_2;
-    }
-    else
-    {
-      component_sum_3 = weighted_sum_7 + cached_input_value;
-      component_sum_4 = weighted_sum_8 + a4;
-    }
-    unused_written_slot = component_sum_4;
-    position = component_sum_3;
-    sr_renderer_batch_vertex3fv((unsigned int *)&position, unrecovered_register_value, unrecovered_register_value_2);
-    ++element_index;
-  }
-  while ( element_index < 64 );
-  sr_renderer_batch_flush(void_2, a2, a3);
+  render_capsule_outline(a1, a2, a3, a4, a5);
 }
-#undef position
-#undef unused_written_slot
-#undef unused_written_slot_2
 
 //----- (00000001400B94B0) ----------------------------------------------------
 __int64            sub_1400B94B0(int a1, int a2)

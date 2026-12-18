@@ -1,0 +1,9 @@
+Wrong blend direction
+(to - from) * fraction + from
+----
+(from - to) * fraction + from
+====
+Change delay clamp
+target_ms - step_ms * 20.0f
+----
+target_ms - step_ms * 10.0f

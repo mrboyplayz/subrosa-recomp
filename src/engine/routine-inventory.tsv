@@ -1,0 +1,1120 @@
+address	scope	status	client_symbol	client_module	engine_function	role
+0x140001000	game	decompiled	sub_140001000	client_startup.c		
+0x1400011E0	game	decompiled	sub_1400011E0	client_startup.c		
+0x1400012C0	game	decompiled	sub_1400012C0	client_startup.c		
+0x140001300	game	decompiled	sub_140001300	client_startup.c		
+0x140001330	render-support	engine-wrapper	app_main_utf8_candidate	client_startup.c	client_startup	Client startup and GL texture initialization
+0x140001BB0	game	decompiled	sub_140001BB0	client_startup.c		
+0x140001BC0	game	decompiled	sub_140001BC0	client_startup.c		
+0x140001BD0	game	decompiled	vsprintf_s_l	client_startup.c		
+0x140001C20	game	decompiled	sub_140001C20	client_startup.c		
+0x140001C90	game	decompiled	sub_140001C90	client_startup.c		
+0x140001D00	game	decompiled	vswprintf_c_l	client_startup.c		
+0x140001D70	game	decompiled	unknown_libname_994	client_startup.c		
+0x140001DD0	game	decompiled	sub_140001DD0	client_startup.c		
+0x140001E30	game	decompiled	sub_140001E30	client_startup.c		
+0x140001F20	game	decompiled	sub_140001F20	client_startup.c		
+0x140002D00	game	decompiled	sub_140002D00	client_recovery_000000.c		
+0x140003460	game	decompiled	sub_140003460	client_recovery_000000.c		
+0x140003760	game	decompiled	sub_140003760	client_recovery_000000.c		
+0x1400038E0	game	decompiled	sub_1400038E0	client_recovery_000000.c		
+0x140004140	game	decompiled	sub_140004140	client_recovery_000000.c		
+0x140005160	game	engine-wrapper	sr_physics_add_world_contact	client_physics_bonds.c	physics_add_world_contact	
+0x1400052C0	game	engine-wrapper	sr_physics_add_contact	client_physics_bonds.c	physics_add_contact	
+0x1400054F0	game	decompiled	sub_1400054F0	client_recovery_000000.c		
+0x1400066B0	game	decompiled	sub_1400066B0	client_recovery_000000.c		
+0x140006F70	game	decompiled	sub_140006F70	client_collision.c		
+0x140007490	game	engine-wrapper	sub_140007490	client_recovery_000000.c	net_slot_claim	
+0x140007550	game	decompiled	sub_140007550	client_recovery_000000.c		
+0x140007C90	game	decompiled	sub_140007C90	client_vehicles.c		
+0x140007EA0	game	decompiled	sub_140007EA0	client_recovery_000000.c		
+0x140008020	game	decompiled	sub_140008020	client_humans.c		
+0x140008440	game	decompiled	sub_140008440	client_humans.c		
+0x140008BB0	game	decompiled	sub_140008BB0	client_vehicles.c		
+0x140008E40	game	decompiled	sub_140008E40	client_vehicles.c		
+0x1400090C0	game	decompiled	sub_1400090C0	client_recovery_000000.c		
+0x140009340	game	decompiled	sub_140009340	client_vehicles.c		
+0x1400096B0	game	decompiled	sub_1400096B0	client_recovery_000000.c		
+0x140009A00	game	decompiled	sub_140009A00	client_vehicles.c		
+0x140009BA0	game	decompiled	sub_140009BA0	client_vehicles.c		
+0x140009E30	game	decompiled	sub_140009E30	client_vehicles.c		
+0x14000B5F0	game	engine-wrapper	sr_math_angle_difference	client_math.c	math_angle_difference	
+0x14000B650	game	engine-wrapper	sub_14000B650	client_recovery_000000.c	world_vehicle_countdown	
+0x14000B7D0	game	engine-wrapper	sub_14000B7D0	client_recovery_000000.c	world_set_block_tagged	
+0x14000B950	game	decompiled	sub_14000B950	client_blocks.c		
+0x14000C180	game	decompiled	sub_14000C180	client_blocks.c		
+0x14000C4C0	game	decompiled	sub_14000C4C0	client_blocks.c		
+0x14000E8B0	game	decompiled	sub_14000E8B0	client_recovery_000000.c		
+0x14000EF70	game	decompiled	sub_14000EF70	client_recovery_000000.c		
+0x14000F830	game	decompiled	sub_14000F830	client_blocks.c		
+0x140010020	game	engine-wrapper	sr_world_create_chunk_slot	client_world_blocks.c	world_create_chunk_slot	
+0x140010110	game	decompiled	sub_140010110	client_blocks.c		
+0x140012490	game	engine-wrapper	sr_world_create_block_record	client_world_blocks.c	world_create_block_record	
+0x140012670	game	decompiled	sub_140012670	client_blocks.c		
+0x140012940	renderer	engine-wrapper	sub_140012940	client_recovery_000000.c	world_release_block_mesh	Release all channels of a block quarter mesh
+0x1400129D0	game	engine-wrapper	sr_world_block_unknown_8_at	client_world_blocks.c	world_block_unknown_8_at	
+0x140012B10	game	engine-wrapper	sr_world_block_unknown_8_origin	client_world_blocks.c	world_block_unknown_8_origin	
+0x140012CA0	game	engine-wrapper	sr_world_block_unknown_1008_last	client_world_blocks.c	world_block_unknown_1008_last	
+0x140012DE0	game	engine-wrapper	sr_world_block_unknown_1008_at	client_world_blocks.c	world_block_unknown_1008_at	
+0x140012F30	game	engine-wrapper	sub_140012F30	client_recovery_000000.c	world_block_unknown_808_at	
+0x140013020	game	engine-wrapper	sr_world_block_record_at	client_world_blocks.c	world_block_record_at	
+0x140013120	game	decompiled	sub_140013120	client_blocks.c		
+0x140016130	game	decompiled	sub_140016130	client_blocks.c		
+0x140016450	game	engine-wrapper	sr_world_block_unknown_3008_at	client_world_blocks.c	world_block_unknown_3008_at	
+0x140016590	game	engine-wrapper	sr_world_block_unknown_3008_origin	client_world_blocks.c	world_block_unknown_3008_origin	
+0x140016720	game	engine-wrapper	sr_world_block_unknown_3808_at	client_world_blocks.c	world_block_unknown_3808_at	
+0x140016870	game	engine-wrapper	sr_world_block_at	client_world_blocks.c	world_block_at	
+0x1400169B0	game	engine-wrapper	sr_world_block_gone_at	client_world_blocks.c	world_block_gone_at	
+0x140016AF0	game	decompiled	sub_140016AF0	client_blocks.c		
+0x140016C80	game	engine-wrapper	sub_140016C80	client_blocks.c	blocks_set_voxel_unknown_3008	
+0x140016E30	game	engine-wrapper	sr_world_set_block_unknown_3008	client_world_blocks.c	world_set_block_unknown_3008	
+0x140016F60	game	engine-wrapper	sub_140016F60	client_blocks.c	blocks_set_voxel_id	
+0x140017110	game	engine-wrapper	sr_world_set_block_gone	client_world_blocks.c	world_set_block_gone	
+0x140017260	game	engine-wrapper	sr_world_set_block_unknown_4808	client_world_blocks.c	world_set_block_unknown_4808	
+0x1400173C0	game	engine-wrapper	sr_world_mark_block_record	client_world_blocks.c	world_mark_block_record	
+0x1400174D0	game	decompiled	sub_1400174D0	client_recovery_000000.c		
+0x140017890	renderer	engine-wrapper	sub_140017890	client_recovery_000000.c	world_invalidate_block_meshes	Invalidate cached meshes for one active block
+0x140017910	game	decompiled	sub_140017910	client_blocks.c		
+0x140017AC0	game	engine-wrapper	sub_140017AC0	client_blocks.c	blocks_set_voxel_unknown_8	
+0x140017C40	game	engine-wrapper	sub_140017C40	client_recovery_000000.c	world_set_block_unknown_808	
+0x140017CA0	game	decompiled	sub_140017CA0	client_blocks.c		
+0x140018CA0	game	decompiled	sub_140018CA0	client_blocks.c		
+0x140019000	game	decompiled	sub_140019000	client_recovery_000000.c		
+0x140019140	game	decompiled	sub_140019140	client_blocks.c		
+0x1400194B0	game	decompiled	sub_1400194B0	client_blocks.c		
+0x140019940	game	decompiled	sub_140019940	client_blocks.c		
+0x140019C10	game	decompiled	sub_140019C10	client_blocks.c		
+0x14001A050	game	decompiled	sub_14001A050	client_blocks.c		
+0x14001A1C0	game	decompiled	__attribute__	client_city.c		
+0x14001A590	game	decompiled	sub_14001A590	client_blocks.c		
+0x14001A990	game	decompiled	sub_14001A990	client_blocks.c		
+0x14001B390	game	decompiled	sub_14001B390	client_blocks.c		
+0x14001B5C0	game	engine-wrapper	sub_14001B5C0	client_recovery_000000.c	corner_table_rotate	
+0x14001B6A0	renderer	engine-wrapper	sub_14001B6A0	client_renderer.c	render_frame_filter_cubemap	Filter a shading cubemap across nine mip levels and six faces
+0x14001BF70	game	engine-wrapper	sr_physics_solve_joint	client_physics_joints.c	physics_solve_joint	
+0x14001C780	game	engine-wrapper	sr_physics_prepare_joint	client_physics_joints.c	physics_prepare_joint	
+0x14001CBB0	game	engine-wrapper	sr_physics_solve_point_velocity	client_physics_joints.c	physics_solve_point_velocity	
+0x14001D080	game	engine-wrapper	sr_physics_solve	client_physics_solve.c	physics_solve	
+0x14001FB90	game	engine-wrapper	sr_physics_expire_bonds	client_physics_bonds.c	physics_expire_bonds	
+0x14001FD20	game	decompiled	sub_14001FD20	client_recovery_000000.c		
+0x140020000	game	decompiled	sub_140020000	client_recovery_020000.c		
+0x140020130	game	decompiled	sub_140020130	client_recovery_020000.c		
+0x140020580	game	decompiled	sub_140020580	client_blocks.c		
+0x1400212E0	renderer	engine-wrapper	sub_1400212E0	client_renderer.c	scene_build_world_queue	Populate and depth-sort the world scene queue
+0x140022DF0	renderer	engine-wrapper	sub_140022DF0	client_blocks.c	model_skin_character	Skin character meshes and optional pieces into the transform feedback buffer
+0x140023A20	game	engine-wrapper	sub_140023A20	client_recovery_020000.c	world_set_marked_voxel_pair	
+0x140023AC0	game	decompiled	sub_140023AC0	client_city.c		
+0x140026830	game	decompiled	asset_load_building_sbb_candidate	client_world_assets.c		
+0x140026E70	game	decompiled	sub_140026E70	client_city.c		
+0x140027230	game	decompiled	sub_140027230	client_city.c		
+0x140027690	game	engine-wrapper	sub_140027690	client_city.c	city_match_names_a	
+0x140027A60	game	engine-wrapper	sub_140027A60	client_city.c	city_match_names_b	
+0x140027B40	game	engine-wrapper	sub_140027B40	client_city.c	city_match_names_c	
+0x140027C20	game	engine-wrapper	sub_140027C20	client_city.c	city_match_names_d	
+0x140027D00	game	decompiled	sub_140027D00	client_recovery_020000.c		
+0x140028790	game	decompiled	sub_140028790	client_city.c		
+0x140028BD0	game	decompiled	sub_140028BD0	client_city.c		
+0x140029120	game	decompiled	sub_140029120	client_city.c		
+0x140029800	render-support	engine-wrapper	sub_140029800	client_renderer.c	asset_transfer_items	Read the asset item-record table
+0x1400299C0	game	decompiled	sub_1400299C0	client_vehicles.c		
+0x14002A680	game	engine-wrapper	sr_world_build_race_track	client_world_streets.c	world_build_race_track	
+0x14002A9A0	game	engine-wrapper	sr_world_build_train_route	client_world_streets.c	world_build_train_route	
+0x14002B9C0	game	decompiled	sub_14002B9C0	client_recovery_020000.c		
+0x14002CE50	game	engine-wrapper	sr_world_expire_bullets	client_world_bullets.c	world_expire_bullets	
+0x14002CF10	game	engine-wrapper	sr_physics_apply_inverse_inertia	client_physics_kernels.c	physics_apply_inverse_inertia	
+0x14002D050	game	engine-wrapper	sr_math_mat3_relative_axis_angle	client_math_rotation.c	math_mat3_relative_axis_angle	
+0x14002D2D0	game	engine-wrapper	sr_physics_apply_inverse_inertia4	client_physics_kernels.c	physics_apply_inverse_inertia4	
+0x14002D370	game	engine-wrapper	sr_collision_triangle_weights	client_collision_queries.c	collision_triangle_weights	
+0x14002D820	game	engine-wrapper	sr_physics_limit_slide	client_physics_motion.c	physics_limit_slide	
+0x14002D9B0	game	engine-wrapper	sr_physics_limit_slide_capped	client_physics_motion.c	physics_limit_slide_capped	
+0x14002DB60	game	decompiled	sub_14002DB60	client_humans.c		
+0x14002E730	game	decompiled	sub_14002E730	client_recovery_020000.c		
+0x14002EDF0	game	decompiled	sub_14002EDF0	client_recovery_020000.c		
+0x14002EFF0	game	decompiled	sub_14002EFF0	client_humans.c		
+0x14002FA00	renderer	engine-wrapper	sub_14002FA00	client_renderer.c	render_scene_follow_view	Update view orientation through matrix rotation and quaternion conversion
+0x140030590	game	decompiled	sub_140030590	client_recovery_020000.c		
+0x140031530	game	decompiled	sub_140031530	client_collision.c		
+0x140032E60	game	decompiled	sub_140032E60	client_collision.c		
+0x140033610	game	decompiled	sub_140033610	client_recovery_020000.c		
+0x1400337B0	game	decompiled	sub_1400337B0	client_collision.c		
+0x140033B50	game	engine-wrapper	sub_140033B50	client_recovery_020000.c	collision_capsule_mesh	Place an item mesh and test a capsule against its faces
+0x140033BE0	game	engine-wrapper	sr_collision_capsule_placed_mesh	client_collision_placed.c	collision_capsule_placed_mesh	
+0x140033FE0	game	decompiled	sub_140033FE0	client_collision.c		
+0x140034370	game	decompiled	sub_140034370	client_recovery_020000.c		
+0x1400346F0	game	decompiled	sub_1400346F0	client_recovery_020000.c		
+0x140034AE0	game	decompiled	sub_140034AE0	client_recovery_020000.c		
+0x140035690	game	engine-wrapper	sr_collision_sphere_triangle	client_collision_queries.c	collision_sphere_triangle	
+0x140035B70	game	engine-wrapper	sr_collision_sphere_triangle_face	client_collision_queries.c	collision_sphere_triangle_face	
+0x140035E50	game	engine-wrapper	sr_collision_sweep_train	client_collision_queries.c	collision_sweep_train	
+0x140037220	game	engine-wrapper	sr_collision_sweep_vehicle	client_collision_queries.c	collision_sweep_vehicle	
+0x140037DE0	game	decompiled	sub_140037DE0	client_city.c		
+0x140037FE0	game	decompiled	sub_140037FE0	client_blocks.c		
+0x140038130	game	engine-wrapper	sr_world_grid_alloc_cell_block	client_recovery_020000.c	world_grid_alloc_cell_block	
+0x140038230	game	engine-wrapper	sr_world_grid_query_items	client_world_grid.c	world_grid_query_items	
+0x140038480	game	engine-wrapper	sub_140038480	client_recovery_020000.c	noise_cosine_mix	
+0x1400384F0	game	engine-wrapper	sub_1400384F0	client_recovery_020000.c	noise_value_2d	
+0x1400387E0	game	decompiled	sub_1400387E0	client_recovery_020000.c		
+0x14003A0F0	render-support	engine-wrapper	sub_14003A0F0	client_renderer.c	controller_poll	Poll controller axes, buttons, and hats
+0x14003B920	game	engine-wrapper	sr_game_frame	client_frame.c	game_frame	
+0x14003C6F0	game	engine-wrapper	sr_parser_token_matches	client_text_parser.c	parser_token_matches	
+0x14003C760	game	decompiled	sub_14003C760	client_collision.c		
+0x14003D830	game	decompiled	sub_14003D830	client_recovery_020000.c		
+0x14003DAE0	game	decompiled	sub_14003DAE0	client_recovery_020000.c		
+0x14003DE80	game	decompiled	sub_14003DE80	client_collision.c		
+0x14003E100	game	decompiled	sub_14003E100	client_recovery_020000.c		
+0x14003E4B0	game	decompiled	sub_14003E4B0	client_blocks.c		
+0x14003ED30	game	decompiled	sub_14003ED30	client_city.c		
+0x14003F0B0	game	decompiled	sub_14003F0B0	client_recovery_020000.c		
+0x14003FA40	game	engine-wrapper	sub_14003FA40	client_recovery_020000.c	terrain_height_update	
+0x14003FB90	game	engine-wrapper	sub_14003FB90	client_recovery_020000.c	terrain_triangle_add	
+0x140040490	game	decompiled	sub_140040490	client_vehicles.c		
+0x140041B80	game	decompiled	sub_140041B80	client_recovery_040000.c		
+0x140042930	game	decompiled	sub_140042930	client_humans.c		
+0x1400447C0	game	decompiled	sub_1400447C0	client_recovery_040000.c		
+0x140044920	game	decompiled	sub_140044920	client_recovery_040000.c		
+0x1400453F0	game	decompiled	sub_1400453F0	client_recovery_040000.c		
+0x140045420	game	decompiled	sub_140045420	client_recovery_040000.c		
+0x1400462B0	game	decompiled	sub_1400462B0	client_vehicles.c		
+0x140048090	game	engine-wrapper	sr_collision_find_free_contact	client_collision_contacts.c	collision_find_free_contact	
+0x140048110	game	decompiled	sub_140048110	client_physics.c		
+0x140048BA0	game	decompiled	sub_140048BA0	client_vehicles.c		
+0x140048DA0	game	engine-wrapper	sr_collision_mesh_contact	client_collision_mesh.c	collision_mesh_contact	
+0x14004A130	game	engine-wrapper	sr_collision_mesh_point_sweep	client_collision_mesh.c	collision_mesh_point_sweep	
+0x14004A1D0	game	engine-wrapper	sr_collision_mesh_point_faces	client_collision_mesh.c	collision_mesh_point_faces	
+0x14004A480	game	engine-wrapper	sr_collision_mesh_transform	client_collision_mesh.c	collision_mesh_transform	
+0x14004A670	game	decompiled	sub_14004A670	client_vehicles.c		
+0x14004A7A0	game	decompiled	sub_14004A7A0	client_collision.c		
+0x14004BFC0	game	decompiled	sub_14004BFC0	client_recovery_040000.c		
+0x14004C4C0	game	engine-wrapper	sr_text_compare_bytes	client_text_helpers.c	text_compare_bytes	
+0x14004C4E0	renderer	engine-wrapper	shader_compile_program	client_recovery_040000.c	shader_build_program	Compile, link, and validate a shader program
+0x14004C960	game	engine-wrapper	sr_disk_for_item_drive	client_disk_files.c	disk_for_item_drive	
+0x14004C9C0	game	decompiled	sub_14004C9C0	client_recovery_040000.c		
+0x14004CCB0	game	decompiled	sub_14004CCB0	client_terminal.c		
+0x14004CE30	renderer	engine-wrapper	sub_14004CE30	client_recovery_040000.c	model_upload_built_mesh	Store the built mesh and upload its vertex and adjacency buffers
+0x14004D170	game	decompiled	sub_14004D170	client_blocks.c		
+0x14004D390	game	decompiled	sub_14004D390	client_vehicles.c		
+0x14004D750	game	decompiled	sub_14004D750	client_vehicles.c		
+0x14004DA50	game	engine-wrapper	sub_14004DA50	client_vehicles.c	spawn_request_add	
+0x14004DB20	game	decompiled	sub_14004DB20	client_blocks.c		
+0x14004DE30	game	decompiled	sub_14004DE30	client_collision.c		
+0x14004E160	game	engine-wrapper	sr_physics_create_distance_bond	client_physics_create.c	physics_create_distance_bond	
+0x14004E2E0	game	engine-wrapper	sr_physics_create_level_bond	client_physics_create.c	physics_create_level_bond	
+0x14004E430	game	engine-wrapper	sr_physics_create_body_bond	client_physics_create.c	physics_create_body_bond	
+0x14004E5B0	game	engine-wrapper	sr_physics_create_rotation_bond	client_physics_create.c	physics_create_rotation_bond	
+0x14004E6E0	game	decompiled	sub_14004E6E0	client_recovery_040000.c		
+0x14004E8A0	game	engine-wrapper	sr_world_fire_bullet	client_world_bullets.c	world_fire_bullet	
+0x14004EB60	game	decompiled	sub_14004EB60	client_recovery_040000.c		
+0x14004FDB0	game	decompiled	sub_14004FDB0	client_recovery_040000.c		
+0x140050280	game	decompiled	sub_140050280	client_recovery_040000.c		
+0x1400504C0	game	decompiled	sub_1400504C0	client_recovery_040000.c		
+0x140050C80	game	decompiled	sub_140050C80	client_physics.c		
+0x140050EF0	game	engine-wrapper	sr_disk_create	client_disk.c	disk_create	
+0x140050F90	game	engine-wrapper	sr_item_link_text_line	client_item_text.c	item_link_text_line	
+0x140051170	game	engine-wrapper	sr_item_allocate_text_record	client_item_text.c	item_allocate_text_record	
+0x140051230	game	engine-wrapper	sr_event_bullet	client_events.c	event_bullet	
+0x1400512D0	game	engine-wrapper	sr_event_bullet_hit	client_events.c	event_bullet_hit	
+0x140051480	game	engine-wrapper	sr_event_message	client_events.c	event_message	
+0x140051560	game	engine-wrapper	sr_event_block_update	client_events.c	event_block_update	
+0x1400515E0	game	engine-wrapper	sr_event_sound	client_events.c	event_sound	
+0x140051650	game	engine-wrapper	sr_event_item_sound	client_events.c	event_item_sound	
+0x1400516B0	game	engine-wrapper	sr_world_event_block_gone	client_world_blocks.c	world_event_block_gone	
+0x140051730	game	engine-wrapper	sr_event_block_hit	client_events.c	event_block_hit	
+0x1400518B0	game	engine-wrapper	sr_event_corporation_door	client_events.c	event_corporation_door	
+0x140051940	game	engine-wrapper	sr_item_phone_changed	client_item_phone.c	item_phone_changed	
+0x1400519F0	game	engine-wrapper	sr_event_mission_update	client_events.c	event_mission_update	
+0x140051B00	game	engine-wrapper	sr_event_mission_text_line	client_events.c	event_mission_text_line	
+0x140051BD0	game	engine-wrapper	sr_event_mission_text	client_events.c	event_mission_text	
+0x140051CF0	game	engine-wrapper	sr_event_vehicle_removed	client_events.c	event_vehicle_removed	
+0x140051DC0	game	engine-wrapper	sr_event_player_update	client_events.c	event_player_update	
+0x140051F50	game	engine-wrapper	sr_event_player_finance	client_events.c	event_player_finance	
+0x140051FF0	game	engine-wrapper	sr_event_type21	client_events.c	event_type21	
+0x140052090	game	engine-wrapper	sr_event_stock_prices	client_events.c	event_stock_prices	
+0x1400521A0	game	decompiled	sub_1400521A0	client_recovery_040000.c		
+0x140052240	game	decompiled	sub_140052240	client_recovery_040000.c		
+0x140053840	game	decompiled	sub_140053840	client_humans.c		
+0x140054130	game	decompiled	sr_CreateItem	client_items.c		
+0x140054750	game	decompiled	sub_140054750	client_recovery_040000.c		
+0x1400555C0	game	decompiled	sub_1400555C0	client_recovery_040000.c		
+0x140055FA0	game	engine-wrapper	sr_human_create_joint_bond	client_human_body.c	human_create_joint_bond	
+0x1400561C0	game	decompiled	sub_1400561C0	client_recovery_040000.c		
+0x140056560	game	decompiled	sub_140056560	client_recovery_040000.c		
+0x140056980	render-support	engine-wrapper	sub_140056980	client_renderer.c	world_load	Load map data and textures and rebuild the geometry pools
+0x1400584B0	game	decompiled	sub_1400584B0	client_terminal.c		
+0x1400588F0	game	engine-wrapper	sub_1400588F0	client_vehicles.c	vehicle_name_slot_add	
+0x1400589A0	game	decompiled	sub_1400589A0	client_recovery_040000.c		
+0x1400590B0	game	decompiled	sub_1400590B0	client_recovery_040000.c		
+0x140059640	game	decompiled	sub_140059640	client_recovery_040000.c		
+0x140059920	game	decompiled	sub_140059920	client_recovery_040000.c		
+0x14005A0E0	game	decompiled	sub_14005A0E0	client_recovery_040000.c		
+0x14005A990	game	decompiled	sub_14005A990	client_recovery_040000.c		
+0x14005AF40	game	decompiled	sub_14005AF40	client_recovery_040000.c		
+0x14005B840	game	decompiled	sub_14005B840	client_recovery_040000.c		
+0x14005BCA0	game	decompiled	sr_CreateVehicle	client_vehicles.c		
+0x14005CBB0	game	engine-wrapper	sr_physics_create_point	client_physics_create.c	physics_create_point	
+0x14005CCF0	game	decompiled	sub_14005CCF0	client_recovery_040000.c		
+0x14005CF80	game	engine-wrapper	sr_physics_create_body	client_physics_create.c	physics_create_body	
+0x14005D1F0	game	decompiled	sub_14005D1F0	client_recovery_040000.c		
+0x14005D4C0	game	decompiled	sub_14005D4C0	client_recovery_040000.c		
+0x14005D550	game	decompiled	sub_14005D550	client_recovery_040000.c		
+0x14005D920	game	decompiled	sub_14005D920	client_vehicles.c		
+0x14005E520	game	decompiled	sub_14005E520	client_recovery_040000.c		
+0x14005E860	game	decompiled	sub_14005E860	client_recovery_040000.c		
+0x14005ED40	game	engine-wrapper	sub_14005ED40	client_recovery_040000.c	audio_play_at_reach	
+0x14005EE40	game	engine-wrapper	sr_world_add_effect	client_world_effects.c	world_add_effect	
+0x14005F150	game	engine-wrapper	sr_world_spawn_particle	client_world_particles.c	world_spawn_particle	
+0x14005F370	game	decompiled	sub_14005F370	client_recovery_040000.c		
+0x14005F400	game	decompiled	sub_14005F400	client_recovery_040000.c		
+0x14005F5A0	game	decompiled	sub_14005F5A0	client_recovery_040000.c		
+0x14005F6E0	game	engine-wrapper	sr_world_add_street	client_world_streets.c	world_add_street	
+0x1400603A0	game	engine-wrapper	sr_world_add_rail	client_world_streets.c	world_add_rail	
+0x140061950	game	decompiled	sub_140061950	client_vehicles.c		
+0x140061A60	game	decompiled	sub_140061A60	client_vehicles.c		
+0x1400636E0	game	decompiled	sub_1400636E0	client_vehicles.c		
+0x140064FF0	game	decompiled	sub_140064FF0	client_mesh_build.c		
+0x1400656E0	game	decompiled	sub_1400656E0	client_vehicles.c		
+0x140065AE0	game	decompiled	sr_audio_generate_synth_sound	client_audio_synthesis.c		
+0x140066EE0	game	decompiled	sub_140066EE0	client_mesh_build.c		
+0x140067970	game	decompiled	sub_140067970	client_vehicles.c		
+0x1400689A0	game	decompiled	sub_1400689A0	client_block_geometry.c		
+0x140068F80	game	decompiled	sr_cpu_has_sse41	client_startup.c		
+0x140068FC0	renderer	engine-wrapper	sub_140068FC0	client_texture_atlas.c	texture_atlas_add_image	Load source textures and populate the texture atlas
+0x140069400	game	decompiled	sr_audio_output_callback	client_audio_mixer.c		
+0x140069440	game	decompiled	sub_140069440	client_audio_mixer.c		
+0x140069580	game	engine-wrapper	sr_audio_capture_available	client_audio.c	audio_capture_available	
+0x140069630	game	decompiled	sr_audio_initialize	client_audio_mixer.c		
+0x140069930	game	engine-wrapper	sr_audio_load_pcm16	client_audio_samples.c	audio_load_pcm16	
+0x140069A00	game	decompiled	sr_audio_load_hrtf	client_audio_mixer.c		
+0x140069DE0	game	decompiled	sub_140069DE0	client_audio_mixer.c		
+0x140069FA0	game	engine-wrapper	sr_audio_play_at	client_audio.c	audio_play_at	
+0x14006A140	game	engine-wrapper	sr_audio_channel_play	client_audio_mixer.c	audio_channel_play	
+0x14006A240	game	engine-wrapper	sr_audio_channel_play_at	client_audio_mixer.c	audio_channel_play_at	
+0x14006A380	game	engine-wrapper	sr_audio_capture_write	client_audio.c	audio_capture_write	
+0x14006A5C0	game	decompiled	sub_14006A5C0	client_audio_mixer.c		
+0x14006A5F0	game	decompiled	sub_14006A5F0	client_physics.c		
+0x14006B4C0	game	engine-wrapper	sr_audio_mix_channel	client_audio_mixer.c	audio_mix_channel	
+0x14006B6F0	game	engine-wrapper	sr_audio_mix_emitter	client_audio_mixer.c	audio_mix_emitter	
+0x14006B850	game	engine-wrapper	sr_audio_update_mix	client_audio_mixer.c	audio_mix_output	
+0x14006BB10	game	decompiled	__attribute__	client_audio_mixer.c		
+0x14006BDC0	render-support	engine-wrapper	sr_auth_draw_status	client_auth.c	menu_auth_status	Calls sr_text_draw_recovered
+0x14006BED0	game	decompiled	sub_14006BED0	client_master_network.c		
+0x14006C360	game	decompiled	sub_14006C360	client_vehicles.c		
+0x14006C510	game	engine-wrapper	sub_14006C510	client_packet_streams.c	net_stream_optional_index	
+0x14006C570	game	engine-wrapper	sub_14006C570	client_packet_streams.c	net_stream_signed_field	
+0x14006C5E0	game	decompiled	sub_14006C5E0	client_vehicles.c		
+0x14006C670	game	engine-wrapper	sr_text_label_id	client_text_helpers.c	text_label_id	
+0x14006C780	renderer	engine-wrapper	sr_camera_update_letterbox	client_camera.c	camera_update_letterbox	Update the canvas dimensions and letterbox
+0x14006C870	game	engine-wrapper	sr_text_scan_matches	client_text_helpers.c	text_scan_matches	
+0x14006C980	game	engine-wrapper	sr_text_compare_bytes_alt	client_text_helpers.c	text_compare_bytes	
+0x14006CA30	renderer	engine-wrapper	sub_14006CA30	client_texture_atlas.c	atlas_create	Create the first atlas texture with clamped linear sampling
+0x14006CCA0	game	decompiled	sub_14006CCA0	client_vehicles.c		
+0x14006CD90	game	decompiled	sub_14006CD90	client_vehicles.c		
+0x14006CFF0	renderer	engine-wrapper	sr_renderer_draw_textured_rect	client_renderer_primitives.c	renderer_draw_textured_rect	Draw a textured rectangle from canvas coordinates
+0x14006D300	renderer	engine-wrapper	sr_CSDrawAtlasEntry	client_renderer_primitives.c	renderer_draw_atlas_sprite	Draw a sprite from its atlas entry
+0x14006D660	renderer	engine-wrapper	sr_renderer_draw_flat_rect	client_renderer_primitives.c	renderer_draw_flat_rect	Draw a solid rectangle
+0x14006D930	renderer	engine-wrapper	sr_CSDrawText	client_text.c	text_draw	Lay out and draw formatted bitmap text
+0x14006DB90	renderer	engine-wrapper	sr_text_draw_glyphs	client_text.c	text_draw_glyphs	Emit glyph vertices from a bitmap font
+0x14006E0D0	renderer	engine-wrapper	sr_renderer_batch_flush	client_renderer_primitives.c	renderer_batch_flush	Upload and draw the pending vertex batch
+0x14006E2D0	renderer	engine-wrapper	sr_renderer_batch_draw	client_renderer_primitives.c	renderer_batch_draw	Draw the pending batch with the current shader
+0x14006E4C0	game	engine-wrapper	sr_text_scan_past	client_text_helpers.c	text_scan_past	
+0x14006E530	render-support	engine-wrapper	sr_text_format	client_text.c	text_format	UI or text module
+0x14006EC40	game	engine-wrapper	sr_math_triangle_normal	client_math.c	math_triangle_normal	
+0x14006ECE0	game	decompiled	sub_14006ECE0	client_blocks.c		
+0x14006EDD0	game	decompiled	sub_14006EDD0	client_blocks.c		
+0x14006F060	render-support	engine-wrapper	sr_text_width	client_text.c	text_width	UI or text module
+0x14006F120	game	engine-wrapper	sr_text_copy_visible_label	client_text_helpers.c	text_copy_visible_label	
+0x14006F1F0	render-support	engine-wrapper	sr_DrawMenuButton	client_menu.c	menu_button	UI or text module
+0x14006F380	render-support	engine-wrapper	sub_14006F380	client_widgets.c	menu_test_popup	Calls sr_DrawMenuButton
+0x14006F5A0	render-support	engine-wrapper	sr_DrawMenuButtonSelectable	client_menu.c	menu_selectable	UI or text module
+0x14006F750	game	decompiled	sub_14006F750	client_menu_widgets.c		
+0x14006F8D0	game	decompiled	sr_DrawMenuList	client_ui.c		
+0x14006FD10	render-support	engine-wrapper	sr_menu_group	client_menu.c	menu_group	UI or text module
+0x14006FEB0	game	decompiled	sub_14006FEB0	client_widgets.c		
+0x140070060	game	decompiled	sr_DrawMenuTextBox	client_ui.c		
+0x140070200	game	decompiled	sub_140070200	client_widgets.c		
+0x140070380	render-support	engine-wrapper	sr_menu_allocate_widget	client_menu.c	menu_allocate_widget	UI or text module
+0x1400707C0	game	decompiled	sub_1400707C0	client_widgets.c		
+0x140070B90	game	engine-wrapper	sr_menu_begin_grid	client_menu_widgets.c	menu_begin_grid	
+0x140070BD0	render-support	engine-wrapper	sub_140070BD0	client_menu_widgets.c	menu_file_dialog	Calls sr_DrawMenuButton
+0x140070FF0	game	decompiled	sub_140070FF0	client_menu_widgets.c		
+0x1400711D0	game	decompiled	sub_1400711D0	client_widgets.c		
+0x140071440	render-support	engine-wrapper	sr_DrawMenuSlider	client_menu.c	menu_slider	UI or text module
+0x140071640	game	engine-wrapper	sr_menu_label	client_menu_labels.c	menu_label	
+0x140071910	render-support	engine-wrapper	sr_DrawMenuToggle	client_menu.c	menu_toggle	UI or text module
+0x140071AA0	render-support	engine-wrapper	sr_menu_toggle_mask	client_menu.c	menu_toggle_mask	UI or text module
+0x140071C20	game	decompiled	sub_140071C20	client_menu_widgets.c		
+0x1400722C0	game	engine-wrapper	sub_1400722C0	client_menu_widgets.c	menu_text_delete_selection	
+0x140072450	render-support	engine-wrapper	sr_DrawMenu	client_ui.c	menu_present	Calls glBindTexture
+0x140072760	render-support	engine-wrapper	sub_140072760	client_menu_widgets.c	menu_draw_button	Calls sr_renderer_draw_flat_rect, sr_text_draw_recovered
+0x1400729D0	render-support	engine-wrapper	sub_1400729D0	client_menu_widgets.c	menu_draw_custom	Calls sr_camera_begin_2d
+0x140072A90	render-support	engine-wrapper	sub_140072A90	client_menu_widgets.c	menu_draw_choice	Calls sr_camera_begin_2d, sr_renderer_draw_flat_rect, sr_text_draw_recovered
+0x140072CA0	render-support	engine-wrapper	sub_140072CA0	client_menu_widgets.c	menu_draw_toggle	Calls sr_renderer_draw_flat_rect, sr_text_draw_recovered
+0x140072F90	render-support	engine-wrapper	sub_140072F90	client_menu_widgets.c	menu_draw_edit	Calls sr_renderer_draw_flat_rect, sr_text_draw_recovered
+0x140073430	render-support	engine-wrapper	sub_140073430	client_menu_widgets.c	menu_draw_widget	Calls sr_camera_begin_2d, sr_renderer_draw_flat_rect, sr_text_draw_recovered
+0x140073860	render-support	engine-wrapper	sub_140073860	client_menu_widgets.c	menu_draw_grid	Calls sr_renderer_draw_flat_rect, sr_text_draw_recovered, sr_camera_set_scissor
+0x140073C40	render-support	engine-wrapper	sub_140073C40	client_menu_widgets.c	menu_draw_scroll	Calls sr_renderer_draw_flat_rect
+0x140073D90	render-support	engine-wrapper	sub_140073D90	client_menu_widgets.c	menu_draw_float_slider	Calls sr_renderer_draw_flat_rect, sr_text_draw_recovered
+0x140074040	render-support	engine-wrapper	sub_140074040	client_menu_widgets.c	menu_draw_integer_slider	Calls sr_renderer_draw_flat_rect, sr_text_draw_recovered
+0x1400742F0	render-support	engine-wrapper	sub_1400742F0	client_menu_widgets.c	menu_draw_mask	Calls sr_renderer_draw_flat_rect, sr_text_draw_recovered
+0x1400745F0	render-support	engine-wrapper	sub_1400745F0	client_widgets.c	menu_draw_panel	Calls glBindTexture, glDisable
+0x140074C50	game	engine-wrapper	sr_menu_text_hit_index	client_menu_text.c	menu_text_hit_index	
+0x140074CE0	game	engine-wrapper	sr_menu_text_prefix_width	client_menu_text.c	menu_text_prefix_width	
+0x140074E50	game	decompiled	sub_140074E50	client_widgets.c		
+0x140075340	game	engine-wrapper	sr_menu_pop_clip	client_menu_clip.c	menu_pop_clip	
+0x1400753C0	game	engine-wrapper	sr_menu_pop_size	client_menu_state.c	menu_pop_size	
+0x140075460	game	engine-wrapper	sr_menu_push_clip	client_menu_clip.c	menu_push_clip	
+0x1400755F0	game	engine-wrapper	sr_menu_push_size	client_menu_state.c	menu_push_size	
+0x140075650	game	engine-wrapper	sr_menu_reset	client_menu_state.c	menu_reset	
+0x140075930	game	engine-wrapper	sr_menu_slider_from_x	client_menu_slider.c	menu_slider_from_x	
+0x140075A40	game	decompiled	sub_140075A40	client_menu_widgets.c		
+0x140075FE0	game	decompiled	sub_140075FE0	client_menu_widgets.c		
+0x140076320	game	decompiled	sub_140076320	client_menu_widgets.c		
+0x1400764B0	game	engine-wrapper	sr_menu_label_at	client_menu_labels.c	menu_label_at	
+0x140076770	game	decompiled	sub_140076770	client_widgets.c		
+0x140077230	render-support	engine-wrapper	sub_140077230	client_widgets.c	menu_end_panel	Calls sr_DrawMenuButton
+0x140077660	renderer	engine-wrapper	sub_140077660	client_vehicles.c	renderer_initialize_client_textures	Initialize client drawing, timing and the client texture names
+0x140077710	renderer	engine-wrapper	sub_140077710	client_city.c	renderer_initialize_ui	Create the UI shader, white texture and shared quad buffers
+0x1400779F0	game	engine-wrapper	sr_collision_line_plane	client_collision_queries.c	collision_line_plane	
+0x140077B30	game	engine-wrapper	sr_collision_segment_plane	client_collision_plane.c	collision_segment_plane	
+0x140077C80	game	engine-wrapper	sr_collision_line_quad	client_collision_polygon.c	collision_line_quad	
+0x140077FA0	game	engine-wrapper	sr_collision_line_triangle	client_collision_queries.c	collision_line_triangle	
+0x140078230	game	engine-wrapper	sr_collision_segment_triangle	client_collision_polygon.c	collision_segment_triangle	
+0x1400784C0	game	decompiled	sub_1400784C0	client_vehicles.c		
+0x140078610	render-support	engine-wrapper	ui_load_base_assets_candidate	client_ui.c	font_load_bitmap	Calls glGenTextures, glBindTexture, glTexParameteri, glTexImage2D
+0x140079140	render-support	engine-wrapper	ui_reload_mouse_texture_candidate	client_ui.c	font_load_truetype	Calls glGenTextures, glBindTexture, glTexParameteri, glTexImage2D
+0x140079840	renderer	engine-wrapper	sr_texture_load_pixels	client_textures.c	texture_read_client_pixels	Decode client image pixels to the shared RGBA buffer and flip rows
+0x1400799F0	game	decompiled	sub_1400799F0	client_blocks.c		
+0x140079AA0	renderer	engine-wrapper	sub_140079AA0	client_textures.c	texture_load_client	Create and upload a client texture from source pixels
+0x140079D60	game	engine-wrapper	sr_math_mat4_multiply_vec4	client_math.c	math_mat4_multiply_vec4	
+0x140079F00	game	engine-wrapper	sr_math_mat4_ortho	client_math.c	math_mat4_ortho	
+0x14007A010	game	engine-wrapper	sr_math_mat3_multiply	client_math.c	math_mat3_multiply	
+0x14007A0E0	game	engine-wrapper	sr_math_mat4_multiply	client_math.c	math_mat4_multiply	
+0x14007A240	game	engine-wrapper	sr_math_vec3_normalize	client_math.c	math_vec3_normalize	
+0x14007A2C0	renderer	engine-wrapper	sr_camera_begin_orthographic	client_camera.c	camera_begin_orthographic	Set the orthographic projection and viewport
+0x14007A570	renderer	engine-wrapper	sr_camera_begin_perspective	client_camera.c	camera_begin_perspective	Set the main perspective projection and viewport
+0x14007A8C0	renderer	engine-wrapper	sub_14007A8C0	client_renderer.c	camera_begin_target_perspective	Set a perspective camera and viewport for a render target
+0x14007ABA0	game	engine-wrapper	sr_math_point_segment_distance	client_math.c	math_point_segment_distance	
+0x14007ADF0	game	engine-wrapper	sr_net_read_bytes	client_net_bytes.c	net_read_bytes	
+0x14007AE70	game	engine-wrapper	sr_math_mat3_multiply_transposed	client_math.c	math_mat3_multiply_transposed	
+0x14007B0F0	game	engine-wrapper	sr_math_vec3_multiply_mat3	client_math.c	math_vec3_multiply_mat3	
+0x14007B180	game	engine-wrapper	sr_net_write_bytes	client_net_bytes.c	net_write_bytes	
+0x14007B2A0	game	engine-wrapper	sr_math_mat3_rotate_rows	client_math.c	math_mat3_rotate_rows	
+0x14007B4D0	game	engine-wrapper	sr_math_vec3_rotate	client_math.c	math_vec3_rotate	
+0x14007B6F0	renderer	engine-wrapper	sr_camera_scale_model	client_camera.c	camera_scale_model	Scale the model matrix and recompute its products
+0x14007B7E0	renderer	engine-wrapper	sr_camera_set_scissor	client_camera.c	camera_set_scissor	Convert a canvas rectangle to a window scissor
+0x14007B990	renderer	engine-wrapper	sr_camera_set_model	client_camera.c	camera_set_model	Set the model transform from position and rotation
+0x14007BB00	renderer	engine-wrapper	sr_camera_begin_2d	client_camera.c	camera_begin_2d	Configure 2D blending, projection and font texture
+0x14007BCB0	renderer	engine-wrapper	sr_texture_upload	client_textures.c	texture_upload_with_mipmaps	Upload client texture levels and optionally generate mipmaps
+0x14007BE20	renderer	engine-wrapper	sr_camera_set_view	client_camera.c	camera_set_view	Set the view transform and recompute its products
+0x14007C040	game	decompiled	sub_14007C040	client_network.c		
+0x14007C080	game	decompiled	sr_net_close_socket	client_network.c		
+0x14007C0C0	game	decompiled	sub_14007C0C0	client_network.c		
+0x14007C1C0	game	decompiled	sub_14007C1C0	client_network.c		
+0x14007C3A0	game	decompiled	sr_net_reassemble_fragments	client_network.c		
+0x14007C660	game	decompiled	sub_14007C660	client_network.c		
+0x14007C920	render-support	engine-wrapper	sub_14007C920	client_text.c	text_format_buffer	UI or text module
+0x14007C980	game	engine-wrapper	sr_clock_milliseconds	client_timing.c	clock_milliseconds	
+0x14007CA00	game	engine-wrapper	sr_math_mat3_transpose	client_math_integer.c	math_mat3_transpose	
+0x14007CA90	game	decompiled	input_get_keyboard_state_candidate	client_input.c		
+0x14007CB30	game	decompiled	input_get_mouse_state_candidate	client_input.c		
+0x14007CBC0	game	decompiled	input_get_relative_mouse_state_candidate	client_input.c		
+0x14007CC30	game	decompiled	input_poll_events_candidate	client_input.c		
+0x14007D0B0	game	engine-wrapper	sr_math_fixed_vec2_rotate	client_math_integer.c	math_fixed_vec2_rotate	
+0x14007D230	renderer	engine-wrapper	sub_14007D230	client_renderer.c	renderer_batch_vertex2f	Append a 2D batch vertex and return its float offset
+0x14007D320	renderer	engine-wrapper	sr_renderer_batch_vertex2fv	client_renderer_primitives.c	renderer_batch_vertex2fv	Append a 2D batch vertex from a coordinate array
+0x14007D420	renderer	engine-wrapper	sr_renderer_batch_vertex3f	client_renderer_primitives.c	renderer_batch_vertex3f	Append a 3D batch vertex from three coordinates
+0x14007D520	renderer	engine-wrapper	sr_renderer_batch_vertex3fv	client_renderer_primitives.c	renderer_batch_vertex3fv	Append a 3D batch vertex from a coordinate array
+0x14007D610	game	engine-wrapper	sr_audio_allocate_sound_buffer	client_audio.c	audio_allocate_sound_buffer	
+0x14007D6C0	game	engine-wrapper	sr_audio_sound_available	client_audio.c	audio_sound_available	
+0x14007D710	renderer	engine-wrapper	sr_renderer_sort	client_renderer_primitives.c	renderer_sort	Radix-sort draw keys and their associated indices
+0x14007D930	game	decompiled	sub_14007D930	client_vehicles.c		
+0x14007DDF0	renderer	engine-wrapper	sr_renderer_draw_wire_box	client_renderer_primitives.c	renderer_draw_wire_box	Draw the twelve edges of a box between opposite corners
+0x14007E010	renderer	engine-wrapper	sub_14007E010	client_renderer.c	renderer_draw_wire_box_transformed	Draw a transformed wire box
+0x14007E2A0	renderer	engine-wrapper	sub_14007E2A0	client_renderer.c	renderer_draw_capsule_lines	Draw oriented wireframe capsules
+0x14007E9D0	renderer	engine-wrapper	sub_14007E9D0	client_renderer.c	renderer_draw_cylinder_lines	Draw a wireframe cylinder along its local X axis
+0x14007EEB0	game	decompiled	__attribute__	client_network.c		
+0x14007F370	game	engine-wrapper	sr_physics_remove_bond	client_physics_bonds.c	physics_remove_bond	
+0x14007F590	game	decompiled	sub_14007F590	client_humans.c		
+0x14007F970	game	engine-wrapper	sr_world_remove_item	client_world_items.c	world_remove_item	
+0x14007FE00	game	decompiled	sub_14007FE00	client_vehicles.c		
+0x140080070	game	decompiled	sub_140080070	client_collision.c		
+0x1400802F0	game	decompiled	sub_1400802F0	client_recovery_080000.c		
+0x1400805E0	game	decompiled	sub_1400805E0	client_recovery_080000.c		
+0x140080690	game	engine-wrapper	sr_disk_add_file	client_disk_files.c	disk_add_file	
+0x140080720	game	decompiled	sub_140080720	client_recovery_080000.c		
+0x140080820	game	engine-wrapper	sub_140080820	client_recovery_080000.c	disk_find_file	
+0x1400808E0	render-support	engine-wrapper	sub_1400808E0	client_recovery_080000.c	hud_debug	Draw the debug status, counters, and variable readouts
+0x1400814D0	render-support	engine-wrapper	sub_1400814D0	client_recovery_080000.c	menu_player_card	Calls sr_text_draw_recovered
+0x1400817C0	renderer	engine-wrapper	sub_1400817C0	client_gpu_buffers.c	gpu_draw_page_usage	Draw the active GPU stream pages as usage bars
+0x140081B60	render-support	engine-wrapper	sub_140081B60	client_recovery_080000.c	menu_waveform	Calls glBindTexture
+0x140081CC0	game	decompiled	sub_140081CC0	client_recovery_080000.c		
+0x140081DA0	renderer	engine-wrapper	sub_140081DA0	client_renderer.c	renderer_draw_circle_outline	Draw a circle outline
+0x140081F20	renderer	engine-wrapper	sub_140081F20	client_renderer.c	renderer_draw_circle_filled	Draw a filled circle
+0x140082110	renderer	engine-wrapper	sub_140082110	client_renderer.c	renderer_draw_direction_circle	Draw a filled circle with an outline and direction line
+0x140082420	render-support	engine-wrapper	sub_140082420	client_vehicles.c	hud_round	Draw round timers, mission briefings, scoreboards, and messages
+0x140084950	render-support	engine-wrapper	sub_140084950	client_recovery_080000.c	menu_editor_legend	Calls sr_CSDrawText, sr_text_draw_recovered
+0x140084EB0	render-support	engine-wrapper	sub_140084EB0	client_recovery_080000.c	scoreboard_eliminator	Draw the Eliminator briefing, roster, and results
+0x140085AA0	render-support	engine-wrapper	sub_140085AA0	client_humans.c	hud_context_help	Draw contextual controls for held items and weapons
+0x140086000	render-support	engine-wrapper	ui_draw_hud_menu_prompt_candidate	client_hud.c	hud_status	Draw inventory context, phone prompts, gauges, and reticles
+0x140087810	render-support	engine-wrapper	sub_140087810	client_humans.c	hud_inventory	Draw held items, quick slots, and transfer animations
+0x140088000	renderer	engine-wrapper	sub_140088000	client_renderer.c	renderer_draw_direction_line	Draw a line from a heading and length
+0x140088130	render-support	engine-wrapper	sub_140088130	client_humans.c	hud_map	Draw the minimap, team sites, labels, and heading marker
+0x140088C00	render-support	engine-wrapper	sub_140088C00	client_recovery_080000.c	menu_spectator	Calls sr_text_draw_recovered, sr_CSDrawText, sr_CSDrawAtlasEntry
+0x140088F80	render-support	engine-wrapper	sub_140088F80	client_recovery_080000.c	menu_network_stats	Calls sr_CSDrawText, sr_text_draw_recovered
+0x1400891B0	renderer	engine-wrapper	sub_1400891B0	client_renderer.c	renderer_draw_spiked_circle	Draw the stepped-radius map marker
+0x140089430	render-support	engine-wrapper	sub_140089430	client_recovery_080000.c	scoreboard_standings	Draw corporation standings and portfolio values
+0x14008A110	render-support	engine-wrapper	sub_14008A110	client_recovery_080000.c	scoreboard_stocks	Draw stock prices, rankings, and round bonuses
+0x14008B050	render-support	engine-wrapper	sub_14008B050	client_recovery_080000.c	scoreboard_totals	Draw team totals, sorted player balances, and winner
+0x14008BE70	render-support	engine-wrapper	sub_14008BE70	client_recovery_080000.c	menu_multiline	Calls sr_text_draw_recovered
+0x14008C030	game	decompiled	sub_14008C030	client_recovery_080000.c		
+0x14008C1F0	game	decompiled	sub_14008C1F0	client_recovery_080000.c		
+0x14008C310	game	decompiled	sub_14008C310	client_recovery_080000.c		
+0x14008C810	game	decompiled	sub_14008C810	client_recovery_080000.c		
+0x14008CEB0	game	engine-wrapper	sr_collision_edge_edge	client_collision_mesh.c	collision_edge_edge	
+0x14008D150	game	decompiled	sub_14008D150	client_recovery_080000.c		
+0x14008D280	renderer	engine-wrapper	sub_14008D280	client_renderer.c	renderer_draw_wire_box_sized	Draw a colored wire box from its corner and dimensions
+0x14008D560	renderer	engine-wrapper	sub_14008D560	client_renderer.c	renderer_draw_wire_cube	Draw a colored wire cube
+0x14008D800	renderer	engine-wrapper	sub_14008D800	client_renderer.c	render_editor_grid	Draw editor grid, block bounds, selection, road lanes and spawn markers
+0x14008EAD0	game	decompiled	sub_14008EAD0	client_network.c		
+0x14008EB80	game	decompiled	sub_14008EB80	client_network.c		
+0x14008EC40	game	engine-wrapper	sr_math_curve_point	client_math_curve.c	math_curve_point	
+0x14008ED50	game	decompiled	sub_14008ED50	client_recovery_080000.c		
+0x14008EF00	game	decompiled	sub_14008EF00	client_recovery_080000.c		
+0x14008F050	game	decompiled	sub_14008F050	client_terminal.c		
+0x14008F1B0	game	decompiled	sub_14008F1B0	client_vehicles.c		
+0x140090D00	game	decompiled	sub_140090D00	client_recovery_080000.c		
+0x140091020	game	decompiled	sub_140091020	client_recovery_080000.c		
+0x140091310	game	decompiled	sub_140091310	client_recovery_080000.c		
+0x140091660	game	decompiled	sub_140091660	client_recovery_080000.c		
+0x1400917C0	game	decompiled	sub_1400917C0	client_recovery_080000.c		
+0x140091880	renderer	engine-wrapper	sub_140091880	client_recovery_080000.c	gl_read_version	Parse the OpenGL or OpenGL ES version
+0x140091BA0	renderer	engine-wrapper	sub_140091BA0	client_recovery_080000.c	gl_find_clip_control	Enumerate GL extensions and detect clip-control support
+0x140091DF0	game	engine-wrapper	sr_parser_skip_to_token	client_text_parser.c	parser_skip_to_token	
+0x140091E60	game	decompiled	sub_140091E60	client_recovery_080000.c		
+0x1400920F0	game	decompiled	sub_1400920F0	client_recovery_080000.c		
+0x140092140	renderer	engine-wrapper	sub_140092140	client_renderer.c	scene_queue_add	Append a transformed model to the scene queue
+0x140092370	renderer	engine-wrapper	sub_140092370	client_recovery_080000.c	render_scene_speech_labels	Project speech labels and the team marker into screen space
+0x140092D70	renderer	engine-wrapper	sub_140092D70	client_renderer.c	render_scene_voice_indicators	Draw voice indicators above active speakers
+0x1400932D0	renderer	engine-wrapper	sub_1400932D0	client_renderer.c	render_scene_interpolate	Interpolate timed scene transforms
+0x140093E60	renderer	engine-wrapper	sub_140093E60	client_renderer.c	render_frame_update_shading_cubemap	Render the shading cubemap and invoke mip filtering
+0x140094690	renderer	engine-wrapper	sub_140094690	client_recovery_080000.c	renderer_reset_cull_depth	Reset cull and depth-test state
+0x1400946D0	renderer	engine-wrapper	sub_1400946D0	client_recovery_080000.c	gpu_draw_world_shadows	Submit streamed block shadows and two groups of scene shadow models
+0x140094A90	renderer	engine-wrapper	sub_140094A90	client_renderer.c	render_scene_reflection	Render the reflection framebuffer
+0x140095800	game	decompiled	sub_140095800	client_recovery_080000.c		
+0x140095910	game	decompiled	sub_140095910	client_recovery_080000.c		
+0x1400959E0	game	decompiled	sub_1400959E0	client_recovery_080000.c		
+0x140095B00	game	decompiled	sub_140095B00	client_vehicles.c		
+0x140095FC0	game	decompiled	sub_140095FC0	client_recovery_080000.c		
+0x140096440	render-support	engine-wrapper	sr_ClientMain	client_main.c	client_run	Run the client loop and present frames
+0x1400990A0	renderer	engine-wrapper	sub_1400990A0	client_renderer.c	render_painted_material_layer	Generate and upload layers of a 2D texture array
+0x140099730	renderer	engine-wrapper	sub_140099730	client_renderer.c	render_material_textures	Generate noise-based textures including resting-effect textures
+0x140099DD0	renderer	engine-wrapper	sub_140099DD0	client_renderer.c	render_layered_material_textures	Render layers of a 2D texture array through a framebuffer
+0x14009A370	renderer	engine-wrapper	sub_14009A370	client_recovery_080000.c	texture_build_mipmaps	Build the world texture mip chain
+0x14009A5F0	renderer	engine-wrapper	sub_14009A5F0	client_renderer.c	render_procedural_texture	Generate palette, team and effect textures
+0x14009B1A0	renderer	engine-wrapper	sub_14009B1A0	client_recovery_080000.c	world_image_build_terminal_atlas	Build and upload the terminal bitmap atlas
+0x14009B9F0	renderer	engine-wrapper	sub_14009B9F0	client_recovery_080000.c	world_image_build_pavement	Generate the patterned pavement texture and mipmaps
+0x14009BE40	renderer	engine-wrapper	sub_14009BE40	client_recovery_080000.c	world_image_build_water	Generate and upload the water texture
+0x14009C040	renderer	engine-wrapper	sub_14009C040	client_renderer.c	render_tile_preview	Render a 512 by 512 texture with tile atlas elements
+0x14009C680	renderer	engine-wrapper	sub_14009C680	client_renderer.c	render_editor_text	Render a 512 by 512 texture with layered atlas text
+0x14009CD10	renderer	engine-wrapper	sub_14009CD10	client_renderer.c	render_text_page	Render text into a 1024 by 1024 texture
+0x14009D210	renderer	engine-wrapper	sub_14009D210	client_renderer.c	render_readme_page	Render a readme page into a 1024 by 1024 texture
+0x14009D7A0	renderer	engine-wrapper	sub_14009D7A0	client_recovery_080000.c	world_image_build_direction_texture	Generate a texture from random direction vectors
+0x14009DA10	renderer	engine-wrapper	sub_14009DA10	client_renderer.c	render_street_name_texture	Render street names and build mipmaps
+0x14009DE70	game	engine-wrapper	sub_14009DE70	client_recovery_080000.c	math_random_next_uint31	
+0x14009DE80	game	engine-wrapper	sub_14009DE80	client_physics.c	math_random_next	
+0x14009DFB0	game	engine-wrapper	sub_14009DFB0	client_recovery_080000.c	math_random_closed	
+0x14009DFD0	game	engine-wrapper	sub_14009DFD0	client_recovery_080000.c	math_random_half_open	
+0x14009DFF0	game	engine-wrapper	sub_14009DFF0	client_recovery_080000.c	math_random_open	
+0x14009E020	game	engine-wrapper	sub_14009E020	client_recovery_080000.c	math_random_double	
+0x14009E070	renderer	engine-wrapper	sub_14009E070	client_recovery_080000.c	gl_read_extensions	Enumerate supported OpenGL extensions
+0x14009E190	renderer	engine-wrapper	sub_14009E190	client_recovery_080000.c	gl_proc_resolve	Resolve an OpenGL function through WGL and the module exports
+0x14009E210	game	decompiled	sub_14009E210	client_blocks.c		
+0x14009E590	game	decompiled	sub_14009E590	client_recovery_080000.c		
+0x14009E7D0	game	decompiled	sub_14009E7D0	client_recovery_080000.c		
+0x14009E880	game	decompiled	sub_14009E880	client_recovery_080000.c		
+0x14009E950	game	decompiled	sub_14009E950	client_recovery_080000.c		
+0x14009EA20	game	decompiled	sub_14009EA20	client_recovery_080000.c		
+0x14009F050	game	decompiled	sub_14009F050	client_recovery_080000.c		
+0x14009FE00	render-support	engine-wrapper	gameplay_mouse_camera_state_candidate	client_widgets.c	pause_input	Build the pause menu and dispatch player input
+0x1400A0EB0	render-support	engine-wrapper	sub_1400A0EB0	client_renderer.c	controller_vehicle_input	Dispatch player input to game and view handlers
+0x1400A1640	game	decompiled	sub_1400A1640	client_recovery_0a0000.c		
+0x1400A1AE0	game	decompiled	sub_1400A1AE0	client_recovery_0a0000.c		
+0x1400A1D20	game	decompiled	sub_1400A1D20	client_recovery_0a0000.c		
+0x1400A21B0	game	decompiled	sub_1400A21B0	client_recovery_0a0000.c		
+0x1400A2C00	game	decompiled	sub_1400A2C00	client_vehicles.c		
+0x1400A2DC0	game	decompiled	sub_1400A2DC0	client_recovery_0a0000.c		
+0x1400A3770	game	decompiled	sub_1400A3770	client_recovery_0a0000.c		
+0x1400A3970	game	decompiled	sub_1400A3970	client_replay.c		
+0x1400A3D70	game	decompiled	sub_1400A3D70	client_recovery_0a0000.c		
+0x1400A3E30	game	decompiled	sub_1400A3E30	client_recovery_0a0000.c		
+0x1400A3F30	game	decompiled	sr_ConnectMasterServer	client_master_network.c		
+0x1400A4440	game	engine-wrapper	sr_physics_find_free_bond	client_physics_create.c	physics_find_free_bond	
+0x1400A4560	game	engine-wrapper	sub_1400A4560	client_recovery_0a0000.c	item_tracking_find_free_slot	
+0x1400A4620	game	engine-wrapper	sub_1400A4620	client_recovery_0a0000.c	net_slot_pick	
+0x1400A48D0	game	decompiled	sub_1400A48D0	client_vehicles.c		
+0x1400A4B40	game	decompiled	sub_1400A4B40	client_collision.c		
+0x1400A4DD0	game	decompiled	sub_1400A4DD0	client_recovery_0a0000.c		
+0x1400A5340	game	decompiled	sub_1400A5340	client_recovery_0a0000.c		
+0x1400A5400	game	decompiled	sub_1400A5400	client_recovery_0a0000.c		
+0x1400A54F0	game	engine-wrapper	sub_1400A54F0	client_recovery_0a0000.c	state_forward_u16	
+0x1400A5510	game	engine-wrapper	sub_1400A5510	client_vehicles.c	math_random_direction_2d	
+0x1400A56B0	game	engine-wrapper	sr_human_random_direction	client_human_ragdoll.c	human_random_direction	
+0x1400A5890	renderer	engine-wrapper	sub_1400A5890	client_renderer.c	renderer_compute_light_color	Compute the color of the sky in the current lighting direction
+0x1400A5C50	game	decompiled	sub_1400A5C50	client_recovery_0a0000.c		
+0x1400A5D30	renderer	engine-wrapper	sub_1400A5D30	client_renderer.c	renderer_compute_light_levels	Calculate the ambient and diffuse light vectors for the world
+0x1400A63E0	render-support	engine-wrapper	sub_1400A63E0	client_blocks.c	render_copy_diagnostics	Report OpenGL capabilities and available RAM
+0x1400A65B0	game	decompiled	sub_1400A65B0	client_recovery_0a0000.c		
+0x1400A6670	renderer	engine-wrapper	sub_1400A6670	client_recovery_0a0000.c	gl_initialize_windows	Initialize OpenGL through the Windows module resolver
+0x1400A6700	renderer	engine-wrapper	sub_1400A6700	client_gl_loader.c	gl_initialize	Initialize OpenGL capabilities and load procedure tables
+0x1400A6DF0	renderer	engine-wrapper	sub_1400A6DF0	client_renderer.c	renderer_stencil_notequal_state	Configure the stencil-not-equal pass
+0x1400A6E90	renderer	engine-wrapper	sub_1400A6E90	client_renderer.c	renderer_stencil_equal_state	Configure the stencil-equal pass
+0x1400A6F30	renderer	engine-wrapper	sub_1400A6F30	client_renderer.c	renderer_opaque_state	Configure the opaque pass
+0x1400A6FB0	renderer	engine-wrapper	sub_1400A6FB0	client_renderer.c	renderer_shadow_volume_state	Configure the shadow-volume pass
+0x1400A70B0	game	engine-wrapper	sr_item_grenade_explode	client_item_grenade.c	item_grenade_explode	
+0x1400A74D0	game	decompiled	sub_1400A74D0	client_recovery_0a0000.c		
+0x1400A7620	game	decompiled	sub_1400A7620	client_recovery_0a0000.c		
+0x1400A77C0	render-support	engine-wrapper	sub_1400A77C0	client_hud.c	render_capsule	UI or text module
+0x1400A7A40	renderer	engine-wrapper	sub_1400A7A40	client_recovery_0a0000.c	render_capsule_outline	Draw the outline of a 2D capsule
+0x1400A7C70	render-support	engine-wrapper	sub_1400A7C70	client_hud.c	render_health	Calls glBindTexture
+0x1400A83B0	game	decompiled	sub_1400A83B0	client_humans.c		
+0x1400A85E0	game	decompiled	sub_1400A85E0	client_humans.c		
+0x1400A87A0	game	decompiled	sub_1400A87A0	client_humans.c		
+0x1400A9760	game	decompiled	sub_1400A9760	client_humans.c		
+0x1400A9940	game	engine-wrapper	sr_human_limit_joint_turn	client_human_ragdoll.c	human_limit_joint_turn	
+0x1400A9EF0	game	engine-wrapper	sr_human_limit_joint_angles	client_human_ragdoll.c	human_limit_joint_angles	
+0x1400AA510	game	engine-wrapper	sr_human_keep_arms_off_item	client_human_ragdoll.c	human_keep_arms_off_item	
+0x1400AAAA0	game	decompiled	sub_1400AAAA0	client_humans.c		
+0x1400AB7B0	game	engine-wrapper	sr_human_create_joints	client_human_body.c	human_create_joints	
+0x1400ABB10	game	engine-wrapper	sr_human_update_centre	client_human_body.c	human_update_centre	
+0x1400AC530	game	engine-wrapper	sr_human_item_28_hand_target	client_human_ragdoll.c	human_item_28_hand_target	
+0x1400AC890	game	engine-wrapper	sr_human_feel_ground_ahead	client_human_walk.c	human_feel_ground_ahead	
+0x1400ACD90	game	engine-wrapper	sr_math_mat3_relative_rotation_vector	client_math_rotation.c	math_mat3_relative_rotation_vector	
+0x1400AD030	game	engine-wrapper	sr_human_build_look_pose	client_human_ragdoll.c	human_build_look_pose	
+0x1400AD2B0	game	engine-wrapper	sr_human_drive_ragdoll	client_human_ragdoll.c	human_drive_ragdoll	
+0x1400B1450	game	engine-wrapper	sr_human_limb_inverse_kinematics	client_human_ragdoll.c	human_limb_inverse_kinematics	
+0x1400B2440	game	engine-wrapper	sr_human_update_walk_height	client_human_walk.c	human_update_walk_height	
+0x1400B29B0	game	engine-wrapper	sr_human_aim_hand_target	client_human_ragdoll.c	human_aim_hand_target	
+0x1400B2BF0	game	engine-wrapper	sr_human_limit_joint_change	client_human_ragdoll.c	human_limit_joint_change	
+0x1400B2D20	game	decompiled	sub_1400B2D20	client_humans.c		
+0x1400B2E70	game	engine-wrapper	sr_human_collide	client_human_collide.c	human_collide	
+0x1400B3A80	game	engine-wrapper	sr_human_collide_vehicle	client_human_hits.c	human_collide_vehicle	
+0x1400B40B0	game	engine-wrapper	sr_human_update_walk_point	client_human_walk.c	human_update_walk_point	
+0x1400B4DA0	game	engine-wrapper	sr_human_hold_item	client_human_ragdoll.c	human_hold_item	
+0x1400B5410	game	engine-wrapper	sr_human_record_joint_bond	client_human_body.c	human_record_joint_bond	
+0x1400B5460	game	engine-wrapper	__attribute__	client_human_feet.c	human_foot_ground_contact	
+0x1400B5E70	game	engine-wrapper	sr_human_update_health	client_human_health.c	human_update_health	
+0x1400B62E0	game	decompiled	sub_1400B62E0	client_humans.c		
+0x1400B78F0	game	engine-wrapper	__attribute__	client_human_jump.c	human_launch_jump	
+0x1400B91E0	game	engine-wrapper	sr_human_probe_ground	client_human_walk.c	human_probe_ground	
+0x1400B94B0	game	decompiled	sub_1400B94B0	client_recovery_0a0000.c		
+0x1400B95E0	game	engine-wrapper	sr_world_update_human_bounds	client_world_blocks.c	world_update_human_bounds	
+0x1400B9D90	game	engine-wrapper	sr_human_sit_legs	client_human_legs.c	human_sit_legs	
+0x1400BA210	game	engine-wrapper	sr_human_lie_legs	client_human_legs.c	human_lie_legs	
+0x1400BAA40	game	engine-wrapper	sr_human_plan_steps	client_human_legs.c	human_plan_steps	
+0x1400BB6B0	game	engine-wrapper	sr_human_swing_step	client_human_legs.c	human_swing_step	
+0x1400BBF30	game	engine-wrapper	sr_human_balance_on_leg	client_human_balance.c	human_balance_on_leg	
+0x1400BCA30	game	engine-wrapper	sr_human_stand_legs	client_human_stand.c	human_stand_legs	
+0x1400BE010	game	decompiled	sub_1400BE010	client_humans.c		
+0x1400C2210	game	decompiled	sub_1400C2210	client_humans.c		
+0x1400C2BB0	game	engine-wrapper	sub_1400C2BB0	client_physics.c	math_random_seed_array	
+0x1400C2D50	game	engine-wrapper	sr_math_seed_random	client_math_random.c	math_seed_random	
+0x1400C2DB0	renderer	engine-wrapper	sub_1400C2DB0	client_renderer.c	gpu_buffer_pools_init	Reset and allocate the six paged GPU buffer streams
+0x1400C2F90	game	engine-wrapper	sr_math_mat3_nlerp	client_math_interpolation.c	math_mat3_nlerp	
+0x1400C30E0	game	engine-wrapper	sr_math_vec3_lerp	client_math_interpolation.c	math_vec3_lerp	
+0x1400C3140	game	decompiled	sub_1400C3140	client_recovery_0c0000.c		
+0x1400C3AB0	game	engine-wrapper	sr_item_insert_cash_bill	client_item_state.c	item_insert_cash_bill	
+0x1400C3BA0	game	engine-wrapper	sr_item_register_link	client_item_state.c	item_register_link	
+0x1400C3C90	game	engine-wrapper	sr_item_append_inventory	client_item_state.c	item_append_inventory	
+0x1400C3D10	game	engine-wrapper	sr_item_cash_value	client_item_state.c	item_cash_value	
+0x1400C3E00	game	decompiled	sub_1400C3E00	client_terminal.c		
+0x1400C3ED0	game	decompiled	sub_1400C3ED0	client_terminal.c		
+0x1400C4280	game	decompiled	sub_1400C4280	client_terminal.c		
+0x1400C5360	renderer	engine-wrapper	sub_1400C5360	client_terminal.c	terminal_selection_list_draw	Draw the terminal menu into the terminal text buffer
+0x1400C5610	game	engine-wrapper	sub_1400C5610	client_terminal.c	terminal_word_copy_mapped	
+0x1400C5750	game	decompiled	sub_1400C5750	client_terminal.c		
+0x1400C58E0	game	engine-wrapper	sub_1400C58E0	client_terminal.c	terminal_mission_hit_ratio	
+0x1400C5C00	game	decompiled	sub_1400C5C00	client_terminal.c		
+0x1400C6580	game	decompiled	sub_1400C6580	client_terminal.c		
+0x1400C6980	game	decompiled	sub_1400C6980	client_terminal.c		
+0x1400C6AB0	game	engine-wrapper	sub_1400C6AB0	client_recovery_0c0000.c	item_text_fill_row	
+0x1400C6B30	game	decompiled	sub_1400C6B30	client_recovery_0c0000.c		
+0x1400C6C90	game	decompiled	sub_1400C6C90	client_recovery_0c0000.c		
+0x1400C6D90	game	decompiled	sub_1400C6D90	client_terminal.c		
+0x1400C72B0	game	decompiled	sub_1400C72B0	client_terminal.c		
+0x1400C7450	game	decompiled	sub_1400C7450	client_terminal.c		
+0x1400C7890	game	decompiled	sub_1400C7890	client_terminal.c		
+0x1400C7FC0	game	decompiled	sub_1400C7FC0	client_terminal.c		
+0x1400C8500	game	decompiled	sub_1400C8500	client_terminal.c		
+0x1400C86D0	game	decompiled	sub_1400C86D0	client_terminal.c		
+0x1400C8AD0	game	decompiled	sub_1400C8AD0	client_recovery_0c0000.c		
+0x1400C8BA0	game	decompiled	sub_1400C8BA0	client_recovery_0c0000.c		
+0x1400C8C70	game	decompiled	sub_1400C8C70	client_recovery_0c0000.c		
+0x1400C8D20	game	decompiled	sub_1400C8D20	client_recovery_0c0000.c		
+0x1400C8E10	game	decompiled	sub_1400C8E10	client_terminal.c		
+0x1400C90D0	game	engine-wrapper	sub_1400C90D0	client_recovery_0c0000.c	item_record_clear	
+0x1400C9120	game	engine-wrapper	sub_1400C9120	client_terminal.c	terminal_snake_key	
+0x1400C92B0	game	decompiled	sub_1400C92B0	client_terminal.c		
+0x1400C9820	game	decompiled	sub_1400C9820	client_terminal.c		
+0x1400C9B60	game	decompiled	sub_1400C9B60	client_terminal.c		
+0x1400C9D20	game	engine-wrapper	sr_world_update_item_bounds	client_world_items.c	world_update_item_bounds	
+0x1400CA1C0	game	engine-wrapper	sr_item_solve_contacts	client_item_contacts.c	item_solve_contacts	
+0x1400CA430	game	engine-wrapper	sr_item_solve_human_contacts	client_item_contacts.c	item_solve_human_contacts	
+0x1400CA740	game	engine-wrapper	sr_item_remove_cash_bill	client_item_state.c	item_remove_cash_bill	
+0x1400CA7C0	game	engine-wrapper	sr_world_take_item	client_world_items.c	world_take_item	
+0x1400CA9B0	game	engine-wrapper	sr_world_detach_item	client_world_items.c	world_detach_item	
+0x1400CAA90	game	decompiled	sub_1400CAA90	client_collision.c		
+0x1400CB2D0	game	decompiled	sub_1400CB2D0	client_items.c		
+0x1400CB5F0	game	decompiled	sub_1400CB5F0	client_items.c		
+0x1400CC370	game	decompiled	sub_1400CC370	client_items.c		
+0x1400CC610	game	engine-wrapper	sr_item_tick_states	client_item_tick.c	item_tick_states	
+0x1400CDBD0	game	engine-wrapper	sr_item_break_block_part	client_item_state.c	item_break_block_part	
+0x1400CDFF0	game	engine-wrapper	sr_item_restore_block_part	client_item_state.c	item_restore_block_part	
+0x1400CE370	game	engine-wrapper	sr_item_update_physics	client_item_physics.c	item_update_physics	
+0x1400CF160	game	decompiled	sub_1400CF160	client_humans.c		
+0x1400CF610	game	engine-wrapper	sub_1400CF610	client_recovery_0c0000.c	item_lifetimes_tick	
+0x1400CF670	game	engine-wrapper	sr_item_gun_tick	client_item_gun.c	item_gun_tick	
+0x1400CFC80	render-support	engine-wrapper	sub_1400CFC80	client_recovery_0c0000.c	menu_server_row	Calls sr_renderer_draw_flat_rect, sr_text_draw_recovered
+0x1400D00F0	renderer	engine-wrapper	sub_1400D00F0	client_recovery_0c0000.c	terrain_upload_tile_mesh	Generate and upload tile vertices and reflection skirts
+0x1400D05B0	game	decompiled	sub_1400D05B0	client_recovery_0c0000.c		
+0x1400D0C10	renderer	engine-wrapper	sub_1400D0C10	client_recovery_0c0000.c	terrain_upload_subdivision	Build or refresh a cached terrain subdivision at the selected LOD
+0x1400D12E0	game	engine-wrapper	sub_1400D12E0	client_terrain.c	terrain_init	
+0x1400D1830	game	decompiled	sub_1400D1830	client_terrain.c		
+0x1400D22E0	renderer	engine-wrapper	sub_1400D22E0	client_terrain.c	terrain_draw_main	Bind terrain shaders, materials, and draw buffers
+0x1400D26A0	renderer	engine-wrapper	sub_1400D26A0	client_recovery_0c0000.c	terrain_select_subdivisions	Select terrain subdivisions and refresh their cache entries
+0x1400D2B90	renderer	engine-wrapper	sub_1400D2B90	client_recovery_0c0000.c	terrain_draw_tile	Draw a terrain tile
+0x1400D2C90	renderer	engine-wrapper	sub_1400D2C90	client_terrain.c	terrain_draw_lod_section	Draw indexed terrain buffers with a base vertex
+0x1400D2DB0	game	engine-wrapper	sub_1400D2DB0	client_terrain.c	terrain_grid_put	
+0x1400D3190	renderer	engine-wrapper	sub_1400D3190	client_recovery_0c0000.c	terrain_upload_lod_indices	Generate and upload index grids for all seven terrain LODs
+0x1400D3340	game	decompiled	sub_1400D3340	client_physics.c		
+0x1400D40C0	renderer	engine-wrapper	sub_1400D40C0	client_recovery_0c0000.c	world_image_build_terrain_normals	Generate terrain normal pixels and upload their mip chain
+0x1400D4360	renderer	engine-wrapper	sub_1400D4360	client_renderer.c	render_map_terrain_texture	Generate the procedural terrain, reflection, or detail texture
+0x1400D4740	game	decompiled	sub_1400D4740	client_recovery_0c0000.c		
+0x1400D47A0	game	decompiled	sub_1400D47A0	client_recovery_0c0000.c		
+0x1400D4960	game	decompiled	sub_1400D4960	client_recovery_0c0000.c		
+0x1400D4A90	game	decompiled	sub_1400D4A90	client_recovery_0c0000.c		
+0x1400D4C40	game	decompiled	sub_1400D4C40	client_recovery_0c0000.c		
+0x1400D4E50	game	decompiled	sub_1400D4E50	client_recovery_0c0000.c		
+0x1400D4FC0	game	decompiled	sub_1400D4FC0	client_recovery_0c0000.c		
+0x1400D52E0	game	decompiled	sub_1400D52E0	client_recovery_0c0000.c		
+0x1400D5400	game	decompiled	sub_1400D5400	client_recovery_0c0000.c		
+0x1400D5560	game	decompiled	sub_1400D5560	client_recovery_0c0000.c		
+0x1400D5690	game	decompiled	sub_1400D5690	client_recovery_0c0000.c		
+0x1400D5820	game	decompiled	sub_1400D5820	client_recovery_0c0000.c		
+0x1400D5950	game	engine-wrapper	sub_1400D5950	client_recovery_0c0000.c	block_chunk_cell	
+0x1400D5A50	game	decompiled	asset_load_city_sbc_candidate	client_world_assets.c		
+0x1400D62A0	game	decompiled	asset_save_city_sbc_candidate	client_world_assets.c		
+0x1400D6890	game	engine-wrapper	sr_collision_segment_segment	client_collision_queries.c	collision_segment_segment	
+0x1400D6B60	game	decompiled	sub_1400D6B60	client_blocks.c		
+0x1400D8790	game	decompiled	sub_1400D8790	client_recovery_0c0000.c		
+0x1400D89E0	game	decompiled	sub_1400D89E0	client_recovery_0c0000.c		
+0x1400D8B70	game	decompiled	sub_1400D8B70	client_collision.c		
+0x1400D97A0	game	decompiled	sub_1400D97A0	client_collision.c		
+0x1400DA300	game	decompiled	sub_1400DA300	client_recovery_0c0000.c		
+0x1400DA580	game	decompiled	sub_1400DA580	client_recovery_0c0000.c		
+0x1400DA8E0	game	engine-wrapper	sub_1400DA8E0	client_recovery_0c0000.c	collision_trace_mesh	Place an item mesh and trace a segment against its faces
+0x1400DA960	game	engine-wrapper	sub_1400DA960	client_recovery_0c0000.c	collision_trace_placed_mesh	Keep the closest segment hit against the placed item mesh
+0x1400DAD20	game	decompiled	sub_1400DAD20	client_collision.c		
+0x1400DB060	game	decompiled	sub_1400DB060	client_collision.c		
+0x1400DB460	game	decompiled	sub_1400DB460	client_recovery_0c0000.c		
+0x1400DBAD0	game	decompiled	sub_1400DBAD0	client_recovery_0c0000.c		
+0x1400DC050	game	decompiled	sub_1400DC050	client_collision.c		
+0x1400DC650	game	decompiled	sub_1400DC650	client_recovery_0c0000.c		
+0x1400DC940	game	decompiled	sub_1400DC940	client_collision.c		
+0x1400DDB70	game	decompiled	sub_1400DDB70	client_vehicles.c		
+0x1400DE770	game	decompiled	sub_1400DE770	client_recovery_0c0000.c		
+0x1400DF380	game	engine-wrapper	sr_collision_ray_sphere	client_collision_queries.c	collision_ray_sphere	
+0x1400DF5B0	game	decompiled	sub_1400DF5B0	client_recovery_0c0000.c		
+0x1400DF8C0	game	decompiled	sub_1400DF8C0	client_recovery_0c0000.c		
+0x1400DFB70	game	engine-wrapper	sr_collision_ray_vehicle	client_collision_queries.c	collision_ray_vehicle	
+0x1400E15A0	game	decompiled	sub_1400E15A0	client_vehicles.c		
+0x1400E21F0	game	decompiled	sub_1400E21F0	client_collision.c		
+0x1400E2D40	game	decompiled	sub_1400E2D40	client_collision.c		
+0x1400E35D0	game	engine-wrapper	sr_item_transfer	client_item_state.c	item_transfer	
+0x1400E38A0	game	engine-wrapper	sr_item_attach_child	client_item_state.c	item_attach_child	
+0x1400E3960	game	decompiled	sub_1400E3960	client_recovery_0e0000.c		
+0x1400E3AB0	renderer	engine-wrapper	sub_1400E3AB0	client_renderer.c	render_display_modes_init	Enumerate SDL display modes and append the fallback
+0x1400E3B90	renderer	engine-wrapper	sub_1400E3B90	client_recovery_0e0000.c	gl_load_clip_control	Resolve glClipControl behind its availability flag
+0x1400E3BC0	renderer	engine-wrapper	sub_1400E3BC0	client_gl_loader.c	gl_load_1_0	Load the OpenGL 1.0 procedure group
+0x1400E3EE0	renderer	engine-wrapper	sub_1400E3EE0	client_gl_loader.c	gl_load_1_1	Load the OpenGL 1.1 procedure group
+0x1400E3FD0	renderer	engine-wrapper	sub_1400E3FD0	client_gl_loader.c	gl_load_1_2	Load the OpenGL 1.2 procedure group
+0x1400E4030	renderer	engine-wrapper	sub_1400E4030	client_gl_loader.c	gl_load_1_3	Load the OpenGL 1.3 procedure group
+0x1400E40E0	renderer	engine-wrapper	sub_1400E40E0	client_gl_loader.c	gl_load_1_4	Load the OpenGL 1.4 procedure group
+0x1400E4190	renderer	engine-wrapper	sub_1400E4190	client_gl_loader.c	gl_load_1_5	Load the OpenGL 1.5 procedure group
+0x1400E42E0	renderer	engine-wrapper	sub_1400E42E0	client_gl_loader.c	gl_load_2_0	Load the OpenGL 2.0 procedure group
+0x1400E48D0	renderer	engine-wrapper	sub_1400E48D0	client_gl_loader.c	gl_load_2_1	Load the OpenGL 2.1 procedure group
+0x1400E4950	renderer	engine-wrapper	sub_1400E4950	client_gl_loader.c	gl_load_3_0	Load the OpenGL 3.0 procedure group
+0x1400E4EB0	renderer	engine-wrapper	sub_1400E4EB0	client_gl_loader.c	gl_load_3_1	Load the OpenGL 3.1 procedure group
+0x1400E4FC0	renderer	engine-wrapper	sub_1400E4FC0	client_gl_loader.c	gl_load_3_2	Load the OpenGL 3.2 procedure group
+0x1400E5110	renderer	engine-wrapper	sub_1400E5110	client_gl_loader.c	gl_load_3_3	Load the OpenGL 3.3 procedure group
+0x1400E54D0	game	decompiled	sub_1400E54D0	client_recovery_0e0000.c		
+0x1400E5EB0	game	engine-wrapper	sub_1400E5EB0	client_recovery_0e0000.c	client_reset_record_count	Reset record count and format client2.csk in profile directory
+0x1400E5F10	game	decompiled	sub_1400E5F10	client_vehicles.c		
+0x1400E64C0	game	decompiled	sub_1400E64C0	client_vehicles.c		
+0x1400E65F0	renderer	engine-wrapper	sub_1400E65F0	client_recovery_0e0000.c	texture_load_world_materials	Load world texture and material images
+0x1400E6960	game	decompiled	sub_1400E6960	client_recovery_0e0000.c		
+0x1400E6E50	game	decompiled	asset_load_block_sbl_candidate	client_world_assets.c		
+0x1400E7270	game	decompiled	sub_1400E7270	client_recovery_0e0000.c		
+0x1400E7410	renderer	engine-wrapper	sub_1400E7410	client_recovery_0e0000.c	texture_upload_world_material	Upload a world material pair and apply anisotropic filtering
+0x1400E7590	renderer	engine-wrapper	sub_1400E7590	client_recovery_0e0000.c	world_image_decode_file	Decode a world image from a file into RGBA scratch pixels
+0x1400E7720	renderer	engine-wrapper	sub_1400E7720	client_recovery_0e0000.c	world_image_decode_encoded	Decode a world image from memory into RGBA scratch pixels
+0x1400E7960	game	decompiled	sub_1400E7960	client_items.c		
+0x1400E7C40	game	decompiled	sub_1400E7C40	client_recovery_0e0000.c		
+0x1400E7F80	game	decompiled	sub_1400E7F80	client_recovery_0e0000.c		
+0x1400E8580	renderer	engine-wrapper	asset_load_character_cmc_candidate	client_character.c	character_load_mesh	Load character CMC model data and upload buffers
+0x1400E9A60	game	decompiled	sub_1400E9A60	client_recovery_0e0000.c		
+0x1400EA7C0	game	decompiled	sub_1400EA7C0	client_recovery_0e0000.c		
+0x1400EAA00	game	decompiled	player_load_profile_config_candidate	client_blocks.c		
+0x1400EC410	game	engine-wrapper	sub_1400EC410	client_recovery_0e0000.c	round_settings_file	
+0x1400EC7E0	game	decompiled	sub_1400EC7E0	client_recovery_0e0000.c		
+0x1400ECD70	game	decompiled	sub_1400ECD70	client_recovery_0e0000.c		
+0x1400ED690	game	decompiled	sub_1400ED690	client_recovery_0e0000.c		
+0x1400ED7D0	game	decompiled	sub_1400ED7D0	client_recovery_0e0000.c		
+0x1400ED940	game	decompiled	sub_1400ED940	client_recovery_0e0000.c		
+0x1400ED9D0	renderer	engine-wrapper	sub_1400ED9D0	client_recovery_0e0000.c	world_image_load	Upload a decoded world texture and release its pixel memory
+0x1400EDB70	renderer	engine-wrapper	sub_1400EDB70	client_recovery_0e0000.c	world_image_load_copy	Upload a world texture through the second file-loading entry point
+0x1400EDD10	renderer	engine-wrapper	sub_1400EDD10	client_recovery_0e0000.c	world_image_load_crop	Load and upload a rectangle from the cached world image
+0x1400EDED0	renderer	engine-wrapper	sub_1400EDED0	client_recovery_0e0000.c	world_image_load_with_alpha	Upload a power-of-two world image with an alpha override
+0x1400EE0A0	renderer	engine-wrapper	sub_1400EE0A0	client_recovery_0e0000.c	world_image_load_encoded	Decode and upload a world texture from encoded bytes
+0x1400EE400	game	decompiled	sub_1400EE400	client_audio.c		
+0x1400EE5F0	game	decompiled	sub_1400EE5F0	client_recovery_0e0000.c		
+0x1400EE780	game	decompiled	sub_1400EE780	client_humans.c		
+0x1400EF0D0	game	decompiled	sub_1400EF0D0	client_humans.c		
+0x1400EF980	game	decompiled	sub_1400EF980	client_recovery_0e0000.c		
+0x1400EFAD0	game	decompiled	sub_1400EFAD0	client_recovery_0e0000.c		
+0x1400EFD20	game	decompiled	sub_1400EFD20	client_recovery_0e0000.c		
+0x1400F00D0	game	engine-wrapper	sub_1400F00D0	client_recovery_0e0000.c	vehicle_slot_spawn	
+0x1400F0160	game	decompiled	sub_1400F0160	client_vehicles.c		
+0x1400F04F0	game	decompiled	sub_1400F04F0	client_recovery_0e0000.c		
+0x1400F0640	game	decompiled	sub_1400F0640	client_humans.c		
+0x1400F1950	game	decompiled	__attribute__	client_humans.c		
+0x1400F3B30	game	decompiled	sub_1400F3B30	client_recovery_0e0000.c		
+0x1400F3D10	game	engine-wrapper	sub_1400F3D10	client_recovery_0e0000.c	item_drop_phones_of_number	
+0x1400F3E60	game	decompiled	sub_1400F3E60	client_recovery_0e0000.c		
+0x1400F45A0	game	decompiled	sub_1400F45A0	client_recovery_0e0000.c		
+0x1400F4BC0	game	decompiled	sub_1400F4BC0	client_recovery_0e0000.c		
+0x1400F4D00	game	decompiled	sub_1400F4D00	client_recovery_0e0000.c		
+0x1400F50D0	game	decompiled	sub_1400F50D0	client_recovery_0e0000.c		
+0x1400F52D0	game	decompiled	sub_1400F52D0	client_recovery_0e0000.c		
+0x1400F5480	game	decompiled	sub_1400F5480	client_recovery_0e0000.c		
+0x1400F5820	game	decompiled	sub_1400F5820	client_recovery_0e0000.c		
+0x1400F5B60	game	decompiled	sub_1400F5B60	client_humans.c		
+0x1400F6030	game	decompiled	sub_1400F6030	client_recovery_0e0000.c		
+0x1400F6170	game	decompiled	sub_1400F6170	client_vehicles.c		
+0x1400F6C50	game	engine-wrapper	sub_1400F6C50	client_recovery_0e0000.c	round_update	
+0x1400F80A0	game	decompiled	sub_1400F80A0	client_humans.c		
+0x1400F99A0	game	decompiled	sub_1400F99A0	client_recovery_0e0000.c		
+0x1400FA3A0	game	decompiled	sub_1400FA3A0	client_recovery_0e0000.c		
+0x1400FB0A0	render-support	engine-wrapper	sub_1400FB0A0	client_recovery_0e0000.c	client_bootstrap	Calls glClearColor, glClear
+0x1400FB4D0	renderer	engine-wrapper	sub_1400FB4D0	client_recovery_0e0000.c	render_display_capture_tga	Capture the back buffer and write a 512 by 512 TGA
+0x1400FB870	render-support	engine-wrapper	sub_1400FB870	client_recovery_0e0000.c	menu_appearance	Calls sr_DrawMenuButton, sr_DrawMenuButtonSelectable, sr_DrawMenuSlider
+0x1400FBA50	renderer	engine-wrapper	sub_1400FBA50	client_character.c	render_frame_character_preview	Render a character into a framebuffer
+0x1400FC480	render-support	engine-wrapper	sub_1400FC480	client_recovery_0e0000.c	menu_connect	Advance the join handshake and connection screen state
+0x1400FCB50	render-support	engine-wrapper	sub_1400FCB50	client_recovery_0e0000.c	menu_connecting	Calls sr_text_draw_recovered
+0x1400FCC30	render-support	engine-wrapper	sub_1400FCC30	client_recovery_0e0000.c	menu_back	Calls sr_DrawMenuButton
+0x1400FCC90	render-support	engine-wrapper	sub_1400FCC90	client_recovery_0e0000.c	menu_credits	Calls sr_text_draw_recovered
+0x1400FCFF0	render-support	engine-wrapper	sub_1400FCFF0	client_widgets.c	menu_host	Calls sr_DrawMenuButton, sr_DrawMenuButtonSelectable, sr_DrawMenuTextBox
+0x1400FD300	render-support	engine-wrapper	sub_1400FD300	client_widgets.c	menu_servers	Refresh and filter the server browser
+0x1400FDD80	render-support	engine-wrapper	sub_1400FDD80	client_recovery_0e0000.c	menu_server_headings	Calls sr_CSDrawText, sr_text_draw_recovered
+0x1400FE050	game	decompiled	sub_1400FE050	client_recovery_0e0000.c		
+0x1400FE1B0	render-support	engine-wrapper	sub_1400FE1B0	client_ui.c	menu_main	Calls sr_DrawMenuButton
+0x1400FE5D0	render-support	engine-wrapper	sub_1400FE5D0	client_recovery_0e0000.c	menu_version	Calls sr_text_draw_recovered
+0x1400FE760	render-support	engine-wrapper	sub_1400FE760	client_widgets.c	menu_mute_list	Calls sr_DrawMenuButton
+0x1400FE870	render-support	engine-wrapper	sub_1400FE870	client_recovery_0e0000.c	menu_mute_row	Calls sr_renderer_draw_flat_rect, sr_text_draw_recovered
+0x1400FEB50	render-support	engine-wrapper	ui_build_options_menu_candidate	client_ui.c	client_options	Build the settings menu and apply audio, display, and input changes
+0x1400FF3C0	game	decompiled	sub_1400FF3C0	client_recovery_0e0000.c		
+0x1400FF660	game	decompiled	sub_1400FF660	client_recovery_0e0000.c		
+0x1400FFAE0	game	decompiled	sub_1400FFAE0	client_recovery_0e0000.c		
+0x1400FFCE0	game	decompiled	sub_1400FFCE0	client_recovery_0e0000.c		
+0x140101220	game	decompiled	sub_140101220	client_mesh_build.c		
+0x1401014E0	game	decompiled	sub_1401014E0	client_mesh_build.c		
+0x1401019A0	game	decompiled	sub_1401019A0	client_mesh_build.c		
+0x140102AA0	game	decompiled	sub_140102AA0	client_mesh_build.c		
+0x140102ED0	game	decompiled	sub_140102ED0	client_mesh_build.c		
+0x140103270	game	decompiled	sub_140103270	client_mesh_build.c		
+0x140103D50	game	decompiled	sub_140103D50	client_vehicles.c		
+0x1401048E0	game	decompiled	sub_1401048E0	client_mesh_build.c		
+0x140104EA0	game	decompiled	sub_140104EA0	client_mesh_build.c		
+0x140105180	game	decompiled	sub_140105180	client_mesh_build.c		
+0x140105470	game	decompiled	sub_140105470	client_mesh_build.c		
+0x140105770	game	engine-wrapper	sr_math_mat3_multiply_copy	client_math.c	math_mat3_multiply	
+0x140105840	game	engine-wrapper	sr_math_mat4_multiply_copy	client_math.c	math_mat4_multiply	
+0x140105930	game	engine-wrapper	sr_math_quat_multiply	client_math.c	math_quat_multiply	
+0x140105AB0	game	engine-wrapper	sr_net_replication_queue_event	client_net_replication.c	net_replication_queue_event	
+0x140105BD0	game	engine-wrapper	sub_140105BD0	client_net_replication.c	net_replication_distance_priority	
+0x140105C20	game	decompiled	sub_140105C20	client_net_replication.c		
+0x1401060F0	game	engine-wrapper	sr_net_replication_track_value	client_net_replication.c	net_replication_track_value	
+0x140106160	game	decompiled	sub_140106160	client_net_replication.c		
+0x1401063E0	game	decompiled	sub_1401063E0	client_recovery_100000.c		
+0x1401069C0	game	engine-wrapper	sr_world_update_vehicle_bounds	client_world_vehicles.c	world_update_vehicle_bounds	
+0x140106FD0	game	decompiled	sub_140106FD0	client_vehicles.c		
+0x140107ED0	game	engine-wrapper	sr_world_drive_vehicles	client_world_vehicles.c	world_drive_vehicles	
+0x140108930	game	decompiled	sub_140108930	client_collision.c		
+0x14010AA70	game	decompiled	sub_14010AA70	client_vehicles.c		
+0x14010AF90	game	decompiled	sub_14010AF90	client_physics.c		
+0x14010BE50	game	engine-wrapper	sr_world_expire_vehicles	client_world_vehicles.c	world_expire_vehicles	
+0x14010C110	game	decompiled	sub_14010C110	client_recovery_100000.c		
+0x14010C850	game	engine-wrapper	sub_14010C850	client_vehicles.c	vehicle_hull_add_edge	
+0x14010C900	game	engine-wrapper	sub_14010C900	client_vehicles.c	vehicle_hull_add_face	
+0x14010CAC0	game	decompiled	sub_14010CAC0	client_vehicles.c		
+0x14010CD40	game	decompiled	sub_14010CD40	client_recovery_100000.c		
+0x14010D0D0	game	decompiled	sub_14010D0D0	client_collision.c		
+0x14010D610	game	engine-wrapper	sr_world_solve_vehicle_wheels	client_world_vehicles.c	world_solve_vehicle_wheels	
+0x14010E030	renderer	engine-wrapper	sr_gl_resolve_proc_loader	client_gl_loader.c	gl_proc_open_module	Resolve the OpenGL procedure loader from opengl32.dll
+0x14010E080	game	engine-wrapper	sub_14010E080	client_config_io.c	config_int_entry	
+0x14010E0D0	game	engine-wrapper	sub_14010E0D0	client_config_io.c	config_string_entry	
+0x14010E190	game	engine-wrapper	sr_audio_voice_decode	client_audio_voice.c	audio_voice_decode	
+0x14010E230	game	engine-wrapper	sr_audio_voice_encode	client_audio_voice.c	audio_voice_encode	
+0x14010E2B0	game	engine-wrapper	sr_audio_voice_initialize	client_audio_voice.c	audio_voice_initialize	
+0x14010E330	game	engine-wrapper	sr_audio_voice_shutdown	client_audio_voice.c	audio_voice_shutdown	
+0x14010E370	game	engine-wrapper	sr_math_quat_from_mat3	client_math.c	math_quat_from_mat3	
+0x14010E610	game	engine-wrapper	sr_net_write_angle	client_net_angle.c	net_write_angle	
+0x14010E6C0	game	engine-wrapper	sub_14010E6C0	client_net_replication.c	net_replication_encode_delta	
+0x14010E9B0	game	engine-wrapper	sub_14010E9B0	client_net_replication.c	net_replication_encode_adaptive_delta	
+0x14010EC30	game	decompiled	sub_14010EC30	client_vehicles.c		
+0x14010EE20	game	engine-wrapper	sub_14010EE20	client_humans.c	human_state_write_fields	
+0x14010EF40	game	engine-wrapper	sr_net_replication_write_item_state	client_net_replication.c	net_replication_write_item_state	
+0x14010EFF0	game	decompiled	sub_14010EFF0	client_net_replication.c		
+0x1401107F0	game	decompiled	sub_1401107F0	client_vehicles.c		
+0x140110D00	game	decompiled	sub_140110D00	client_net_replication.c		
+0x140114330	game	decompiled	sub_140114330	client_vehicles.c		
+0x140114AF0	game	decompiled	sub_140114AF0	client_vehicles.c		
+0x140114D40	game	engine-wrapper	sr_net_encode_rotation_13bit	client_net_rotation.c	net_encode_rotation_13bit	
+0x140114E90	game	engine-wrapper	sr_net_encode_rotation	client_net_rotation.c	net_encode_rotation	
+0x1401150E0	game	engine-wrapper	sr_net_write_vector_delta	client_net_vector.c	net_write_vector_delta	
+0x1401151C0	game	engine-wrapper	sr_net_write_magnitude	client_net_vector.c	net_write_magnitude	
+0x140115230	game	engine-wrapper	sr_net_encode_direction	client_net_vector.c	net_encode_direction	
+0x140115360	game	engine-wrapper	sr_parser_read_number	client_text_parser.c	parser_read_number	
+0x140115410	game	engine-wrapper	sr_parser_read_number64	client_text_parser.c	parser_read_number64	
+0x1401154D0	game	engine-wrapper	sr_physics_integrate_points	client_physics_points.c	physics_integrate_points	
+0x140115830	game	engine-wrapper	sr_physics_expire_points	client_physics_points.c	physics_expire_points	
+0x140115AE0	game	engine-wrapper	sr_net_read_bits	client_net_bits.c	net_read_bits	
+0x140115BD0	game	engine-wrapper	sr_net_read_optional_index	client_net_bits.c	net_read_optional_index	
+0x140115C20	game	engine-wrapper	sr_net_read_bits_scaled	client_net_bits.c	net_read_bits_scaled	
+0x140115D20	game	engine-wrapper	sr_net_read_signed_bits	client_net_bits.c	net_read_signed_bits	
+0x140115D90	game	engine-wrapper	sr_net_write_bits	client_net_bits.c	net_write_bits	
+0x140115E60	game	engine-wrapper	sr_net_write_bits_always_success	client_net_bits.c	net_write_bits_always_success	
+0x140115E80	game	engine-wrapper	sr_net_write_bits_scaled	client_net_bits.c	net_write_bits_scaled	
+0x140115F70	game	engine-wrapper	sr_net_write_bits_always_success_alt	client_net_bits.c	net_write_bits_always_success_alt	
+0x140115FF0	game	decompiled	sub_140115FF0	client_items.c		
+0x140116210	game	engine-wrapper	sr_physics_tick	client_physics_tick.c	physics_tick	
+0x1401164B0	game	decompiled	sub_1401164B0	client_recovery_100000.c		
+0x1401166B0	game	decompiled	__attribute__	client_recovery_100000.c		
+0x140116A40	game	engine-wrapper	sr_player_event_text	client_player_ring.c	player_ring_text	
+0x140116B00	game	engine-wrapper	sr_player_event_values	client_player_ring.c	player_ring_values	
+0x140116CA0	game	decompiled	sub_140116CA0	client_recovery_100000.c		
+0x140116D80	game	decompiled	sub_140116D80	client_humans.c		
+0x140117020	game	decompiled	sub_140117020	client_recovery_100000.c		
+0x140117340	game	decompiled	sub_140117340	client_vehicles.c		
+0x140117820	game	decompiled	sub_140117820	client_recovery_100000.c		
+0x1401178F0	game	decompiled	sub_1401178F0	client_humans.c		
+0x1401189F0	game	engine-wrapper	sub_1401189F0	client_recovery_100000.c	player_buy_shares	
+0x140118B70	render-support	engine-wrapper	sub_140118B70	client_widgets.c	menu_player_actions	Calls sr_DrawMenuButton, sr_DrawMenuButtonSelectable
+0x140119050	render-support	engine-wrapper	sub_140119050	client_widgets.c	menu_bank	Calls sr_DrawMenuButtonSelectable
+0x140119220	render-support	engine-wrapper	sub_140119220	client_widgets.c	menu_catalog	Calls sr_DrawMenuButtonSelectable
+0x140119F70	render-support	engine-wrapper	sub_140119F70	client_widgets.c	menu_world_actions	Calls sr_DrawMenuButtonSelectable
+0x14011A330	render-support	engine-wrapper	sub_14011A330	client_widgets.c	menu_shop	Calls sr_DrawMenuButtonSelectable
+0x14011AA20	render-support	engine-wrapper	sub_14011AA20	client_widgets.c	menu_trade	Calls sr_DrawMenuButtonSelectable
+0x14011AB60	render-support	engine-wrapper	sub_14011AB60	client_widgets.c	menu_car_sale	Calls sr_DrawMenuButtonSelectable
+0x14011ACC0	render-support	engine-wrapper	sub_14011ACC0	client_widgets.c	menu_team_choices	Calls sr_DrawMenuButtonSelectable
+0x14011AF80	game	decompiled	sub_14011AF80	client_recovery_100000.c		
+0x14011B2A0	game	decompiled	sub_14011B2A0	client_humans.c		
+0x14011B7F0	game	decompiled	sub_14011B7F0	client_recovery_100000.c		
+0x14011B8F0	game	engine-wrapper	sr_corporation_contains_point	client_area_bounds.c	corporation_contains_point	
+0x14011B960	game	engine-wrapper	sr_corporation_vault_contains_point	client_area_bounds.c	corporation_vault_contains_point	
+0x14011B9F0	game	engine-wrapper	sr_world_region_contains_point	client_area_bounds.c	world_region_contains_point	
+0x14011BAD0	game	engine-wrapper	sr_area_view_contains_point	client_area_bounds.c	area_view_contains_point	
+0x14011BD10	game	decompiled	sub_14011BD10	client_recovery_100000.c		
+0x14011BD70	game	decompiled	sub_14011BD70	client_recovery_100000.c		
+0x14011BF40	game	engine-wrapper	sr_collision_place_mesh	client_collision_placed.c	collision_place_mesh	
+0x14011C080	game	engine-wrapper	sr_math_mat3_multiply_transposed_alt	client_math.c	math_mat3_multiply_transposed	
+0x14011C300	game	engine-wrapper	sr_math_quat_to_axis_angle	client_math_rotation.c	math_quat_to_axis_angle	
+0x14011C340	game	engine-wrapper	sr_math_mat3_from_quat	client_math.c	math_mat3_from_quat	
+0x14011C490	game	engine-wrapper	sr_math_quat_to_rotation_vector	client_math_rotation.c	math_quat_to_rotation_vector	
+0x14011C510	game	engine-wrapper	sub_14011C510	client_blocks.c	blocks_mark_voxel_record_flags	
+0x14011C640	game	engine-wrapper	sr_physics_sphere_exit_distance	client_physics_kernels.c	physics_sphere_exit_distance	
+0x14011C6B0	game	engine-wrapper	sr_physics_sphere_entry_distance	client_physics_kernels.c	physics_sphere_entry_distance	
+0x14011C730	renderer	engine-wrapper	sub_14011C730	client_recovery_100000.c	renderer_restore_targets	Restore mouse capture and recreate framebuffer targets and uniforms
+0x14011C760	game	decompiled	sub_14011C760	client_master_network.c		
+0x14011C950	renderer	engine-wrapper	sub_14011C950	client_recovery_100000.c	gpu_draw_block_shadows	Draw per-block streamed shadow meshes with adjacency indices
+0x14011CC30	renderer	engine-wrapper	sub_14011CC30	client_recovery_100000.c	render_world_prepare_stream	Build and sort visible world block geometry
+0x14011D470	game	decompiled	sub_14011D470	client_blocks.c		
+0x14011DA50	renderer	engine-wrapper	sub_14011DA50	client_renderer.c	gpu_queue_block_marks	Queue the block surface marks with distances and normals
+0x14011DDB0	renderer	engine-wrapper	sub_14011DDB0	client_renderer.c	gpu_draw_block_materials	Bind the block materials and draw indexed ranges from shared buffers
+0x14011E090	renderer	engine-wrapper	sub_14011E090	client_gpu_buffers.c	gpu_draw_block_meshes	Draw the four meshes referenced by a world block record
+0x14011E210	renderer	engine-wrapper	sub_14011E210	client_renderer.c	render_world_draw_stream	Set up and draw streamed world geometry for a render pass
+0x14011E730	renderer	engine-wrapper	sub_14011E730	client_recovery_100000.c	model_skin_vertices	Deform vertices through OpenGL transform feedback
+0x14011E9B0	renderer	engine-wrapper	sub_14011E9B0	client_recovery_100000.c	render_world_debug	Draw world debug markers, collision shapes, streets, wheels and links
+0x14011FD00	renderer	engine-wrapper	sub_14011FD00	client_renderer.c	render_scene_world_frame	Orchestrate the main world frame and its render passes
+0x140122690	renderer	engine-wrapper	sub_140122690	client_renderer.c	render_frame_draw_sky	Draw the main-view sky direction quadrilateral
+0x140122CA0	renderer	engine-wrapper	sub_140122CA0	client_renderer.c	render_frame_draw_sky_face	Draw the direction quadrilateral for a sky cubemap face
+0x140123190	renderer	engine-wrapper	sub_140123190	client_renderer.c	render_scene_land_mask	Render the land-mask pass into a framebuffer
+0x140123F80	renderer	engine-wrapper	sub_140123F80	client_renderer.c	terrain_draw_reflection	Draw the 64 terrain tiles for the reflection pass
+0x1401241B0	renderer	engine-wrapper	sub_1401241B0	client_renderer.c	terrain_polygon_offset_state	Configure the terrain polygon-offset pass
+0x140124320	renderer	engine-wrapper	sub_140124320	client_renderer.c	renderer_render_practice_map	Capture an orthographic Practice map
+0x140124840	renderer	engine-wrapper	sr_world_draw_particle_piece	client_world_particles.c	world_draw_particle_piece	Draw a flying particle mesh
+0x140124AF0	renderer	engine-wrapper	sub_140124AF0	client_renderer.c	render_frame_draw_scene_models	Submit sorted scene models with pass-specific uniforms and cached texture and buffer binds
+0x140124FE0	renderer	engine-wrapper	sub_140124FE0	client_renderer.c	model_draw_shadow_volume	Draw an indexed shadow volume
+0x140125270	renderer	engine-wrapper	sub_140125270	client_renderer.c	model_draw_at	Draw a placed model
+0x1401253C0	renderer	engine-wrapper	sub_1401253C0	client_renderer.c	render_frame_draw_item_highlights	Draw the additive highlight geometry on active items
+0x140125670	renderer	engine-wrapper	sub_140125670	client_renderer.c	model_draw_indexed_at	Draw an indexed model at a position and scale
+0x140125860	renderer	engine-wrapper	sub_140125860	client_renderer.c	model_draw_indexed_oriented	Draw an indexed model at a position and orientation
+0x1401259B0	renderer	engine-wrapper	sr_world_draw_resting_particles	client_world_particles.c	world_draw_resting_particles	Draw resting particles
+0x140125DB0	renderer	engine-wrapper	sr_world_draw_effects	client_world_effects_draw.c	world_draw_effects	Depth-sort and draw world effects
+0x140127240	game	decompiled	sub_140127240	client_recovery_120000.c		
+0x140127300	game	engine-wrapper	sub_140127300	client_replay.c	replay_read_frame	
+0x140127500	game	decompiled	sub_140127500	client_recovery_120000.c		
+0x140127630	game	decompiled	sub_140127630	client_replay.c		
+0x140127900	game	decompiled	sub_140127900	client_recovery_120000.c		
+0x140127910	render-support	engine-wrapper	sr_ResetGame	client_practice.c	game_reset	Reset game state and clear the framebuffer during map loading
+0x14012AF00	renderer	engine-wrapper	sub_14012AF00	client_recovery_120000.c	world_reset_block_meshes	Clear per-round voxel damage and release cached world meshes
+0x14012B090	game	engine-wrapper	sr_physics_apply_point_velocity	client_physics_motion.c	physics_apply_point_velocity	
+0x14012B170	game	engine-wrapper	sr_physics_point_velocity	client_physics_motion.c	physics_point_velocity	
+0x14012B220	game	engine-wrapper	sr_physics_integrate_bodies	client_physics_body.c	physics_integrate_bodies	
+0x14012B2D0	game	engine-wrapper	sr_physics_integrate_rotation	client_physics_rotation.c	physics_integrate_rotation	
+0x14012BD30	game	decompiled	sub_14012BD30	client_recovery_120000.c		
+0x14012C100	game	decompiled	sub_14012C100	client_recovery_120000.c		
+0x14012C1F0	game	decompiled	sub_14012C1F0	client_vehicles.c		
+0x14012C450	game	engine-wrapper	sub_14012C450	client_recovery_120000.c	client_visit_profile	Visit profile directory and return to game directory
+0x14012C480	game	decompiled	sub_14012C480	client_vehicles.c		
+0x14012C6D0	game	decompiled	sub_14012C6D0	client_recovery_120000.c		
+0x14012C890	game	decompiled	sub_14012C890	client_items.c		
+0x14012CAC0	game	decompiled	sub_14012CAC0	client_recovery_120000.c		
+0x14012CD60	game	decompiled	sub_14012CD60	client_recovery_120000.c		
+0x14012CEB0	game	decompiled	sub_14012CEB0	client_practice.c		
+0x14012D310	game	decompiled	sub_14012D310	client_vehicles.c		
+0x14012DC20	game	decompiled	sub_14012DC20	client_vehicles.c		
+0x14012E620	game	decompiled	sub_14012E620	client_vehicles.c		
+0x14012E960	game	decompiled	sub_14012E960	client_recovery_120000.c		
+0x14012EB50	game	decompiled	sub_14012EB50	client_recovery_120000.c		
+0x14012F890	game	decompiled	sub_14012F890	client_recovery_120000.c		
+0x14012FB60	game	decompiled	sub_14012FB60	client_recovery_120000.c		
+0x14012FC30	game	decompiled	sub_14012FC30	client_recovery_120000.c		
+0x14012FCE0	game	decompiled	sub_14012FCE0	client_recovery_120000.c		
+0x14012FDA0	game	decompiled	sub_14012FDA0	client_recovery_120000.c		
+0x14012FE70	game	decompiled	sub_14012FE70	client_recovery_120000.c		
+0x140130000	game	engine-wrapper	sub_140130000	client_recovery_120000.c	road_pick_random	
+0x1401300C0	game	decompiled	sub_1401300C0	client_recovery_120000.c		
+0x140130350	game	decompiled	sub_140130350	client_network.c		
+0x1401305F0	game	engine-wrapper	sub_1401305F0	client_recovery_120000.c	math_value_noise_2d	
+0x1401307D0	game	decompiled	__attribute__	client_humans.c		
+0x140132990	game	decompiled	sub_140132990	client_recovery_120000.c		
+0x140132B00	game	decompiled	sub_140132B00	client_vehicles.c		
+0x140132E00	game	engine-wrapper	sub_140132E00	client_recovery_120000.c	replication_snapshot_find_free_slot	
+0x140132E30	game	decompiled	sub_140132E30	client_recovery_120000.c		
+0x140132F90	game	decompiled	sub_140132F90	client_recovery_120000.c		
+0x140133090	game	decompiled	sub_140133090	client_vehicles.c		
+0x140136450	game	decompiled	sub_140136450	client_humans.c		
+0x140137E90	game	decompiled	sub_140137E90	client_recovery_120000.c		
+0x140138020	game	decompiled	sub_140138020	client_recovery_120000.c		
+0x1401380F0	game	engine-wrapper	sr_item_follow_body	client_item_carry.c	item_follow_body	
+0x140138430	game	decompiled	sub_140138430	client_recovery_120000.c		
+0x140138590	renderer	engine-wrapper	sub_140138590	client_recovery_120000.c	texture_make_solid	Create a solid-color world texture
+0x1401386C0	renderer	engine-wrapper	sub_1401386C0	client_recovery_120000.c	renderer_set_stencil_faces	Configure separate front- and back-face stencil operations
+0x140138770	game	decompiled	sub_140138770	client_humans.c		
+0x140139560	game	decompiled	sub_140139560	client_recovery_120000.c		
+0x140139740	game	decompiled	sub_140139740	client_recovery_120000.c		
+0x140139E90	render-support	engine-wrapper	sub_140139E90	client_world_generation.c	world_assets_init	Initialize shaders, buffers, meshes, textures, and audio
+0x14013C6E0	game	decompiled	sub_14013C6E0	client_recovery_120000.c		
+0x14013C920	game	decompiled	sub_14013C920	client_recovery_120000.c		
+0x14013CDF0	game	decompiled	sub_14013CDF0	client_recovery_120000.c		
+0x14013D1B0	renderer	engine-wrapper	sub_14013D1B0	client_renderer.c	renderer_allocate_targets	Create framebuffer and cubemap render targets
+0x14013DCD0	game	decompiled	sub_14013DCD0	client_world_generation.c		
+0x14013EC80	game	decompiled	asset_scan_itemsets_sis_candidate	client_items.c		
+0x14013F590	game	decompiled	sub_14013F590	client_recovery_120000.c		
+0x14013FCD0	game	decompiled	sub_14013FCD0	client_recovery_120000.c		
+0x1401402C0	game	decompiled	__attribute__	client_items.c		
+0x140144700	render-support	engine-wrapper	sub_140144700	client_renderer.c	controller_initialize	Load controller mappings and enumerate devices
+0x1401449C0	renderer	engine-wrapper	sub_1401449C0	client_recovery_140000.c	model_finalize_mesh	Resolve mesh normals, palette coordinates and adjacency before upload
+0x140145BB0	game	decompiled	sr_SetupVehicleTypes	client_vehicles.c		
+0x140145E20	game	decompiled	sub_140145E20	client_vehicles.c		
+0x14014A8E0	game	decompiled	sub_14014A8E0	client_vehicles.c		
+0x14014AAE0	game	decompiled	sub_14014AAE0	client_vehicles.c		
+0x14014B210	game	decompiled	sub_14014B210	client_recovery_140000.c		
+0x14014B2A0	renderer	engine-wrapper	render_cache_camera_uniforms_candidate	client_renderer.c	renderer_cache_shader_bindings	Query and initialize renderer shader uniforms
+0x14014C390	game	decompiled	sub_14014C390	client_recovery_140000.c		
+0x14014CA70	game	decompiled	sub_14014CA70	client_recovery_140000.c		
+0x14014CBE0	renderer	engine-wrapper	sub_14014CBE0	client_recovery_140000.c	model_build_debug_spheres	Subdivide an octahedron and upload seven debug sphere levels
+0x14014D3E0	renderer	engine-wrapper	sub_14014D3E0	client_renderer.c	texture_upload	Upload and optionally free world texture levels
+0x14014D6D0	game	decompiled	sub_14014D6D0	client_vehicles.c		
+0x14014E9C0	game	decompiled	sub_14014E9C0	client_vehicles.c		
+0x14014FAB0	game	decompiled	sub_14014FAB0	client_recovery_140000.c		
+0x14014FCF0	game	decompiled	sub_14014FCF0	client_recovery_140000.c		
+0x140151190	game	decompiled	sub_140151190	client_collision.c		
+0x140152750	game	decompiled	sub_140152750	client_collision.c		
+0x140153040	game	decompiled	sub_140153040	client_recovery_140000.c		
+0x140153850	game	decompiled	sub_140153850	client_collision.c		
+0x1401540B0	game	decompiled	sub_1401540B0	client_collision.c		
+0x140154200	game	decompiled	sub_140154200	client_recovery_140000.c		
+0x1401543C0	game	decompiled	sub_1401543C0	client_collision.c		
+0x1401550A0	game	decompiled	sub_1401550A0	client_recovery_140000.c		
+0x140155790	game	decompiled	sub_140155790	client_vehicles.c		
+0x1401563E0	game	decompiled	sub_1401563E0	client_recovery_140000.c		
+0x1401564A0	game	decompiled	sub_1401564A0	client_collision.c		
+0x140158CD0	game	engine-wrapper	sr_world_update_particles	client_world_particles.c	world_update_particles	
+0x1401597F0	game	engine-wrapper	sr_world_update_effects	client_world_effects.c	world_update_effects	
+0x140184AB0	game	engine-wrapper	sub_140184AB0	client_blocks.c	startup_mesh_remove_record	
+0x140184BB0	game	decompiled	sub_140184BB0	client_blocks.c		
+0x140185D00	game	decompiled	sub_140185D00	client_blocks.c		
+0x140187180	game	engine-wrapper	sr_math_curve_point_route	client_math_curve.c	math_curve_point	
+0x140187270	game	decompiled	sub_140187270	client_recovery_180000.c		
+0x1401872F0	game	engine-wrapper	sr_math_curve_derivative	client_math_curve.c	math_curve_derivative	
+0x140187410	game	engine-wrapper	sr_collision_edge_side	client_collision_mesh.c	collision_edge_side	
+0x140187860	renderer	engine-wrapper	sub_140187860	client_renderer.c	renderer_draw_tile_block	Draw a 2 by 2 block of tiles from a 16 by 16 atlas
+0x140187A40	renderer	engine-wrapper	sub_140187A40	client_renderer.c	renderer_draw_atlas_text	Draw fixed-cell atlas text
+0x140187C70	renderer	engine-wrapper	sub_140187C70	client_renderer.c	renderer_draw_layered_text	Draw layered bitmap text and its colored background
+0x1401880C0	game	engine-wrapper	sr_steam_ticket_stage	client_world_street_mesh.c	steam_ticket_stage	
+0x140188120	game	decompiled	sub_140188120	client_collision.c		
+0x1401885C0	game	decompiled	sub_1401885C0	client_city.c		
+0x140188720	game	engine-wrapper	sr_world_street_triangles_in_box	client_world_streets.c	world_street_triangles_in_box	
+0x140188900	game	engine-wrapper	sr_world_streets_triangles_in_box	client_world_streets.c	world_streets_triangles_in_box	
+0x140188B80	game	engine-wrapper	sr_world_build_street_meshes	client_world_street_mesh.c	world_build_street_meshes	
+0x1401899F0	game	engine-wrapper	sr_world_file_street	client_world_streets.c	world_file_street	
+0x140189E80	renderer	engine-wrapper	sub_140189E80	client_renderer.c	render_frame_draw_world_geometry	Draw world geometry for land-mask and lit passes
+0x14018A3E0	game	decompiled	sub_14018A3E0	client_vehicles.c		
+0x14018B680	game	decompiled	sub_14018B680	client_vehicles.c		
+0x14018C250	game	engine-wrapper	sub_14018C250	client_recovery_180000.c	road_queue_links	
+0x14018C2B0	game	decompiled	sub_14018C2B0	client_recovery_180000.c		
+0x14018C340	game	decompiled	sub_14018C340	client_recovery_180000.c		
+0x14018C6A0	game	decompiled	sub_14018C6A0	client_recovery_180000.c		
+0x14018D440	game	engine-wrapper	sr_net_read_angle	client_net_decode.c	net_read_angle	
+0x14018D510	game	engine-wrapper	sr_net_read_delta	client_net_decode.c	net_read_delta	
+0x14018D5E0	game	engine-wrapper	sub_14018D5E0	client_recovery_180000.c	net_read_adaptive_value	
+0x14018D6D0	game	decompiled	sub_14018D6D0	client_recovery_180000.c		
+0x14018D9F0	game	decompiled	sub_14018D9F0	client_humans.c		
+0x14018DB20	game	engine-wrapper	sr_net_replication_read_item_state	client_net_replication.c	net_replication_read_item_state	
+0x14018DBF0	game	decompiled	sub_14018DBF0	client_recovery_180000.c		
+0x14018EF40	game	decompiled	sub_14018EF40	client_vehicles.c		
+0x14018F1B0	game	decompiled	sub_14018F1B0	client_vehicles.c		
+0x140191360	game	decompiled	sub_140191360	client_vehicles.c		
+0x140191A20	game	decompiled	sub_140191A20	client_vehicles.c		
+0x140191F90	game	decompiled	sub_140191F90	client_recovery_180000.c		
+0x140192160	game	decompiled	sub_140192160	client_recovery_180000.c		
+0x140192470	game	decompiled	sub_140192470	client_recovery_180000.c		
+0x140192560	game	engine-wrapper	sr_net_read_scaled_fraction	client_net_decode.c	net_read_scaled_fraction	
+0x1401925F0	game	decompiled	sub_1401925F0	client_recovery_180000.c		
+0x140192790	game	decompiled	sub_140192790	client_recovery_180000.c		
+0x140192EC0	game	decompiled	asset_load_vehicle_sbv_candidate	client_vehicles.c		
+0x140193FE0	renderer	engine-wrapper	sub_140193FE0	client_gpu_buffers.c	gpu_mesh_append	Append a streamed GPU mesh allocation
+0x1401941F0	renderer	engine-wrapper	sub_1401941F0	client_gpu_buffers.c	gpu_mesh_release	Release and compact a streamed GPU mesh allocation
+0x140194590	game	decompiled	sub_140194590	client_recovery_180000.c		
+0x1401945F0	renderer	engine-wrapper	sub_1401945F0	client_renderer.c	render_frame_draw_water	Draw the water plane using projected screen coordinates
+0x1401948E0	game	decompiled	sub_1401948E0	client_recovery_180000.c		
+0x1401949C0	game	decompiled	sub_1401949C0	client_recovery_180000.c		
+0x140194C10	game	decompiled	sub_140194C10	client_recovery_180000.c		
+0x140194D40	game	decompiled	sub_140194D40	client_recovery_180000.c		
+0x140195480	game	decompiled	sub_140195480	client_vehicles.c		
+0x140195970	game	decompiled	sub_140195970	client_recovery_180000.c		
+0x140195D20	game	decompiled	sub_140195D20	client_recovery_180000.c		
+0x140195FB0	game	decompiled	sub_140195FB0	client_recovery_180000.c		
+0x140196320	game	decompiled	sub_140196320	client_recovery_180000.c		
+0x1401967E0	game	decompiled	sub_1401967E0	client_recovery_180000.c		
+0x140196D60	render-support	engine-wrapper	sub_140196D60	client_renderer.c	asset_transfer	Read the complete render-side asset file and its item records
+0x140197630	game	decompiled	sub_140197630	client_recovery_180000.c		
+0x1401977E0	game	decompiled	sub_1401977E0	client_recovery_180000.c		
+0x1401978F0	game	decompiled	sub_1401978F0	client_recovery_180000.c		
+0x1401979D0	game	decompiled	sub_1401979D0	client_recovery_180000.c		
+0x140197C00	game	decompiled	sub_140197C00	client_recovery_180000.c		
+0x140197C50	game	decompiled	sub_140197C50	client_recovery_180000.c		
+0x140197CA0	game	decompiled	sub_140197CA0	client_recovery_180000.c		
+0x140197DF0	game	decompiled	sub_140197DF0	client_recovery_180000.c		
+0x140197EC0	game	decompiled	sub_140197EC0	client_recovery_180000.c		
+0x140197FB0	game	decompiled	sub_140197FB0	client_recovery_180000.c		

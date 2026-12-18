@@ -2,6 +2,7 @@
 #include "../engine/area_bounds.h"
 #include "../engine/net_bits.h"
 #include "../engine/net_replication.h"
+#include "../engine/net_replication_encode.h"
 #include "../engine/physics_kernels.h"
 
 //----- (0000000140105AB0) ----------------------------------------------------
@@ -13,10 +14,7 @@ unsigned int *           sr_net_replication_queue_event(int peer, unsigned int a
 //----- (0000000140105BD0) ----------------------------------------------------
 __int64            sub_140105BD0(float a1)
 {
-  float pow_result;
-
-  pow_result = pow(a1, 1.75);
-  return (unsigned int)(int)(float)((float)(1.0 - (float)(pow_result * 0.00390625)) * 256.0);
+  return (unsigned int)net_replication_distance_priority(a1);
 }
 
 //----- (0000000140105C20) ----------------------------------------------------
@@ -311,275 +309,14 @@ __int64            sub_140106160(int a1)
 //----- (000000014010E6C0) ----------------------------------------------------
 __int64            sub_14010E6C0(_DWORD *a1, int a2, int a3, signed int a4)
 {
-  int scaled_index;
-  __int64 result;
-  char lobyte_result;
-  signed int remaining_amount;
-  unsigned int remaining_bits;
-  unsigned int integer_difference;
-  signed int remaining_amount_2;
-  unsigned int remaining_bits_2;
-  unsigned int integer_difference_2;
-  signed int remaining_amount_3;
-  char cached_packet_out_bit;
-  unsigned int remaining_bits_3;
-  unsigned int integer_difference_3;
-  int encoded_value;
-
-  if ( !a3 )
-    goto LABEL_27;
-  scaled_index = *a1 - a2;
-  if ( (unsigned int)(scaled_index + 8) <= 0xF )
-  {
-    result = packet_out_byte;
-    lobyte_result = packet_out_bit;
-    remaining_amount = 1;
-    if ( (int)packet_out_byte < 0x10000 )
-    {
-      remaining_bits = 0;
-      while ( 1 )
-      {
-        *((_BYTE *)&packet_out_data + (int)result) &= ~(((1 << remaining_amount) - 1) << lobyte_result);
-        *((_BYTE *)&packet_out_data + (int)packet_out_byte) |= (_BYTE)remaining_bits << SLOBYTE(packet_out_bit);
-        integer_difference = 8 - packet_out_bit;
-        result = packet_out_byte;
-        if ( remaining_amount < 8 - packet_out_bit )
-          break;
-        lobyte_result = 0;
-        packet_out_bit = 0;
-        if ( remaining_amount == integer_difference )
-        {
-          result = ++packet_out_byte;
-          goto LABEL_11;
-        }
-        result = packet_out_byte + 1;
-        remaining_bits >>= integer_difference;
-        remaining_amount -= integer_difference;
-        ++packet_out_byte;
-        if ( remaining_amount <= 0 )
-          goto LABEL_11;
-      }
-      lobyte_result = remaining_amount + LOBYTE(packet_out_bit);
-      packet_out_bit += remaining_amount;
-    }
-LABEL_11:
-    remaining_amount_2 = 4;
-    if ( (int)result < 0x10000 )
-    {
-      remaining_bits_2 = scaled_index & 0xF;
-      while ( 1 )
-      {
-        *((_BYTE *)&packet_out_data + (int)result) &= ~(((1 << remaining_amount_2) - 1) << lobyte_result);
-        *((_BYTE *)&packet_out_data + (int)packet_out_byte) |= (_BYTE)remaining_bits_2 << SLOBYTE(packet_out_bit);
-        result = packet_out_bit;
-        integer_difference_2 = 8 - packet_out_bit;
-        if ( remaining_amount_2 < 8 - packet_out_bit )
-          break;
-        packet_out_bit = 0;
-        if ( remaining_amount_2 == integer_difference_2 )
-          goto LABEL_25;
-        remaining_amount_2 -= integer_difference_2;
-        result = packet_out_byte + 1;
-        remaining_bits_2 >>= integer_difference_2;
-        ++packet_out_byte;
-        lobyte_result = 0;
-        if ( remaining_amount_2 <= 0 )
-          return result;
-      }
-      result = remaining_amount_2 + packet_out_bit;
-      packet_out_bit += remaining_amount_2;
-    }
-    return result;
-  }
-  if ( (unsigned int)(scaled_index + 256) > 0x1FF )
-  {
-LABEL_27:
-    encoded_value = 1;
-    sr_net_write_bits(&encoded_value, 1);
-    sr_net_write_bits(&encoded_value, 1);
-    return sr_net_write_bits(a1, a4);
-  }
-  encoded_value = 1;
-  sr_net_write_bits(&encoded_value, 1);
-  encoded_value = 0;
-  sr_net_write_bits(&encoded_value, 1);
-  result = packet_out_byte;
-  remaining_amount_3 = 9;
-  if ( (int)packet_out_byte < 0x10000 )
-  {
-    cached_packet_out_bit = packet_out_bit;
-    remaining_bits_3 = scaled_index & 0x1FF;
-    while ( 1 )
-    {
-      *((_BYTE *)&packet_out_data + (int)result) &= ~(((1 << remaining_amount_3) - 1) << cached_packet_out_bit);
-      *((_BYTE *)&packet_out_data + (int)packet_out_byte) |= (_BYTE)remaining_bits_3 << SLOBYTE(packet_out_bit);
-      result = packet_out_bit;
-      integer_difference_3 = 8 - packet_out_bit;
-      if ( remaining_amount_3 < 8 - packet_out_bit )
-        break;
-      packet_out_bit = 0;
-      if ( remaining_amount_3 == integer_difference_3 )
-      {
-LABEL_25:
-        ++packet_out_byte;
-        return result;
-      }
-      remaining_amount_3 -= integer_difference_3;
-      result = packet_out_byte + 1;
-      remaining_bits_3 >>= integer_difference_3;
-      ++packet_out_byte;
-      cached_packet_out_bit = 0;
-      if ( remaining_amount_3 <= 0 )
-        return result;
-    }
-    result = remaining_amount_3 + packet_out_bit;
-    packet_out_bit += remaining_amount_3;
-  }
-  return result;
+  return (__int64)net_replication_encode_delta((uint32_t *)a1, a2, a3, a4);
 }
 
 //----- (000000014010E9B0) ----------------------------------------------------
 __int64            sub_14010E9B0(_DWORD *a1, int a2, int a3, signed int a4)
 {
-  int scaled_index;
-  int selection_code;
-  signed int cached_packet_out_byte;
-  unsigned int integer_sum;
-  signed int remaining_amount;
-  unsigned int remaining_bits;
-  unsigned int integer_difference;
-  signed int remaining_amount_2;
-  unsigned int remaining_bits_2;
-  unsigned int integer_difference_2;
-  signed int bit_count;
-  _DWORD *encoded_value;
-  /* Stack locals keep their original frame adjacency (see frameify.py). */
-  _Alignas(16) unsigned char sr_frame_14010E9B0[64];
-#define scratch_buffer (*(_DWORD (*)[6])(void *)(sr_frame_14010E9B0 + 0)) /* [rsp+20h] */
-#define encoded_value_2 (*(int (*))(void *)(sr_frame_14010E9B0 + 48)) /* [rsp+50h] */
-
-  if ( a3 )
-  {
-    scaled_index = *a1 - a2;
-    scratch_buffer[0] = scaled_index;
-    if ( g_16B2A224C && !scaled_index )
-    {
-      encoded_value_2 = 0;
-      return sr_net_write_bits(&encoded_value_2, 1);
-    }
-    if ( scaled_index >= (signed int)-g_165D84970 && scaled_index < (int)g_165D84970 )
-    {
-      selection_code = 0;
-      goto LABEL_11;
-    }
-    if ( scaled_index >= (signed int)-g_165D84974 )
-    {
-      selection_code = 1;
-      if ( scaled_index < (int)g_165D84974 )
-        goto LABEL_11;
-    }
-  }
-  selection_code = 2;
-LABEL_11:
-  cached_packet_out_byte = packet_out_byte;
-  LOBYTE(integer_sum) = packet_out_bit;
-  if ( g_16B2A224C )
-  {
-    remaining_amount = 1;
-    if ( (int)packet_out_byte < 0x10000 )
-    {
-      remaining_bits = 1;
-      while ( 1 )
-      {
-        *((_BYTE *)&packet_out_data + cached_packet_out_byte) &= ~(((1 << remaining_amount) - 1) << integer_sum);
-        *((_BYTE *)&packet_out_data + (int)packet_out_byte) |= (_BYTE)remaining_bits << SLOBYTE(packet_out_bit);
-        integer_difference = 8 - packet_out_bit;
-        cached_packet_out_byte = packet_out_byte;
-        if ( remaining_amount < 8 - packet_out_bit )
-          break;
-        if ( remaining_amount == integer_difference )
-        {
-          cached_packet_out_byte = ++packet_out_byte;
-          integer_sum = 0;
-          goto LABEL_20;
-        }
-        cached_packet_out_byte = packet_out_byte + 1;
-        remaining_bits >>= integer_difference;
-        LOBYTE(integer_sum) = 0;
-        ++packet_out_byte;
-        remaining_amount -= integer_difference;
-        packet_out_bit = 0;
-        if ( remaining_amount <= 0 )
-          goto LABEL_21;
-      }
-      integer_sum = remaining_amount + packet_out_bit;
-LABEL_20:
-      packet_out_bit = integer_sum;
-    }
-  }
-LABEL_21:
-  if ( selection_code )
-  {
-    encoded_value_2 = 1;
-    if ( selection_code == 1 )
-    {
-      sr_net_write_bits(&encoded_value_2, 1);
-      encoded_value_2 = 0;
-      sr_net_write_bits(&encoded_value_2, 1);
-      bit_count = g_165D84964;
-      encoded_value = scratch_buffer;
-    }
-    else
-    {
-      sr_net_write_bits(&encoded_value_2, 1);
-      sr_net_write_bits(&encoded_value_2, 1);
-      bit_count = a4;
-      encoded_value = a1;
-    }
-  }
-  else
-  {
-    remaining_amount_2 = 1;
-    if ( cached_packet_out_byte < 0x10000 )
-    {
-      remaining_bits_2 = 0;
-      while ( 1 )
-      {
-        *((_BYTE *)&packet_out_data + cached_packet_out_byte) &= ~(((1 << remaining_amount_2) - 1) << integer_sum);
-        *((_BYTE *)&packet_out_data + (int)packet_out_byte) |= (_BYTE)remaining_bits_2 << SLOBYTE(packet_out_bit);
-        integer_difference_2 = 8 - packet_out_bit;
-        if ( remaining_amount_2 < 8 - packet_out_bit )
-          break;
-        if ( remaining_amount_2 == integer_difference_2 )
-        {
-          ++packet_out_byte;
-          encoded_value = scratch_buffer;
-          bit_count = g_165D84960;
-          packet_out_bit = 0;
-          return sr_net_write_bits(encoded_value, bit_count);
-        }
-        LOBYTE(integer_sum) = 0;
-        cached_packet_out_byte = packet_out_byte + 1;
-        remaining_bits_2 >>= integer_difference_2;
-        remaining_amount_2 -= integer_difference_2;
-        ++packet_out_byte;
-        packet_out_bit = 0;
-        if ( remaining_amount_2 <= 0 )
-        {
-          bit_count = g_165D84960;
-          encoded_value = scratch_buffer;
-          return sr_net_write_bits(encoded_value, bit_count);
-        }
-      }
-      packet_out_bit += remaining_amount_2;
-    }
-    bit_count = g_165D84960;
-    encoded_value = scratch_buffer;
-  }
-  return sr_net_write_bits(encoded_value, bit_count);
+  return (__int64)net_replication_encode_adaptive_delta((uint32_t *)a1, a2, a3, a4);
 }
-#undef scratch_buffer
-#undef encoded_value_2
 
 //----- (000000014010EF40) ----------------------------------------------------
 __int64            sr_net_replication_write_item_state(int item)

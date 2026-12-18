@@ -1,0 +1,9 @@
+read the block depth as height
+add_int(block->cell[1], 1)
+----
+add_int(block->cell[2], 1)
+====
+draw the priority shadow models last
+if (priority == (pass == 0))
+----
+if (priority == (pass == 1))

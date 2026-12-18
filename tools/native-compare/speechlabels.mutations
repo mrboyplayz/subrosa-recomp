@@ -1,0 +1,9 @@
+Wrong text fade
+message->ticks * 0.005f
+----
+message->ticks * 0.01f
+====
+Shrink label
+width + 4.0f, size * 0.875f
+----
+width + 2.0f, size * 0.875f

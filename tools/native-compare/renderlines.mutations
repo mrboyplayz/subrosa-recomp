@@ -1,0 +1,26 @@
+always use the nominal radius
+return max_float(1.75f - (float)distance * 0.25f, 1.0f);
+----
+return 1.0f;
+====
+remove the minimum scale
+return max_float(1.75f - (float)distance * 0.25f, 1.0f);
+----
+return 1.75f - (float)distance * 0.25f;
+====
+shift the spiked fan by one slice
+float angle = start_angle;
+----
+float angle = start_angle + 0x1.921fb6p-4f;
+====
+reuse the current radius for the next vertex
+shell_scale(i + 1)
+----
+shell_scale(i)
+====
+emit lines instead of the fan
+begin_shape(RENDERER_BATCH_TRIANGLES, red, green, blue, alpha);
+    for
+----
+begin_shape(RENDERER_BATCH_LINES, red, green, blue, alpha);
+    for

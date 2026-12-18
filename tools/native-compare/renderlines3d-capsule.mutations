@@ -1,0 +1,9 @@
+Change cap length
+half_length = length * 0.5f
+----
+half_length = length * 0.25f
+====
+Wrong latitude
+ring < 4 ? ring : 7 - ring
+----
+ring < 4 ? ring : 6 - ring

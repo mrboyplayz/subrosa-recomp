@@ -1,0 +1,14 @@
+Wrong HDR format
+scene_color, GL_RGBA16F
+----
+scene_color, GL_RGBA8
+====
+Blur mask
+scene_mask, renderer_target_width, renderer_target_height, GL_RGBA8, GL_NEAREST
+----
+scene_mask, renderer_target_width, renderer_target_height, GL_RGBA8, GL_LINEAR
+====
+Change filter gain
+normalizer *= 0.875f
+----
+normalizer *= 0.5f

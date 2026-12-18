@@ -2,6 +2,9 @@
 # Applied by tools/cleanup/rename_client_functions.py. Functions of the
 # statically linked Microsoft C runtime carry a crt_ prefix so that they do
 # not clash with the C runtime the rebuild links.
+14011E090	gpu_draw_block_meshes
+140193FE0	gpu_mesh_append
+1401941F0	gpu_mesh_release
 14024CF6C	crt_invalid_parameter_noinfo
 14024CEBC	crt_invalid_parameter
 14024CFBC	crt_invoke_watson
@@ -436,6 +439,7 @@
 140035B70	sr_collision_sphere_triangle_face
 140035E50	sr_collision_sweep_train
 140037220	sr_collision_sweep_vehicle
+140038130	sr_world_grid_alloc_cell_block
 140038230	sr_world_grid_query_items
 14003B920	sr_game_frame
 140048090	sr_collision_find_free_contact

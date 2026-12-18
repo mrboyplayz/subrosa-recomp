@@ -1,0 +1,26 @@
+Wrong sky aspect
+render_frame_draw_sky(0.5625f)
+----
+render_frame_draw_sky(0.5f)
+====
+Drop land mask
+if (!scene_wireframe)
+        render_scene_land_mask();
+----
+if (scene_wireframe)
+        render_scene_land_mask();
+====
+Lose name height
+p[1] + 0.875f
+----
+p[1] + 0.75f
+====
+Reverse mark sorting
+16777216.0f - scene_marks[i].distance
+----
+16777216.0f + scene_marks[i].distance
+====
+Short team marker
+y + 256, marker[2]
+----
+y + 128, marker[2]

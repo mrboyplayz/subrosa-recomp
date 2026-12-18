@@ -1,4 +1,7 @@
 #include "shared_client.h"
+#include "../engine/render_support.h"
+#include "../engine/model_draw.h"
+#include "../engine/world_block_maintenance.h"
 
 //----- (000000014000B950) ----------------------------------------------------
 __int64            sub_14000B950(int *a1, signed int a2, float *a3, float *a4)
@@ -598,63 +601,10 @@ __int64            sub_14000C4C0(unsigned int a1)
   float converted_vector_6;
   float converted_vector_7;
   signed int iteration_count_2;
-  char *saved_state_address;
   signed int iteration_count_3;
   char *record_byte_offset;
   unsigned int loaded_word;
-  int iteration_count_4;
-  unsigned __int64 element_index;
   __int16 masked_bits;
-  int *record_byte_offset_2;
-  int iteration_count_5;
-  int rol4_result;
-  unsigned __int64 running_total;
-  __int64 running_total_2;
-  __int64 masked_bits_2;
-  __int64 element_index_2;
-  int *buffer_cursor;
-  float weighted_sum;
-  __int64 remaining_count;
-  int integer_quotient;
-  int integer_quotient_2;
-  int integer_quotient_3;
-  float weighted_sum_2;
-  float weighted_sum_3;
-  float weighted_sum_4;
-  unsigned int state_word_3;
-  float cached_iteration_count;
-  float cached_iteration_count_2;
-  float weighted_sum_5;
-  float weighted_sum_6;
-  int loaded_word_2;
-  __int64 cached_scaled_index;
-  float cached_iteration_count_3;
-  float saved_loaded_word;
-  __int64 scaled_index_2;
-  __int64 scaled_index_3;
-  __int64 scaled_index_4;
-  float weighted_sum_7;
-  float weighted_sum_8;
-  float state_address_3;
-  float cached_converted_vector;
-  float weighted_sum_9;
-  float cached_converted_vector_2;
-  __int64 scaled_index_5;
-  float cached_converted_vector_3;
-  float weighted_sum_10;
-  __int64 scaled_index_6;
-  float weighted_sum_11;
-  __int64 remaining_count_2;
-  __int64 scaled_index_7;
-  unsigned int scaled_index_8;
-  unsigned int scaled_index_9;
-  __int64 scaled_index_10;
-  __int64 scaled_index_11;
-  __int64 scaled_index_12;
-  __int64 scaled_index_13;
-  __int64 scaled_index_14;
-  __int64 scaled_index_15;
-  __int64 scaled_index_16;
   int element_index_3;
   int masked_bits_3;
   unsigned int hibyte_result;
@@ -672,32 +622,6 @@ __int64            sub_14000C4C0(unsigned int a1)
   __int64 scaled_index_23;
   unsigned int state_word_4;
   int table_value;
-  __int64 masked_bits_7;
-  float weighted_sum_12;
-  __int64 record_byte_offset_3;
-  __int64 masked_bits_8;
-  float weighted_sum_13;
-  float weighted_sum_14;
-  float *weighted_sum_15;
-  float weighted_sum_16;
-  __int64 remaining_count_3;
-  float cached_converted_vector_4;
-  __m128i converted_vector_8;
-  __int64 masked_bits_9;
-  __m128i converted_vector_9;
-  __int64 masked_bits_10;
-  unsigned int *running_total_3;
-  __int64 integer_difference;
-  unsigned int *running_total_4;
-  __int64 integer_difference_2;
-  float converted_vector_10;
-  float cached_iteration_count_4;
-  float converted_vector_11;
-  __int64 scaled_index_24;
-  __int64 scaled_index_25;
-  __int64 scaled_index_26;
-  __int64 scaled_index_27;
-  __int64 scaled_index_28;
   int table_value_2;
   signed int iteration_count_6;
   signed int table_value_3;
@@ -728,109 +652,17 @@ __int64            sub_14000C4C0(unsigned int a1)
   __m128 saved_xor_vector;
   __m128 saved_xor_vector_2;
   __m128 saved_xor_vector_3;
-  float weighted_sum_17;
-  float weighted_sum_18;
-  float weighted_sum_19;
-  float weighted_sum_20;
-  __int64 scaled_index_38;
-  float state_address_4;
-  float state_address_5;
-  float state_address_6;
-  __int64 scaled_index_39;
-  float state_address_7;
-  float state_address_8;
-  float state_address_9;
-  __int64 scaled_index_40;
-  float state_address_10;
-  float state_address_11;
-  float state_address_12;
-  __int64 scaled_index_41;
-  float state_address_13;
-  float state_address_14;
-  float state_address_15;
-  float weighted_sum_21;
-  float weighted_sum_22;
-  float weighted_sum_23;
-  float combined_products;
-  float combined_products_2;
-  float combined_products_3;
-  float combined_products_4;
-  float combined_products_5;
-  float combined_products_6;
-  float *state_address_16;
   int table_value_4;
   __int64 remaining_count_6;
   __int64 record_byte_offset_6;
   __int64 record_byte_offset_7;
   unsigned int state_word_6;
   int loaded_word_3;
-  int i;
-  __int64 integer_sum;
-  __int64 scaled_index_42;
-  __int64 scaled_index_43;
-  __int64 scaled_index_44;
-  __int64 scaled_index_45;
   int remaining_count_7;
-  signed int iteration_count_7;
-  int iteration_count_8;
-  unsigned int *state_address_17;
-  __int64 scaled_index_46;
-  __int64 scaled_index_47;
-  __int64 scaled_index_48;
-  __int64 scaled_index_49;
-  unsigned int table_value_5;
-  int iteration_count_9;
-  unsigned int *saved_iteration_count;
-  unsigned int saved_remaining_count;
-  int iteration_count_10;
-  int record_byte_offset_8;
-  __int64 saved_record_byte_offset_2;
-  __int64 integer_sum_2;
   int cached_input_value;
   int state_word_7;
-  int iteration_count_11;
-  int running_total_5;
-  __int64 saved_running_total;
-  signed int iteration_count_12;
-  int running_total_6;
-  signed int iteration_count_13;
-  unsigned int *state_address_18;
-  unsigned int *saved_iteration_count_2;
-  int element_index_5;
-  __int64 j;
-  int integer_sum_3;
-  __int64 scaled_index_50;
-  __int64 scaled_index_51;
-  __int64 scaled_index_52;
-  __int64 scaled_index_53;
-  __int64 scaled_index_54;
-  __int64 scaled_index_55;
-  __int64 scaled_index_56;
-  __int64 scaled_index_57;
-  __int64 scaled_index_58;
-  int element_index_6;
-  int running_total_7;
-  int running_total_8;
-  int integer_difference_3;
-  unsigned int table_value_6;
-  unsigned int scaled_index_59;
-  unsigned int table_value_7;
-  unsigned int scaled_index_60;
-  unsigned int table_value_8;
-  unsigned int scaled_index_61;
-  unsigned int table_value_9;
-  __int64 scaled_index_62;
-  unsigned int integer_sum_4;
-  __int64 masked_bits_14;
-  int k;
-  int iteration_count_14;
-  unsigned int *state_address_19;
-  unsigned int *buffer_cursor_2;
-  __int64 scaled_index_63;
-  __int64 masked_bits_15;
   /* Stack locals keep their original frame adjacency (see frameify.py). */
   _Alignas(16) unsigned char sr_frame_14000C4C0[192];
-#define unused_frame_slot_0 (*(__int64 (*))(void *)(sr_frame_14000C4C0 + 0)) /* [rsp+0h] */
 #define saved_converted_vector (*(float (*))(void *)(sr_frame_14000C4C0 + 32)) /* [rsp+20h] */
 #define saved_converted_vector_2 (*(float (*))(void *)(sr_frame_14000C4C0 + 36)) /* [rsp+24h] */
 #define saved_converted_vector_3 (*(float (*))(void *)(sr_frame_14000C4C0 + 40)) /* [rsp+28h] */
@@ -847,13 +679,8 @@ __int64            sub_14000C4C0(unsigned int a1)
 #define buffer_cursor_3 (*(_DWORD * (*))(void *)(sr_frame_14000C4C0 + 96)) /* [rsp+60h] */
 #define saved_record_byte_offset_4 (*(int * (*))(void *)(sr_frame_14000C4C0 + 104)) /* [rsp+68h] */
 #define saved_running_total_2 (*(__int64 (*))(void *)(sr_frame_14000C4C0 + 112)) /* [rsp+70h] */
-#define record_byte_offset_10 (*(char * (*))(void *)(sr_frame_14000C4C0 + 120)) /* [rsp+78h] */
-#define saved_state_address_2 (*(char * (*))(void *)(sr_frame_14000C4C0 + 128)) /* [rsp+80h] */
-#define state_address_20 (*(char * (*))(void *)(sr_frame_14000C4C0 + 136)) /* [rsp+88h] */
-#define saved_state_address_3 (*(char * (*))(void *)(sr_frame_14000C4C0 + 144)) /* [rsp+90h] */
 #define scratch_buffer (*(unsigned __int16 (*)[8])(void *)(sr_frame_14000C4C0 + 152)) /* [rsp+98h] */
 #define callee_output_word (*(_BYTE (*)[15])(void *)(sr_frame_14000C4C0 + 169)) /* [rsp+A9h] */
-#define unused_frame_slot_184 (*(__int64 (*))(void *)(sr_frame_14000C4C0 + 184)) /* [rsp+B8h] */
 
   input_value = a1;
   if ( a1 <= 0xFFF )
@@ -880,219 +707,45 @@ __int64            sub_14000C4C0(unsigned int a1)
       bit_mask_2 = *(float *)((char *)(unsigned int *)&g_15ADA9280 + scaled_index);
       saved_iteration_count_3 = 0;
       record_byte_offset_9 = 0;
-      state_address_20 = (char *)&g_154161A48 + bit_mask;
-      saved_state_address_3 = state_address_2;
       converted_vector_5 = (float)(SR_VEC_READ_LANES(128, _mm_cvtepi32_ps(converted_vector_4), f32)[0] * 8.0) * bit_mask_2;
       converted_vector_6 = (float)(SR_VEC_READ_LANES(128, _mm_cvtepi32_ps(converted_vector), f32)[0] * 8.0) * bit_mask_2;
       converted_vector_7 = (float)(SR_VEC_READ_LANES(128, _mm_cvtepi32_ps(converted_vector_3), f32)[0] * 8.0) * bit_mask_2;
       saved_converted_vector_3 = converted_vector_5;
       saved_converted_vector = converted_vector_6;
       saved_converted_vector_2 = converted_vector_7;
-      do
+      for (int voxel_y = 0; voxel_y < 8; ++voxel_y)
       {
-        iteration_count_2 = 0;
-        saved_iteration_count_5 = 0;
-        record_byte_offset_10 = state_address;
-        saved_state_address = state_address_2;
-        saved_state_address_2 = state_address_2;
-        do
+        for (int voxel_z = 0; voxel_z < 8; ++voxel_z)
         {
-          iteration_count_3 = 0;
-          saved_iteration_count_4 = 0;
-          buffer_cursor_3 = state_address;
-          record_byte_offset = saved_state_address;
-          saved_record_byte_offset_3 = saved_state_address;
-          do
+          for (int voxel_x = 0; voxel_x < 8; ++voxel_x)
           {
+            const int voxel_index = WORLD_CELL_INDEX(voxel_x, voxel_y, voxel_z);
+            iteration_count = saved_iteration_count_3 = voxel_y;
+            iteration_count_2 = saved_iteration_count_5 = voxel_z;
+            iteration_count_3 = saved_iteration_count_4 = voxel_x;
+            record_byte_offset_9 = 8 * voxel_y;
+            state_address = (char *)&g_154161A48 + bit_mask + 4 * voxel_index;
+            buffer_cursor_3 = (_DWORD *)state_address;
+            record_byte_offset = state_address_2 + 16 * voxel_index;
+            saved_record_byte_offset_3 = record_byte_offset;
             loaded_word = *((_DWORD *)state_address - 512);
             state_word_8 = loaded_word;
             if ( (loaded_word & 0xE0000000) == 0x40000000 )
             {
-              hibyte_result_2 = HIBYTE(loaded_word) & 3;
-              iteration_count_4 = 0;
-              element_index = 0;
-              do
-              {
-                masked_bits = *(_WORD *)&callee_output_word[element_index * 2 + (_QWORD)record_byte_offset];
-                *(_WORD *)&callee_output_word[element_index * 2 - 1] = masked_bits;
-                if ( element_index >= 8 )
-                  goto LABEL_162;
-                scratch_buffer[element_index] = 0;
-                if ( (masked_bits & 0x4000) != 0 )
-                {
-                  callee_output_word[element_index * 2] = 0;
-                  scratch_buffer[element_index] = HIBYTE(masked_bits) & 0x1F;
-                  masked_bits = *(_WORD *)&callee_output_word[element_index * 2 - 1];
-                }
-                if ( masked_bits < 0 )
-                {
-                  scratch_buffer[element_index] = masked_bits & 0x3FF;
-                  *(_WORD *)&callee_output_word[element_index * 2 - 1] = g_1A4CFF7E4;
-                }
-                ++iteration_count_4;
-                ++element_index;
-              }
-              while ( iteration_count_4 < 8 );
-              record_byte_offset_2 = dword_1402B3660;
-              saved_running_total_2 = 0;
-              saved_record_byte_offset_4 = dword_1402B3660;
-              iteration_count_5 = 0;
-              rol4_result = 1;
-              running_total = 0;
-              running_total_2 = 0;
-              do
-              {
-                if ( (rol4_result & loaded_word) != 0 )
-                {
-                  masked_bits_2 = *(unsigned __int16 *)&callee_output_word[running_total_2 - 1];
-                  element_index_2 = 0;
-                  buffer_cursor = record_byte_offset_2;
-                  weighted_sum = *(float *)((char *)(unsigned int *)&g_15ADA9280 + scaled_index);
-                  remaining_count = 4;
-                  integer_quotient = dword_1402B3550[running_total / 4];
-                  integer_quotient_2 = dword_1402B3554[running_total / 4];
-                  integer_quotient_3 = dword_1402B3558[running_total / 4];
-                  weighted_sum_2 = *(float *)((char *)&unk_1402B35A0 + running_total);
-                  weighted_sum_3 = *(float *)((char *)&unk_1402B35A4 + running_total);
-                  weighted_sum_4 = *(float *)((char *)&unk_1402B35A8 + running_total);
-                  state_word_3 = g_1A4CFF7E4;
-                  cached_iteration_count = (float)saved_iteration_count_4;
-                  cached_iteration_count_2 = (float)saved_iteration_count_3;
-                  weighted_sum_5 = *(float *)&dword_140404A6C[46 * masked_bits_2 + 421784734];
-                  weighted_sum_6 = *(float *)&dword_140404A6C[46 * masked_bits_2 + 421784735];
-                  loaded_word_2 = *(unsigned __int16 *)((char *)scratch_buffer + running_total_2);
-                  cached_scaled_index = cached_scaled_index_2;
-                  cached_iteration_count_3 = (float)saved_iteration_count_5;
-                  saved_loaded_word = (float)loaded_word_2;
-                  do
-                  {
-                    scaled_index_2 = 3LL * *buffer_cursor;
-                    *(float *)&dword_140404A6C[3 * state_word_2 + 70687550] = (float)(cached_iteration_count + *(float *)&dword_1402B34F0[3 * *buffer_cursor])
-                                                                  * weighted_sum;
-                    *(float *)&dword_140404A6C[3 * g_1510AB760 + 70687551] = (float)(cached_iteration_count_2
-                                                                                                 + *(float *)&dword_1402B34F4[scaled_index_2])
-                                                                                         * weighted_sum;
-                    *(float *)&dword_140404A6C[3 * g_1510AB760 + 70687552] = (float)(cached_iteration_count_3
-                                                                                                 + *(float *)&dword_1402B34F8[scaled_index_2])
-                                                                                         * weighted_sum;
-                    dword_140404A6C[g_1510AB760 + 70933310] = (int)*(float *)&dword_140404A6C[3 * g_1510AB760 + 70687550];
-                    dword_140404A6C[g_1510AB760 + 70933310] |= (int)*(float *)&dword_140404A6C[3 * g_1510AB760 + 70687551] << 10;
-                    dword_140404A6C[g_1510AB760 + 70933310] |= (int)*(float *)&dword_140404A6C[3 * g_1510AB760 + 70687552] << 20;
-                    scaled_index_3 = 3LL * (int)g_1510AB760;
-                    dword_140404A6C[scaled_index_3 + 70736702] = integer_quotient;
-                    dword_140404A6C[scaled_index_3 + 70736703] = integer_quotient_2;
-                    dword_140404A6C[scaled_index_3 + 70736704] = integer_quotient_3;
-                    scaled_index_4 = 3LL * (int)g_1510AB760;
-                    *(float *)&dword_140404A6C[scaled_index_4 + 70785854] = weighted_sum_2;
-                    *(float *)&dword_140404A6C[scaled_index_4 + 70785855] = weighted_sum_3;
-                    *(float *)&dword_140404A6C[scaled_index_4 + 70785856] = weighted_sum_4;
-                    weighted_sum_7 = *(float *)((char *)&unk_1402B35F0 + running_total);
-                    weighted_sum_8 = *(float *)((char *)&unk_1402B35F8 + running_total);
-                    *(float *)&dword_140404A6C[3 * g_1510AB760 + 70835006] = (float)((float)((float)(weighted_sum_3 * *(float *)&dword_140404A6C[3 * g_1510AB760 + 70687551]) + (float)(weighted_sum_2 * *(float *)&dword_140404A6C[3 * g_1510AB760 + 70687550]))
-                                                                                                 + (float)(weighted_sum_4 * *(float *)&dword_140404A6C[3 * g_1510AB760 + 70687552]))
-                                                                                         * weighted_sum_5;
-                    state_address_3 = (float)(*(float *)((char *)&unk_1402B35F4 + running_total)
-                                * *(float *)&dword_140404A6C[3 * g_1510AB760 + 70687551])
-                        + (float)(weighted_sum_7 * *(float *)&dword_140404A6C[3 * g_1510AB760 + 70687550]);
-                    cached_converted_vector = saved_converted_vector;
-                    weighted_sum_9 = state_address_3 + (float)(weighted_sum_8 * *(float *)&dword_140404A6C[3 * g_1510AB760 + 70687552]);
-                    cached_converted_vector_2 = saved_converted_vector_2;
-                    *(float *)&dword_140404A6C[3 * g_1510AB760 + 70835007] = weighted_sum_9 * weighted_sum_6;
-                    dword_140404A6C[3 * g_1510AB760 + 70835008] = 0;
-                    scaled_index_5 = 3LL * (int)g_1510AB760;
-                    *(float *)&dword_140404A6C[scaled_index_5 + 70687550] = cached_converted_vector
-                                                               + *(float *)&dword_140404A6C[3
-                                                                                          * g_1510AB760
-                                                                                          + 70687550];
-                    cached_converted_vector_3 = saved_converted_vector_3;
-                    *(float *)&dword_140404A6C[scaled_index_5 + 70687551] = cached_converted_vector_2 + *(float *)&dword_140404A6C[scaled_index_5 + 70687551];
-                    weighted_sum_10 = *(float *)((char *)&g_15ADA9248 + cached_scaled_index);
-                    *(float *)&dword_140404A6C[scaled_index_5 + 70687552] = cached_converted_vector_3 + *(float *)&dword_140404A6C[scaled_index_5 + 70687552];
-                    scaled_index_6 = 3LL * (int)g_1510AB760;
-                    *(float *)&dword_140404A6C[scaled_index_6 + 70687550] = *(float *)((char *)&g_15ADA9244 + cached_scaled_index)
-                                                               + *(float *)&dword_140404A6C[3
-                                                                                          * g_1510AB760
-                                                                                          + 70687550];
-                    weighted_sum_11 = *(float *)((char *)&g_15ADA924C + cached_scaled_index);
-                    *(float *)&dword_140404A6C[scaled_index_6 + 70687551] = weighted_sum_10 + *(float *)&dword_140404A6C[scaled_index_6 + 70687551];
-                    *(float *)&dword_140404A6C[scaled_index_6 + 70687552] = weighted_sum_11 + *(float *)&dword_140404A6C[scaled_index_6 + 70687552];
-                    *(float *)&dword_140404A6C[3 * g_1510AB760 + 70835008] = saved_loaded_word;
-                    dword_140404A6C[3 * g_1510AB760 + 70884158] = 1065353216;
-                    dword_140404A6C[3 * g_1510AB760 + 70884159] = 1065353216;
-                    dword_140404A6C[3 * g_1510AB760 + 70884160] = 1065353216;
-                    if ( (unsigned int)(iteration_count_5 - 1) <= 3 && (_DWORD)masked_bits_2 == state_word_3 )
-                      *(float *)&dword_140404A6C[3 * g_1510AB760 + 70835008] = saved_loaded_word;
-                    ++buffer_cursor;
-                    dword_140404A6C[4 * (int)g_1512DB764 + 70998847 + element_index_2++] = g_1510AB760;
-                    state_word_2 = ++g_1510AB760;
-                    --remaining_count;
-                  }
-                  while ( remaining_count );
-                  running_total_2 = saved_running_total_2;
-                  record_byte_offset_2 = saved_record_byte_offset_4;
-                  if ( iteration_count_5 == 5 && hibyte_result_2 )
-                  {
-                    remaining_count_2 = hibyte_result_2;
-                    do
-                    {
-                      scaled_index_7 = 3LL * (int)dword_140404A6C[4 * g_1512DB764 + 70998847];
-                      scaled_index_8 = dword_140404A6C[3 * dword_140404A6C[4 * g_1512DB764 + 70998847] + 70835006];
-                      scaled_index_9 = dword_140404A6C[3 * dword_140404A6C[4 * g_1512DB764 + 70998847] + 70835007];
-                      scaled_index_10 = 3LL * (int)dword_140404A6C[4 * g_1512DB764 + 70998850];
-                      dword_140404A6C[scaled_index_7 + 70835006] = dword_140404A6C[3
-                                                                      * dword_140404A6C[4 * g_1512DB764
-                                                                                      + 70998850]
-                                                                      + 70835006];
-                      dword_140404A6C[scaled_index_7 + 70835007] = dword_140404A6C[scaled_index_10 + 70835007];
-                      scaled_index_11 = 3LL * (int)dword_140404A6C[4 * g_1512DB764 + 70998849];
-                      scaled_index_12 = 3LL * (int)dword_140404A6C[4 * g_1512DB764 + 70998850];
-                      dword_140404A6C[scaled_index_12 + 70835006] = dword_140404A6C[3
-                                                                      * dword_140404A6C[4 * g_1512DB764
-                                                                                      + 70998849]
-                                                                      + 70835006];
-                      dword_140404A6C[scaled_index_12 + 70835007] = dword_140404A6C[scaled_index_11 + 70835007];
-                      scaled_index_13 = 3LL * (int)dword_140404A6C[4 * g_1512DB764 + 70998848];
-                      scaled_index_14 = 3LL * (int)dword_140404A6C[4 * g_1512DB764 + 70998849];
-                      dword_140404A6C[scaled_index_14 + 70835006] = dword_140404A6C[3
-                                                                      * dword_140404A6C[4 * g_1512DB764
-                                                                                      + 70998848]
-                                                                      + 70835006];
-                      dword_140404A6C[scaled_index_14 + 70835007] = dword_140404A6C[scaled_index_13 + 70835007];
-                      scaled_index_15 = 3LL * (int)dword_140404A6C[4 * g_1512DB764 + 70998848];
-                      dword_140404A6C[scaled_index_15 + 70835006] = scaled_index_8;
-                      dword_140404A6C[scaled_index_15 + 70835007] = scaled_index_9;
-                      --remaining_count_2;
-                    }
-                    while ( remaining_count_2 );
-                  }
-                  loaded_word = state_word_8;
-                  scaled_index = cached_scaled_index_2;
-                  dword_140404A6C[g_1512DB764 + 71064383] = masked_bits_2;
-                  scaled_index_16 = 3LL * (int)g_1512DB764;
-                  dword_140404A6C[scaled_index_16 + 71113535] = integer_quotient;
-                  dword_140404A6C[scaled_index_16 + 71113536] = integer_quotient_2;
-                  dword_140404A6C[scaled_index_16 + 71113537] = integer_quotient_3;
-                  ++g_1512DB764;
-                  state_word_2 = g_1510AB760;
-                }
-                record_byte_offset_2 += 4;
-                rol4_result = __ROL4__(rol4_result, 1);
-                running_total_2 += 2;
-                saved_record_byte_offset_4 = record_byte_offset_2;
-                ++iteration_count_5;
-                saved_running_total_2 = running_total_2;
-                running_total += 12LL;
-              }
-              while ( iteration_count_5 < 6 );
+              const int32_t voxel[3] = { voxel_x, voxel_y, voxel_z };
+              const float block_origin[3] = {
+                  saved_converted_vector, saved_converted_vector_2, saved_converted_vector_3
+              };
+              const float *layer_origin = (const float *)((char *)&g_15ADA9244 + scaled_index);
+              world_emit_voxel_cube_faces(loaded_word,
+                  (const uint16_t *)((char *)&g_154162248 + bit_mask + 16 * voxel_index),
+                  voxel, block_origin, layer_origin,
+                  *(const float *)((char *)&g_15ADA9280 + scaled_index));
               state_word = g_15155B7B0;
+              state_word_2 = g_1510AB760;
               converted_vector_2 = ((__m128)_mm_cvtsi32_si128((int)(0x80000000)));
               converted_vector_7 = saved_converted_vector_2;
               converted_vector_5 = saved_converted_vector_3;
-              bit_mask = saved_bit_mask;
-              iteration_count_2 = saved_iteration_count_5;
-              iteration_count_3 = saved_iteration_count_4;
-              iteration_count = saved_iteration_count_3;
-              record_byte_offset = saved_record_byte_offset_3;
             }
             else if ( (loaded_word & 0xE0000000) == 0x80000000 )
             {
@@ -1139,73 +792,23 @@ LABEL_162:
                 table_value = dword_140404A6C[scaled_index_23 + 20074613];
                 if ( table_value > 0 )
                 {
-                  masked_bits_7 = *(_QWORD *)&dword_140404A6C[scaled_index_23 + 20074615];
-                  weighted_sum_12 = *(float *)((char *)(unsigned int *)&g_15ADA9280 + scaled_index);
-                  record_byte_offset_3 = 0;
-                  masked_bits_8 = *(_QWORD *)&dword_140404A6C[scaled_index_23 + 20074619];
-                  weighted_sum_13 = *(float *)((char *)&g_15ADA9244 + scaled_index);
-                  weighted_sum_14 = *(float *)((char *)&g_15ADA9248 + scaled_index);
-                  weighted_sum_15 = (float *)(masked_bits_7 + 8);
-                  weighted_sum_16 = *(float *)((char *)&g_15ADA924C + scaled_index);
-                  remaining_count_3 = (unsigned int)table_value;
-                  cached_converted_vector_4 = saved_converted_vector;
-                  converted_vector_8 = _mm_cvtsi32_si128(iteration_count_3);
-                  masked_bits_9 = *(_QWORD *)&dword_140404A6C[scaled_index_23 + 20074617];
-                  converted_vector_9 = _mm_cvtsi32_si128(iteration_count_2);
-                  masked_bits_10 = *(_QWORD *)&dword_140404A6C[scaled_index_23 + 20074621];
-                  running_total_3 = (unsigned int *)(masked_bits_8 + 8);
-                  integer_difference = masked_bits_8 - masked_bits_7;
-                  running_total_4 = (unsigned int *)(masked_bits_9 + 8);
-                  integer_difference_2 = masked_bits_9 - masked_bits_7;
-                  converted_vector_10 = SR_VEC_READ_LANES(128, _mm_cvtepi32_ps(converted_vector_8), f32)[0];
-                  cached_iteration_count_4 = (float)saved_iteration_count_3;
-                  converted_vector_11 = SR_VEC_READ_LANES(128, _mm_cvtepi32_ps(converted_vector_9), f32)[0];
-                  do
-                  {
-                    *(float *)&dword_140404A6C[3 * state_word_2 + 70687550] = (float)(converted_vector_10 + *(weighted_sum_15 - 2)) * weighted_sum_12;
-                    *(float *)&dword_140404A6C[3 * g_1510AB760 + 70687551] = (float)(cached_iteration_count_4 + *(weighted_sum_15 - 1))
-                                                                                         * weighted_sum_12;
-                    *(float *)&dword_140404A6C[3 * g_1510AB760 + 70687552] = (float)(converted_vector_11 + *weighted_sum_15) * weighted_sum_12;
-                    dword_140404A6C[g_1510AB760 + 70933310] = (int)*(float *)&dword_140404A6C[3 * g_1510AB760 + 70687550];
-                    dword_140404A6C[g_1510AB760 + 70933310] |= (int)*(float *)&dword_140404A6C[3 * g_1510AB760 + 70687551] << 10;
-                    dword_140404A6C[g_1510AB760 + 70933310] |= (int)*(float *)&dword_140404A6C[3 * g_1510AB760 + 70687552] << 20;
-                    scaled_index_24 = 3LL * (int)g_1510AB760;
-                    *(float *)&dword_140404A6C[scaled_index_24 + 70687550] = cached_converted_vector_4
-                                                                + *(float *)&dword_140404A6C[3
-                                                                                           * g_1510AB760
-                                                                                           + 70687550];
-                    *(float *)&dword_140404A6C[scaled_index_24 + 70687551] = converted_vector_7 + *(float *)&dword_140404A6C[scaled_index_24 + 70687551];
-                    *(float *)&dword_140404A6C[scaled_index_24 + 70687552] = converted_vector_5 + *(float *)&dword_140404A6C[scaled_index_24 + 70687552];
-                    scaled_index_25 = 3LL * (int)g_1510AB760;
-                    *(float *)&dword_140404A6C[scaled_index_25 + 70687550] = weighted_sum_13
-                                                                + *(float *)&dword_140404A6C[3
-                                                                                           * g_1510AB760
-                                                                                           + 70687550];
-                    *(float *)&dword_140404A6C[scaled_index_25 + 70687551] = weighted_sum_14 + *(float *)&dword_140404A6C[scaled_index_25 + 70687551];
-                    *(float *)&dword_140404A6C[scaled_index_25 + 70687552] = weighted_sum_16 + *(float *)&dword_140404A6C[scaled_index_25 + 70687552];
-                    scaled_index_26 = 3LL * (int)g_1510AB760;
-                    dword_140404A6C[scaled_index_26 + 70736702] = *(_DWORD *)((char *)weighted_sum_15 + integer_difference_2 - 8);
-                    dword_140404A6C[scaled_index_26 + 70736703] = *(running_total_4 - 1);
-                    dword_140404A6C[scaled_index_26 + 70736704] = *running_total_4;
-                    scaled_index_27 = 3LL * (int)g_1510AB760;
-                    dword_140404A6C[scaled_index_27 + 70785854] = *(_DWORD *)((char *)weighted_sum_15 + integer_difference - 8);
-                    dword_140404A6C[scaled_index_27 + 70785855] = *(running_total_3 - 1);
-                    dword_140404A6C[scaled_index_27 + 70785856] = *running_total_3;
-                    scaled_index_28 = 3LL * (int)g_1510AB760;
-                    dword_140404A6C[scaled_index_28 + 70884158] = 1065353216;
-                    dword_140404A6C[scaled_index_28 + 70884159] = 1065353216;
-                    dword_140404A6C[scaled_index_28 + 70884160] = 1065353216;
-                    dword_140404A6C[3 * g_1510AB760 + 70835006] = *(_DWORD *)(masked_bits_10 + record_byte_offset_3);
-                    weighted_sum_15 += 3;
-                    dword_140404A6C[3 * g_1510AB760 + 70835007] = *(_DWORD *)(masked_bits_10 + record_byte_offset_3 + 4);
-                    running_total_4 += 3;
-                    running_total_3 += 3;
-                    record_byte_offset_3 += 8;
-                    dword_140404A6C[3 * g_1510AB760 + 70835008] = 0;
-                    state_word_2 = ++g_1510AB760;
-                    --remaining_count_3;
-                  }
-                  while ( remaining_count_3 );
+                  const WorldVoxelTemplateVertices vertices = {
+                      (const void *)(uintptr_t)*(_QWORD *)&dword_140404A6C[scaled_index_23 + 20074615],
+                      (const void *)(uintptr_t)*(_QWORD *)&dword_140404A6C[scaled_index_23 + 20074617],
+                      (const void *)(uintptr_t)*(_QWORD *)&dword_140404A6C[scaled_index_23 + 20074619],
+                      (const void *)(uintptr_t)*(_QWORD *)&dword_140404A6C[scaled_index_23 + 20074621],
+                  };
+                  const int32_t voxel[3] = { iteration_count_3, saved_iteration_count_3, iteration_count_2 };
+                  const float block_origin[3] = { saved_converted_vector, converted_vector_7, converted_vector_5 };
+                  const float layer_origin[3] = {
+                      *(float *)((char *)&g_15ADA9244 + scaled_index),
+                      *(float *)((char *)&g_15ADA9248 + scaled_index),
+                      *(float *)((char *)&g_15ADA924C + scaled_index),
+                  };
+                  world_emit_voxel_template_vertices(
+                      &vertices, table_value, voxel, block_origin, layer_origin,
+                      *(float *)((char *)&g_15ADA9280 + scaled_index), 0);
+                  state_word_2 = g_1510AB760;
                   state_word = g_15155B7B0;
                   converted_vector_2 = ((__m128)_mm_cvtsi32_si128((int)(0x80000000)));
                   converted_vector_6 = saved_converted_vector;
@@ -1306,133 +909,20 @@ LABEL_162:
                           }
                           while ( remaining_count_5 );
                         }
-                        weighted_sum_17 = *(float *)((char *)(unsigned int *)&g_15ADA9284 + cached_scaled_index_2);
-                        weighted_sum_18 = *(float *)((char *)&g_15ADA9244 + cached_scaled_index_2);
-                        weighted_sum_19 = *(float *)((char *)&g_15ADA9248 + cached_scaled_index_2);
-                        weighted_sum_20 = *(float *)((char *)&g_15ADA924C + cached_scaled_index_2);
-                        scaled_index_38 = 3LL * (int)dword_140404A6C[4 * g_1512DB764 + 70998847];
-                        state_address_4 = (float)(*(float *)&dword_140404A6C[3
-                                                                * dword_140404A6C[4 * g_1512DB764
-                                                                                + 70998847]
-                                                                + 70687550]
-                                     - converted_vector_6)
-                             - weighted_sum_18;
-                        state_address_5 = (float)(*(float *)&dword_140404A6C[3
-                                                                * dword_140404A6C[4 * g_1512DB764
-                                                                                + 70998847]
-                                                                + 70687551]
-                                     - saved_converted_vector_2)
-                             - weighted_sum_19;
-                        state_address_6 = (float)(*(float *)&dword_140404A6C[3
-                                                                * dword_140404A6C[4 * g_1512DB764
-                                                                                + 70998847]
-                                                                + 70687552]
-                                     - saved_converted_vector_3)
-                             - weighted_sum_20;
-                        *(float *)&dword_140404A6C[scaled_index_38 + 70835006] = (float)((float)((float)(state_address_4 * SR_VEC_LANES(128, xor_vector_3, f32)[0])
-                                                                                    + (float)(state_address_5 * SR_VEC_LANES(128, xor_vector_5, f32)[0]))
-                                                                            + (float)(state_address_6 * SR_VEC_LANES(128, xor_vector_6, f32)[0]))
-                                                                    * weighted_sum_17;
-                        *(float *)&dword_140404A6C[scaled_index_38 + 70835007] = (float)((float)((float)(state_address_4 * SR_VEC_LANES(128, xor_vector, f32)[0])
-                                                                                    + (float)(state_address_5 * SR_VEC_LANES(128, xor_vector_2, f32)[0]))
-                                                                            + (float)(state_address_6 * SR_VEC_LANES(128, xor_vector_4, f32)[0]))
-                                                                    * weighted_sum_17;
-                        scaled_index_39 = 3LL * (int)dword_140404A6C[4 * g_1512DB764 + 70998848];
-                        state_address_7 = (float)(*(float *)&dword_140404A6C[3
-                                                                * dword_140404A6C[4 * g_1512DB764
-                                                                                + 70998848]
-                                                                + 70687550]
-                                     - saved_converted_vector)
-                             - weighted_sum_18;
-                        state_address_8 = (float)(*(float *)&dword_140404A6C[3
-                                                                * dword_140404A6C[4 * g_1512DB764
-                                                                                + 70998848]
-                                                                + 70687551]
-                                     - saved_converted_vector_2)
-                             - weighted_sum_19;
-                        state_address_9 = (float)(*(float *)&dword_140404A6C[3
-                                                                * dword_140404A6C[4 * g_1512DB764
-                                                                                + 70998848]
-                                                                + 70687552]
-                                     - saved_converted_vector_3)
-                             - weighted_sum_20;
-                        *(float *)&dword_140404A6C[scaled_index_39 + 70835006] = (float)((float)((float)(state_address_7 * SR_VEC_LANES(128, xor_vector_3, f32)[0])
-                                                                                    + (float)(state_address_8 * SR_VEC_LANES(128, xor_vector_5, f32)[0]))
-                                                                            + (float)(state_address_9 * SR_VEC_LANES(128, xor_vector_6, f32)[0]))
-                                                                    * weighted_sum_17;
-                        *(float *)&dword_140404A6C[scaled_index_39 + 70835007] = (float)((float)((float)(state_address_7 * SR_VEC_LANES(128, xor_vector, f32)[0])
-                                                                                    + (float)(state_address_8 * SR_VEC_LANES(128, xor_vector_2, f32)[0]))
-                                                                            + (float)(state_address_9 * SR_VEC_LANES(128, xor_vector_4, f32)[0]))
-                                                                    * weighted_sum_17;
-                        scaled_index_40 = 3LL * (int)dword_140404A6C[4 * g_1512DB764 + 70998849];
-                        state_address_10 = (float)(*(float *)&dword_140404A6C[3
-                                                                * dword_140404A6C[4 * g_1512DB764
-                                                                                + 70998849]
-                                                                + 70687550]
-                                     - saved_converted_vector)
-                             - weighted_sum_18;
-                        state_address_11 = (float)(*(float *)&dword_140404A6C[3
-                                                                * dword_140404A6C[4 * g_1512DB764
-                                                                                + 70998849]
-                                                                + 70687551]
-                                     - saved_converted_vector_2)
-                             - weighted_sum_19;
-                        state_address_12 = (float)(*(float *)&dword_140404A6C[3
-                                                                * dword_140404A6C[4 * g_1512DB764
-                                                                                + 70998849]
-                                                                + 70687552]
-                                     - saved_converted_vector_3)
-                             - weighted_sum_20;
-                        *(float *)&dword_140404A6C[scaled_index_40 + 70835006] = (float)((float)((float)(state_address_10 * SR_VEC_LANES(128, xor_vector_3, f32)[0])
-                                                                                    + (float)(state_address_11 * SR_VEC_LANES(128, xor_vector_5, f32)[0]))
-                                                                            + (float)(state_address_12 * SR_VEC_LANES(128, xor_vector_6, f32)[0]))
-                                                                    * weighted_sum_17;
-                        *(float *)&dword_140404A6C[scaled_index_40 + 70835007] = (float)((float)((float)(state_address_10 * SR_VEC_LANES(128, xor_vector, f32)[0])
-                                                                                    + (float)(state_address_11 * SR_VEC_LANES(128, xor_vector_2, f32)[0]))
-                                                                            + (float)(state_address_12 * SR_VEC_LANES(128, xor_vector_4, f32)[0]))
-                                                                    * weighted_sum_17;
-                        scaled_index_41 = (int)dword_140404A6C[4 * g_1512DB764 + 70998850];
-                        state_address_13 = (float)(*(float *)&dword_140404A6C[3 * scaled_index_41 + 70687550] - saved_converted_vector) - weighted_sum_18;
-                        state_address_14 = (float)(*(float *)&dword_140404A6C[3 * scaled_index_41 + 70687551] - saved_converted_vector_2) - weighted_sum_19;
-                        state_address_15 = (float)(*(float *)&dword_140404A6C[3 * scaled_index_41 + 70687552] - saved_converted_vector_3) - weighted_sum_20;
-                        *(float *)&dword_140404A6C[3 * scaled_index_41 + 70835006] = (float)((float)((float)(state_address_13 * SR_VEC_LANES(128, xor_vector_3, f32)[0])
-                                                                                        + (float)(state_address_14 * SR_VEC_LANES(128, xor_vector_5, f32)[0]))
-                                                                                + (float)(state_address_15 * SR_VEC_LANES(128, xor_vector_6, f32)[0]))
-                                                                        * weighted_sum_17;
-                        *(float *)&dword_140404A6C[3 * scaled_index_41 + 70835007] = (float)((float)((float)(state_address_13 * SR_VEC_LANES(128, xor_vector, f32)[0])
-                                                                                        + (float)(state_address_14 * SR_VEC_LANES(128, xor_vector_2, f32)[0]))
-                                                                                + (float)(state_address_15 * SR_VEC_LANES(128, xor_vector_4, f32)[0]))
-                                                                        * weighted_sum_17;
+                        const float block_origin[3] = {
+                            saved_converted_vector, saved_converted_vector_2, saved_converted_vector_3
+                        };
+                        const float *layer_origin = (const float *)((char *)&g_15ADA9244 + cached_scaled_index_2);
+                        const float u[3] = { SR_VEC_LANES(128, xor_vector_3, f32)[0],
+                                             SR_VEC_LANES(128, xor_vector_5, f32)[0],
+                                             SR_VEC_LANES(128, xor_vector_6, f32)[0] };
+                        const float v[3] = { SR_VEC_LANES(128, xor_vector, f32)[0],
+                                             SR_VEC_LANES(128, xor_vector_2, f32)[0],
+                                             SR_VEC_LANES(128, xor_vector_4, f32)[0] };
+                        world_project_voxel_quad(block_origin, layer_origin, u, v,
+                            *(float *)((char *)&g_15ADA9284 + cached_scaled_index_2), 0);
                       }
-                      weighted_sum_21 = *(float *)&dword_140404A6C[3 * dword_140404A6C[4 * g_1512DB764 + 70998847]
-                                                      + 70687550];
-                      weighted_sum_22 = *(float *)&dword_140404A6C[3 * dword_140404A6C[4 * g_1512DB764 + 70998847]
-                                                      + 70687551];
-                      weighted_sum_23 = *(float *)&dword_140404A6C[3 * dword_140404A6C[4 * g_1512DB764 + 70998847]
-                                                      + 70687552];
-                      combined_products = *(float *)&dword_140404A6C[3 * dword_140404A6C[4 * g_1512DB764 + 70998848]
-                                                      + 70687550]
-                           - weighted_sum_21;
-                      combined_products_2 = *(float *)&dword_140404A6C[3 * dword_140404A6C[4 * g_1512DB764 + 70998848]
-                                                      + 70687551]
-                           - weighted_sum_22;
-                      combined_products_3 = *(float *)&dword_140404A6C[3 * dword_140404A6C[4 * g_1512DB764 + 70998848]
-                                                      + 70687552]
-                           - weighted_sum_23;
-                      combined_products_4 = *(float *)&dword_140404A6C[3 * dword_140404A6C[4 * g_1512DB764 + 70998849]
-                                                      + 70687551]
-                           - weighted_sum_22;
-                      combined_products_5 = *(float *)&dword_140404A6C[3 * dword_140404A6C[4 * g_1512DB764 + 70998849]
-                                                      + 70687552]
-                           - weighted_sum_23;
-                      combined_products_6 = *(float *)&dword_140404A6C[3 * dword_140404A6C[4 * g_1512DB764 + 70998849]
-                                                      + 70687550]
-                           - weighted_sum_21;
-                      state_address_16 = (float *)&dword_140404A6C[3LL * (int)g_1512DB764 + 71113535];
-                      *state_address_16 = (float)(combined_products_4 * combined_products_3) - (float)(combined_products_5 * combined_products_2);
-                      state_address_16[1] = (float)(combined_products * combined_products_5) - (float)(combined_products_6 * combined_products_3);
-                      state_address_16[2] = (float)(combined_products_6 * combined_products_2) - (float)(combined_products * combined_products_4);
-                      sr_math_vec3_normalize((__int64)state_address_16, state_address_16);
+                      world_update_voxel_quad_normal();
                       converted_vector_2 = ((__m128)_mm_cvtsi32_si128((int)(0x80000000)));
                       state_word_5 = ++g_1512DB764;
                     }
@@ -1487,432 +977,30 @@ LABEL_162:
                 }
               }
             }
-            ++iteration_count_3;
             converted_vector_6 = saved_converted_vector;
-            state_address = (char *)(buffer_cursor_3 + 1);
             scaled_index = cached_scaled_index_2;
-            record_byte_offset += 16;
-            saved_iteration_count_4 = iteration_count_3;
-            ++buffer_cursor_3;
-            saved_record_byte_offset_3 = record_byte_offset;
           }
-          while ( iteration_count_3 < 8 );
-          ++iteration_count_2;
-          state_address = record_byte_offset_10 + 32;
-          saved_state_address = saved_state_address_2 + 128;
-          saved_iteration_count_5 = iteration_count_2;
-          record_byte_offset_10 += 32;
-          saved_state_address_2 += 128;
         }
-        while ( iteration_count_2 < 8 );
-        ++iteration_count;
-        state_address = state_address_20 + 256;
-        state_address_2 = saved_state_address_3 + 1024;
-        saved_iteration_count_3 = iteration_count;
-        record_byte_offset_9 += 8;
-        state_address_20 += 256;
-        saved_state_address_3 += 1024;
       }
-      while ( record_byte_offset_9 < 64 );
       sub_140184BB0();
-      for ( i = 0; i < (int)g_1512DB764; ++g_15138B768 )
-      {
-        integer_sum = i++;
-        dword_140404A6C[3 * g_15138B768 + 71179072] = dword_140404A6C[4 * integer_sum + 70998847];
-        dword_140404A6C[3 * g_15138B768 + 71179073] = dword_140404A6C[4 * integer_sum + 70998848];
-        dword_140404A6C[3 * g_15138B768 + 71179074] = dword_140404A6C[4 * integer_sum + 70998849];
-        scaled_index_42 = 3LL * (int)dword_140404A6C[4 * integer_sum + 70998847];
-        scaled_index_43 = 3LL * (int)g_15138B768;
-        dword_140404A6C[scaled_index_43 + 71310145] = dword_140404A6C[3 * dword_140404A6C[4 * integer_sum + 70998847] + 70736702];
-        dword_140404A6C[scaled_index_43 + 71310146] = dword_140404A6C[scaled_index_42 + 70736703];
-        dword_140404A6C[scaled_index_43 + 71310147] = dword_140404A6C[scaled_index_42 + 70736704];
-        dword_140404A6C[g_15138B768 + 71277377] = dword_140404A6C[integer_sum + 71064383];
-        ++g_15138B768;
-        dword_140404A6C[3 * g_15138B768 + 71179072] = dword_140404A6C[4 * integer_sum + 70998847];
-        dword_140404A6C[3 * g_15138B768 + 71179073] = dword_140404A6C[4 * integer_sum + 70998849];
-        dword_140404A6C[3 * g_15138B768 + 71179074] = dword_140404A6C[4 * integer_sum + 70998850];
-        scaled_index_44 = 3LL * (int)dword_140404A6C[4 * integer_sum + 70998847];
-        scaled_index_45 = 3LL * (int)g_15138B768;
-        dword_140404A6C[scaled_index_45 + 71310145] = dword_140404A6C[3 * dword_140404A6C[4 * integer_sum + 70998847] + 70736702];
-        dword_140404A6C[scaled_index_45 + 71310146] = dword_140404A6C[scaled_index_44 + 70736703];
-        dword_140404A6C[scaled_index_45 + 71310147] = dword_140404A6C[scaled_index_44 + 70736704];
-        dword_140404A6C[g_15138B768 + 71277377] = dword_140404A6C[integer_sum + 71064383];
-      }
-      remaining_count_7 = g_1510AB760;
-      iteration_count_7 = 0;
-      while ( iteration_count_7 < remaining_count_7 )
-      {
-        iteration_count_8 = 0;
-        if ( (int)g_15138B768 <= 0 )
-        {
-LABEL_75:
-          g_1510AB760 = --remaining_count_7;
-          if ( iteration_count_7 >= remaining_count_7 )
-            break;
-          scaled_index_46 = 3LL * iteration_count_7;
-          dword_140404A6C[scaled_index_46 + 70687550] = dword_140404A6C[3 * remaining_count_7 + 70687550];
-          dword_140404A6C[scaled_index_46 + 70687551] = dword_140404A6C[3 * remaining_count_7 + 70687551];
-          dword_140404A6C[scaled_index_46 + 70687552] = dword_140404A6C[3 * remaining_count_7 + 70687552];
-          scaled_index_47 = 3LL * (int)g_1510AB760;
-          dword_140404A6C[scaled_index_46 + 70736702] = dword_140404A6C[3 * g_1510AB760 + 70736702];
-          dword_140404A6C[scaled_index_46 + 70736703] = dword_140404A6C[scaled_index_47 + 70736703];
-          dword_140404A6C[scaled_index_46 + 70736704] = dword_140404A6C[scaled_index_47 + 70736704];
-          scaled_index_48 = 3LL * (int)g_1510AB760;
-          dword_140404A6C[scaled_index_46 + 70785854] = dword_140404A6C[3 * g_1510AB760 + 70785854];
-          dword_140404A6C[scaled_index_46 + 70785855] = dword_140404A6C[scaled_index_48 + 70785855];
-          dword_140404A6C[scaled_index_46 + 70785856] = dword_140404A6C[scaled_index_48 + 70785856];
-          dword_140404A6C[scaled_index_46 + 70835006] = dword_140404A6C[3 * g_1510AB760 + 70835006];
-          dword_140404A6C[scaled_index_46 + 70835007] = dword_140404A6C[3 * g_1510AB760 + 70835007];
-          dword_140404A6C[scaled_index_46 + 70835008] = dword_140404A6C[3 * g_1510AB760 + 70835008];
-          scaled_index_49 = 3LL * (int)g_1510AB760;
-          dword_140404A6C[scaled_index_46 + 70884158] = dword_140404A6C[3 * g_1510AB760 + 70884158];
-          dword_140404A6C[scaled_index_46 + 70884159] = dword_140404A6C[scaled_index_49 + 70884159];
-          table_value_5 = dword_140404A6C[scaled_index_49 + 70884160];
-          iteration_count_9 = 0;
-          dword_140404A6C[scaled_index_46 + 70884160] = table_value_5;
-          remaining_count_7 = g_1510AB760;
-          if ( (int)g_15138B768 > 0 )
-          {
-            saved_iteration_count = &g_15138B770;
-            do
-            {
-              if ( *(saved_iteration_count - 1) == remaining_count_7 )
-              {
-                *(saved_iteration_count - 1) = iteration_count_7;
-                remaining_count_7 = g_1510AB760;
-              }
-              if ( *saved_iteration_count == remaining_count_7 )
-              {
-                *saved_iteration_count = iteration_count_7;
-                remaining_count_7 = g_1510AB760;
-              }
-              if ( saved_iteration_count[1] == remaining_count_7 )
-              {
-                saved_iteration_count[1] = iteration_count_7;
-                remaining_count_7 = g_1510AB760;
-              }
-              ++iteration_count_9;
-              saved_iteration_count += 3;
-            }
-            while ( iteration_count_9 < (int)g_15138B768 );
-          }
-        }
-        else
-        {
-          state_address_17 = &g_15138B770;
-          while ( *(state_address_17 - 1) != iteration_count_7 && *state_address_17 != iteration_count_7 && state_address_17[1] != iteration_count_7 )
-          {
-            ++iteration_count_8;
-            state_address_17 += 3;
-            if ( iteration_count_8 >= (int)g_15138B768 )
-              goto LABEL_75;
-          }
-          ++iteration_count_7;
-        }
-      }
-      saved_remaining_count = g_16B27E3B8;
-      iteration_count_10 = 0;
-      if ( (int)g_16B27E3B8 < remaining_count_7 )
-        saved_remaining_count = remaining_count_7;
-      g_16B27E3B8 = saved_remaining_count;
-      if ( remaining_count_7 > 0 )
-      {
-        record_byte_offset_8 = 0;
-        do
-        {
-          saved_record_byte_offset_2 = record_byte_offset_8;
-          record_byte_offset_8 += 16;
-          integer_sum_2 = iteration_count_10++;
-          *(_QWORD *)&dword_140404A6C[saved_record_byte_offset_2 + 70425406] = *(_QWORD *)&dword_140404A6C[3 * integer_sum_2 + 70687550];
-          dword_140404A6C[saved_record_byte_offset_2 + 70425408] = dword_140404A6C[3 * integer_sum_2 + 70687552];
-          *(_QWORD *)&dword_140404A6C[saved_record_byte_offset_2 + 70425409] = *(_QWORD *)&dword_140404A6C[3 * integer_sum_2 + 70736702];
-          dword_140404A6C[saved_record_byte_offset_2 + 70425411] = dword_140404A6C[3 * integer_sum_2 + 70736704];
-          *(_QWORD *)&dword_140404A6C[saved_record_byte_offset_2 + 70425412] = *(_QWORD *)&dword_140404A6C[3 * integer_sum_2 + 70785854];
-          dword_140404A6C[saved_record_byte_offset_2 + 70425414] = dword_140404A6C[3 * integer_sum_2 + 70785856];
-          *(_QWORD *)&dword_140404A6C[saved_record_byte_offset_2 + 70425415] = *(_QWORD *)&dword_140404A6C[3 * integer_sum_2 + 70835006];
-          dword_140404A6C[saved_record_byte_offset_2 + 70425417] = dword_140404A6C[3 * integer_sum_2 + 70835008];
-          remaining_count_7 = g_1510AB760;
-        }
-        while ( iteration_count_10 < (int)g_1510AB760 );
-      }
+      world_triangulate_voxel_quads();
+      remaining_count_7 = world_compact_voxel_vertices(0);
+      world_record_voxel_vertex_count(remaining_count_7);
+      world_pack_voxel_vertices(remaining_count_7);
       cached_input_value = input_value;
       sub_140193FE0(1, input_value, (__int64)&g_1510AB764, remaining_count_7 << 6);
-      state_word_7 = g_15138B768;
-      iteration_count_11 = 0;
       *(unsigned int *)((char *)&g_15416726C + bit_mask) = g_15138B768;
-      if ( state_word_7 > 0 )
-      {
-        running_total_5 = 0;
-        do
-        {
-          saved_running_total = running_total_5;
-          ++iteration_count_11;
-          running_total_5 += 3;
-          *(_QWORD *)&dword_140404A6C[saved_running_total + 71359297] = -1;
-          dword_140404A6C[saved_running_total + 71359299] = -1;
-          state_word_7 = g_15138B768;
-        }
-        while ( iteration_count_11 < (int)g_15138B768 );
-      }
-      iteration_count_12 = 0;
-      if ( state_word_7 > 0 )
-      {
-        running_total_6 = 0;
-        do
-        {
-          iteration_count_13 = 0;
-          if ( state_word_7 > 0 )
-          {
-            state_address_18 = &g_15146B77C;
-            saved_iteration_count_2 = &g_15143B770;
-            do
-            {
-              if ( iteration_count_12 != iteration_count_13 )
-              {
-                element_index_5 = 0;
-                for ( j = 0; j < 3; ++j )
-                {
-                  integer_sum_3 = running_total_6 + element_index_5;
-                  if ( dword_140404A6C[running_total_6 + 71359297 + element_index_5] == -1 )
-                  {
-                    if ( *saved_iteration_count_2 == -1 )
-                    {
-                      scaled_index_50 = 3LL * iteration_count_12;
-                      scaled_index_51 = (int)*(saved_iteration_count_2 - 180224);
-                      if ( fabs(
-                             *(float *)&dword_140404A6C[3 * dword_140404A6C[j + 71179072 + scaled_index_50] + 70687550]
-                           - *(float *)&dword_140404A6C[3 * scaled_index_51 + 70687550]) < 0.000099999997
-                        && fabs(
-                             *(float *)&dword_140404A6C[3 * dword_140404A6C[j + 71179072 + scaled_index_50] + 70687551]
-                           - *(float *)&dword_140404A6C[3 * scaled_index_51 + 70687551]) < 0.000099999997
-                        && fabs(
-                             *(float *)&dword_140404A6C[3 * dword_140404A6C[j + 71179072 + scaled_index_50] + 70687552]
-                           - *(float *)&dword_140404A6C[3 * scaled_index_51 + 70687552]) < 0.000099999997 )
-                      {
-                        scaled_index_52 = (int)*(saved_iteration_count_2 - 180225);
-                        if ( fabs(
-                               *(float *)&dword_140404A6C[3 * dword_140404A6C[scaled_index_50 + 71179072 + (element_index_5 + 1) % 3]
-                                                        + 70687550]
-                             - *(float *)&dword_140404A6C[3 * scaled_index_52 + 70687550]) < 0.000099999997
-                          && fabs(
-                               *(float *)&dword_140404A6C[3 * dword_140404A6C[scaled_index_50 + 71179072 + (element_index_5 + 1) % 3]
-                                                        + 70687551]
-                             - *(float *)&dword_140404A6C[3 * scaled_index_52 + 70687551]) < 0.000099999997
-                          && fabs(
-                               *(float *)&dword_140404A6C[3 * dword_140404A6C[scaled_index_50 + 71179072 + (element_index_5 + 1) % 3]
-                                                        + 70687552]
-                             - *(float *)&dword_140404A6C[3 * scaled_index_52 + 70687552]) < 0.000099999997 )
-                        {
-                          dword_140404A6C[integer_sum_3 + 71359297] = iteration_count_13;
-                          dword_140404A6C[2 * integer_sum_3 + 71408450] = 2;
-                          *saved_iteration_count_2 = iteration_count_12;
-                          *(state_address_18 - 2) = (element_index_5 + 2) % 3;
-                        }
-                      }
-                    }
-                    if ( dword_140404A6C[integer_sum_3 + 71359297] == -1 )
-                    {
-                      if ( saved_iteration_count_2[1] == -1 )
-                      {
-                        scaled_index_53 = 3LL * iteration_count_12;
-                        scaled_index_54 = (int)*(saved_iteration_count_2 - 180223);
-                        if ( fabs(
-                               *(float *)&dword_140404A6C[3 * dword_140404A6C[j + 71179072 + scaled_index_53] + 70687550]
-                             - *(float *)&dword_140404A6C[3 * scaled_index_54 + 70687550]) < 0.000099999997
-                          && fabs(
-                               *(float *)&dword_140404A6C[3 * dword_140404A6C[j + 71179072 + scaled_index_53] + 70687551]
-                             - *(float *)&dword_140404A6C[3 * scaled_index_54 + 70687551]) < 0.000099999997
-                          && fabs(
-                               *(float *)&dword_140404A6C[3 * dword_140404A6C[j + 71179072 + scaled_index_53] + 70687552]
-                             - *(float *)&dword_140404A6C[3 * scaled_index_54 + 70687552]) < 0.000099999997 )
-                        {
-                          scaled_index_55 = (int)*(saved_iteration_count_2 - 180224);
-                          if ( fabs(
-                                 *(float *)&dword_140404A6C[3 * dword_140404A6C[scaled_index_53 + 71179072 + (element_index_5 + 1) % 3]
-                                                          + 70687550]
-                               - *(float *)&dword_140404A6C[3 * scaled_index_55 + 70687550]) < 0.000099999997
-                            && fabs(
-                                 *(float *)&dword_140404A6C[3 * dword_140404A6C[scaled_index_53 + 71179072 + (element_index_5 + 1) % 3]
-                                                          + 70687551]
-                               - *(float *)&dword_140404A6C[3 * scaled_index_55 + 70687551]) < 0.000099999997
-                            && fabs(
-                                 *(float *)&dword_140404A6C[3 * dword_140404A6C[scaled_index_53 + 71179072 + (element_index_5 + 1) % 3]
-                                                          + 70687552]
-                               - *(float *)&dword_140404A6C[3 * scaled_index_55 + 70687552]) < 0.000099999997 )
-                          {
-                            dword_140404A6C[integer_sum_3 + 71359297] = iteration_count_13;
-                            dword_140404A6C[2 * integer_sum_3 + 71408450] = 0;
-                            saved_iteration_count_2[1] = iteration_count_12;
-                            *state_address_18 = (element_index_5 + 2) % 3;
-                          }
-                        }
-                      }
-                      if ( dword_140404A6C[integer_sum_3 + 71359297] == -1 && saved_iteration_count_2[2] == -1 )
-                      {
-                        scaled_index_56 = 3LL * iteration_count_12;
-                        scaled_index_57 = (int)*(saved_iteration_count_2 - 180225);
-                        if ( fabs(
-                               *(float *)&dword_140404A6C[3 * dword_140404A6C[j + 71179072 + scaled_index_56] + 70687550]
-                             - *(float *)&dword_140404A6C[3 * scaled_index_57 + 70687550]) < 0.000099999997
-                          && fabs(
-                               *(float *)&dword_140404A6C[3 * dword_140404A6C[j + 71179072 + scaled_index_56] + 70687551]
-                             - *(float *)&dword_140404A6C[3 * scaled_index_57 + 70687551]) < 0.000099999997
-                          && fabs(
-                               *(float *)&dword_140404A6C[3 * dword_140404A6C[j + 71179072 + scaled_index_56] + 70687552]
-                             - *(float *)&dword_140404A6C[3 * scaled_index_57 + 70687552]) < 0.000099999997 )
-                        {
-                          scaled_index_58 = (int)*(saved_iteration_count_2 - 180223);
-                          if ( fabs(
-                                 *(float *)&dword_140404A6C[3 * dword_140404A6C[scaled_index_56 + 71179072 + (element_index_5 + 1) % 3]
-                                                          + 70687550]
-                               - *(float *)&dword_140404A6C[3 * scaled_index_58 + 70687550]) < 0.000099999997
-                            && fabs(
-                                 *(float *)&dword_140404A6C[3 * dword_140404A6C[scaled_index_56 + 71179072 + (element_index_5 + 1) % 3]
-                                                          + 70687551]
-                               - *(float *)&dword_140404A6C[3 * scaled_index_58 + 70687551]) < 0.000099999997
-                            && fabs(
-                                 *(float *)&dword_140404A6C[3 * dword_140404A6C[scaled_index_56 + 71179072 + (element_index_5 + 1) % 3]
-                                                          + 70687552]
-                               - *(float *)&dword_140404A6C[3 * scaled_index_58 + 70687552]) < 0.000099999997 )
-                          {
-                            dword_140404A6C[integer_sum_3 + 71359297] = iteration_count_13;
-                            dword_140404A6C[2 * integer_sum_3 + 71408450] = 1;
-                            saved_iteration_count_2[2] = iteration_count_12;
-                            state_address_18[2] = (element_index_5 + 2) % 3;
-                          }
-                        }
-                      }
-                    }
-                  }
-                  ++element_index_5;
-                }
-                state_word_7 = g_15138B768;
-              }
-              ++iteration_count_13;
-              saved_iteration_count_2 += 3;
-              state_address_18 += 6;
-            }
-            while ( iteration_count_13 < state_word_7 );
-          }
-          ++iteration_count_12;
-          running_total_6 += 3;
-        }
-        while ( iteration_count_12 < state_word_7 );
-        bit_mask = saved_bit_mask;
-        cached_input_value = input_value;
-      }
-      element_index_6 = 0;
-      if ( state_word_7 > 0 )
-      {
-        running_total_7 = 0;
-        running_total_8 = 3;
-        do
-        {
-          dword_140404A6C[running_total_8 + 71408446] = dword_140404A6C[3 * element_index_6 + 71179072];
-          integer_difference_3 = running_total_8 - 2;
-          table_value_6 = dword_140404A6C[running_total_7 + 71359297];
-          if ( table_value_6 == -1 )
-          {
-            scaled_index_59 = dword_140404A6C[3 * element_index_6 + 71179072];
-          }
-          else
-          {
-            table_value_7 = dword_140404A6C[integer_difference_3 + 71408449];
-            if ( table_value_7 > 2 )
-            {
-              dword_140404A6C[integer_difference_3 + 71408449] = 0;
-              table_value_7 = 0;
-              table_value_6 = dword_140404A6C[running_total_7 + 71359297];
-            }
-            scaled_index_59 = dword_140404A6C[3 * table_value_6 + 71179072 + table_value_7];
-          }
-          dword_140404A6C[running_total_8 + 71408447] = scaled_index_59;
-          dword_140404A6C[running_total_8 + 71408448] = dword_140404A6C[3 * element_index_6 + 71179073];
-          if ( dword_140404A6C[running_total_7 + 71359298] == -1 )
-          {
-            scaled_index_60 = dword_140404A6C[3 * element_index_6 + 71179073];
-          }
-          else
-          {
-            table_value_8 = dword_140404A6C[running_total_8 + 71408449];
-            if ( table_value_8 > 2 )
-            {
-              dword_140404A6C[running_total_8 + 71408449] = 0;
-              table_value_8 = 0;
-            }
-            scaled_index_60 = dword_140404A6C[3 * dword_140404A6C[running_total_7 + 71359298] + 71179072 + table_value_8];
-          }
-          dword_140404A6C[running_total_8 + 71408449] = scaled_index_60;
-          dword_140404A6C[running_total_8 + 71408450] = dword_140404A6C[3 * element_index_6 + 71179074];
-          if ( dword_140404A6C[running_total_7 + 71359299] == -1 )
-          {
-            scaled_index_61 = dword_140404A6C[3 * element_index_6 + 71179074];
-          }
-          else
-          {
-            table_value_9 = dword_140404A6C[running_total_8 + 71408451];
-            if ( table_value_9 > 2 )
-            {
-              dword_140404A6C[running_total_8 + 71408451] = 0;
-              table_value_9 = 0;
-            }
-            scaled_index_61 = dword_140404A6C[3 * dword_140404A6C[running_total_7 + 71359299] + 71179072 + table_value_9];
-          }
-          dword_140404A6C[running_total_8 + 71408451] = scaled_index_61;
-          ++element_index_6;
-          state_word_7 = g_15138B768;
-          running_total_7 += 3;
-          running_total_8 += 6;
-        }
-        while ( element_index_6 < (int)g_15138B768 );
-      }
-      scaled_index_62 = 2310LL * cached_input_value;
-      integer_sum_4 = 0;
-      g_1513BB76C = 0;
-      LODWORD(masked_bits_14) = 0;
-      *(unsigned int *)((char *)&g_154167270 + bit_mask) = 0;
-      for ( k = 0; k < 256; ++k )
-      {
-        iteration_count_14 = 0;
-        LOBYTE(dword_140404A6C[3 * scaled_index_62 + 83200514 + 3 * (int)masked_bits_14]) = k;
-        dword_140404A6C[3 * scaled_index_62 + 83200515 + 3 * *(int *)((char *)&g_154167270 + bit_mask)] = 0;
-        dword_140404A6C[3 * scaled_index_62 + 83200516 + 3 * *(int *)((char *)&g_154167270 + bit_mask)] = integer_sum_4;
-        if ( state_word_7 > 0 )
-        {
-          state_address_19 = &g_15138B76C;
-          buffer_cursor_2 = &g_1513EB770;
-          do
-          {
-            if ( *buffer_cursor_2 == k )
-            {
-              scaled_index_63 = (int)(3 * integer_sum_4);
-              *(_QWORD *)&dword_140404A6C[scaled_index_63 + 71228225] = *(_QWORD *)state_address_19;
-              dword_140404A6C[scaled_index_63 + 71228227] = state_address_19[2];
-              masked_bits_15 = scaled_index_62 + *(int *)((char *)&g_154167270 + bit_mask);
-              state_word_7 = g_15138B768;
-              integer_sum_4 = ++g_1513BB76C;
-              ++dword_140404A6C[3 * masked_bits_15 + 83200515];
-            }
-            ++iteration_count_14;
-            ++buffer_cursor_2;
-            state_address_19 += 3;
-          }
-          while ( iteration_count_14 < state_word_7 );
-        }
-        masked_bits_14 = *(int *)((char *)&g_154167270 + bit_mask);
-        if ( (int)dword_140404A6C[3 * scaled_index_62 + 83200515 + 3 * masked_bits_14] > 0 )
-        {
-          LODWORD(masked_bits_14) = masked_bits_14 + 1;
-          *(unsigned int *)((char *)&g_154167270 + bit_mask) = masked_bits_14;
-        }
-      }
+      world_find_voxel_neighbors();
+      world_pack_voxel_adjacency();
+      world_group_voxel_triangles(
+          (uint32_t *)((char *)&g_154167270 + bit_mask));
+      state_word_7 = g_15138B768;
       sub_140193FE0(2, cached_input_value, (__int64)&g_1513BB770, 12 * state_word_7);
       sub_140193FE0(4, cached_input_value, (__int64)&g_15146B770, 24 * g_15138B768);
     }
   }
   return 0; /* legacy result ignored; native returns void */
 }
-#undef unused_frame_slot_0
 #undef saved_converted_vector
 #undef saved_converted_vector_2
 #undef saved_converted_vector_3
@@ -1929,13 +1017,8 @@ LABEL_75:
 #undef buffer_cursor_3
 #undef saved_record_byte_offset_4
 #undef saved_running_total_2
-#undef record_byte_offset_10
-#undef saved_state_address_2
-#undef state_address_20
-#undef saved_state_address_3
 #undef scratch_buffer
 #undef callee_output_word
-#undef unused_frame_slot_184
 
 //----- (000000014000F830) ----------------------------------------------------
 void            sub_14000F830(signed int a1, int a2, unsigned int a3, int a4, unsigned int a5, _WORD *a6)
@@ -3736,29 +2819,6 @@ __int64            sub_140013120(signed int a1, signed int a2)
   float scaled_value;
   int shifted_bits;
   int masked_bits;
-  __int64 masked_bits_2;
-  float weighted_sum_2;
-  __int64 record_byte_offset_2;
-  __int64 masked_bits_3;
-  __int64 remaining_count;
-  __int64 masked_bits_4;
-  __m128i converted_vector_7;
-  float *weighted_sum_3;
-  __int64 masked_bits_5;
-  __m128i converted_vector_8;
-  __m128i converted_vector_9;
-  unsigned int *running_total;
-  float converted_vector_10;
-  unsigned int *running_total_2;
-  __int64 integer_difference;
-  __int64 integer_difference_2;
-  float converted_vector_11;
-  float converted_vector_12;
-  __int64 scaled_index_4;
-  __int64 scaled_index_5;
-  __int64 scaled_index_6;
-  __int64 scaled_index_7;
-  unsigned int loaded_word_2;
   signed int iteration_count_4;
   int masked_bits_6;
   int saved_iteration_count;
@@ -3818,212 +2878,17 @@ __int64            sub_140013120(signed int a1, signed int a2)
   __m128 saved_xor_vector;
   __m128 saved_xor_vector_2;
   __m128 saved_xor_vector_3;
-  float weighted_sum_11;
-  float weighted_sum_12;
-  float weighted_sum_13;
-  float weighted_sum_14;
-  __int64 scaled_index_26;
-  float state_address_3;
-  float state_address_4;
-  float state_address_5;
-  float weighted_sum_15;
-  __int64 scaled_index_27;
-  float state_address_6;
-  float state_address_7;
-  float state_address_8;
-  float weighted_sum_16;
-  __int64 scaled_index_28;
-  float state_address_9;
-  float state_address_10;
-  float scaled_value_2;
-  float state_address_11;
-  float scaled_value_3;
-  float saved_scaled_value;
-  float weighted_sum_17;
-  float scaled_value_4;
-  float saved_scaled_value_2;
-  float weighted_sum_18;
-  __int64 scaled_index_29;
-  float state_address_12;
-  float state_address_13;
-  float state_address_14;
-  float weighted_sum_19;
-  float weighted_sum_20;
-  __int64 scaled_index_30;
-  float combined_products_7;
-  float weighted_sum_21;
-  float combined_products_8;
-  __int64 scaled_index_31;
-  float component_delta;
-  float combined_products_9;
-  float combined_products_10;
-  float combined_products_11;
-  float *product_difference_2;
   int masked_bits_12;
-  __int64 remaining_count_4;
-  int *buffer_cursor;
-  _DWORD *state_address_15;
-  __int64 loaded_word_3;
   __int64 saved_float_word_2;
   int *state_address_16;
-  int *buffer_cursor_2;
-  int scaled_index_32;
-  int i;
-  int j;
-  int loaded_word_4;
-  __int64 masked_bits_13;
-  int state_address_17;
-  int state_address_18;
-  unsigned int float_word_4;
-  __int64 selection_code;
-  float weighted_sum_22;
-  float weighted_sum_23;
-  __int64 scaled_index_33;
-  __int64 scaled_index_34;
-  char *state_address_19;
-  __int64 selection_code_2;
-  int scaled_index_35;
-  int iteration_count_5;
-  unsigned int *record_byte_offset_6;
   unsigned int masked_bits_14;
-  int record_byte_offset_7;
-  int k;
-  int m;
-  unsigned int scaled_index_36;
-  float weighted_sum_24;
-  float weighted_sum_25;
-  float weighted_sum_26;
-  float weighted_sum_27;
-  float weighted_sum_28;
-  float weighted_sum_29;
-  unsigned int scaled_index_37;
-  float weighted_sum_30;
-  float weighted_sum_31;
-  float weighted_sum_32;
-  float weighted_sum_33;
-  float weighted_sum_34;
-  float weighted_sum_35;
-  unsigned int scaled_index_38;
-  float weighted_sum_36;
-  float weighted_sum_37;
-  float weighted_sum_38;
-  float weighted_sum_39;
-  float weighted_sum_40;
-  float weighted_sum_41;
-  unsigned int scaled_index_39;
-  float weighted_sum_42;
-  float weighted_sum_43;
-  float weighted_sum_44;
-  float weighted_sum_45;
-  float weighted_sum_46;
-  float weighted_sum_47;
   int lookup_index;
   int saved_state_word;
-  unsigned int state_word_2;
-  int state_word_3;
-  int iteration_count_6;
-  int running_total_3;
-  int running_total_4;
-  __int64 saved_running_total;
-  __int64 saved_running_total_2;
-  __int64 integer_sum;
-  __int64 scaled_index_40;
-  __int64 scaled_index_41;
-  int saved_float_word_3;
-  int element_index;
-  __int64 saved_element_index;
-  __int64 scaled_index_42;
-  __int64 scaled_index_43;
-  __int64 scaled_index_44;
-  __int64 scaled_index_45;
-  __int64 scaled_index_46;
-  __int64 scaled_index_47;
-  __int64 scaled_index_48;
-  __int64 scaled_index_49;
-  __int64 scaled_index_50;
-  __int64 scaled_index_51;
-  __int64 scaled_index_52;
-  __int64 scaled_index_53;
-  __int64 scaled_index_54;
   int remaining_count_5;
-  int n;
-  __int64 integer_sum_2;
-  int iteration_count_7;
-  __int64 integer_sum_3;
-  signed int element_index_2;
-  __int64 scaled_index_55;
-  __int64 scaled_index_56;
-  __int64 scaled_index_57;
-  __int64 scaled_index_58;
-  unsigned int table_value_2;
-  int iteration_count_8;
-  unsigned int *saved_element_index_2;
-  __int64 masked_bits_15;
   __int16 loword_result;
-  unsigned int saved_remaining_count;
-  int iteration_count_9;
-  __int64 integer_sum_4;
-  int running_total_5;
-  float saved_scaled_value_3;
-  float saved_scaled_value_4;
-  int integer_sum_5;
-  __int64 scaled_index_59;
-  unsigned int *state_address_20;
-  _DWORD *running_total_6;
-  unsigned int *state_address_21;
-  __int64 running_total_7;
-  signed __int64 state_address_22;
-  unsigned int *saved_buffer_cursor;
-  float scaled_value_5;
-  int saved_element_index_3;
-  int *buffer_cursor_3;
-  __int64 element_index_3;
-  int element_index_4;
-  int iteration_count_10;
-  unsigned int *buffer_cursor_4;
-  __int64 loaded_word_5;
-  __int64 scaled_index_60;
-  __int64 table_value_3;
-  __int64 scaled_index_61;
-  __int64 scaled_index_62;
-  __int64 scaled_index_63;
-  __int64 saved_float_word_4;
-  int element_index_5;
-  int running_total_8;
-  int running_total_9;
-  int integer_difference_3;
-  unsigned int table_value_4;
-  unsigned int scaled_index_64;
-  unsigned int table_value_5;
-  unsigned int scaled_index_65;
-  unsigned int table_value_6;
-  unsigned int scaled_index_66;
-  unsigned int table_value_7;
-  int iteration_count_11;
-  int record_byte_offset_8;
-  __int64 saved_record_byte_offset;
-  __int64 integer_sum_6;
   int state_word_4;
-  unsigned int integer_sum_7;
-  __int64 masked_bits_16;
-  int ii;
-  int iteration_count_12;
-  unsigned int *state_address_23;
-  unsigned int *buffer_cursor_5;
-  __int64 scaled_index_67;
-  __int64 masked_bits_17;
-  int state_word_5;
-  __int64 remaining_count_6;
-  char *state_address_24;
-  unsigned int *state_address_25;
-  int scaled_index_68;
-  unsigned int table_value_8;
-  int scaled_index_69;
-  int scaled_index_70;
-  int scaled_index_71;
   /* Stack locals keep their original frame adjacency (see frameify.py). */
   _Alignas(16) unsigned char sr_frame_140013120[176];
-#define unused_frame_slot_0 (*(__int64 (*))(void *)(sr_frame_140013120 + 0)) /* [rsp+0h] */
 #define scaled_value_6 (*(float (*))(void *)(sr_frame_140013120 + 32)) /* [rsp+20h] */
 #define scaled_value_7 (*(float (*))(void *)(sr_frame_140013120 + 36)) /* [rsp+24h] */
 #define element_index_6 (*(int (*))(void *)(sr_frame_140013120 + 40)) /* [rsp+28h] */
@@ -4087,25 +2952,27 @@ __int64            sub_140013120(signed int a1, signed int a2)
         *(float *)&saved_converted_vector = converted_vector_6;
         if ( (int)(2 * float_word_2) < (int)(2 * float_word_2 + 2) )
         {
-          record_byte_offset = 16 * float_word_2;
-          state_address = (int *)((char *)&dword_140404A6C[64 * (__int64)(int)(2 * float_word_2) + 83197431] + record_word_offset);
-          element_index_6 = 16 * float_word_2;
-          do
+          const int first_y = 2 * float_word_2;
+          for (int voxel_y = first_y; voxel_y < first_y + 2; ++voxel_y)
           {
-            iteration_count_2 = 0;
-            float_word_5 = 0;
-            do
+            for (int voxel_z = 0; voxel_z < 8; ++voxel_z)
             {
-              iteration_count_3 = 0;
-              iteration_count_13 = 0;
-              buffer_cursor_6 = (unsigned int *)state_address;
-              do
+              for (int voxel_x = 0; voxel_x < 8; ++voxel_x)
               {
+                const int voxel_index = voxel_x + 8 * (voxel_z + 8 * voxel_y);
+                saved_iteration_count_2 = iteration_count = voxel_y;
+                float_word_5 = iteration_count_2 = voxel_z;
+                iteration_count_13 = iteration_count_3 = voxel_x;
+                element_index_6 = record_byte_offset = 8 * voxel_y;
+                state_address = (int *)((char *)&dword_140404A6C[83197431 + voxel_index]
+                                        + record_word_offset);
+                buffer_cursor_6 = (unsigned int *)state_address;
                 loaded_word = *state_address;
                 if ( (*state_address & 0xE0000000) == 0x80000000 )
                 {
                   scaled_value_7 = *(float *)&float_word_3;
-                  scaled_index_72 = 8 * (iteration_count_3 + 8 * (record_byte_offset + iteration_count_2));
+                  const int voxel_index = iteration_count_3 + 8 * (iteration_count_2 + record_byte_offset);
+                  scaled_index_72 = 8 * voxel_index;
                   state_address_2 = (loaded_word >> 24) & 3;
                   scaled_index_3 = 232LL * (unsigned __int16)loaded_word;
                   scaled_value = *(float *)&float_word_3;
@@ -4116,78 +2983,19 @@ __int64            sub_140013120(signed int a1, signed int a2)
                   scratch_buffer[0] = *(_QWORD *)((char *)&g_154164A48 + record_word_offset + scaled_index_72);
                   if ( masked_bits > 0 )
                   {
-                    masked_bits_2 = *(_QWORD *)((char *)&g_145098C48 + scaled_index_3);
-                    weighted_sum_2 = *(float *)&dword_140404A6C[scaled_index_2 + 111579653];
-                    record_byte_offset_2 = 0;
-                    masked_bits_3 = *(_QWORD *)((char *)&g_145098C58 + scaled_index_3);
-                    remaining_count = (unsigned int)masked_bits;
-                    masked_bits_4 = *(_QWORD *)((char *)&g_145098C60 + scaled_index_3);
-                    converted_vector_7 = _mm_cvtsi32_si128(iteration_count);
-                    weighted_sum_3 = (float *)(masked_bits_2 + 8);
-                    masked_bits_5 = *(_QWORD *)((char *)&g_145098C50 + scaled_index_3);
-                    converted_vector_8 = _mm_cvtsi32_si128(iteration_count_2);
-                    converted_vector_9 = _mm_cvtsi32_si128(iteration_count_3);
-                    running_total = (unsigned int *)(masked_bits_3 + 8);
-                    converted_vector_10 = SR_VEC_READ_LANES(128, _mm_cvtepi32_ps(converted_vector_9), f32)[0];
-                    running_total_2 = (unsigned int *)(masked_bits_5 + 8);
-                    integer_difference = masked_bits_5 - masked_bits_2;
-                    integer_difference_2 = masked_bits_3 - masked_bits_2;
-                    converted_vector_11 = SR_VEC_READ_LANES(128, _mm_cvtepi32_ps(converted_vector_7), f32)[0];
-                    converted_vector_12 = SR_VEC_READ_LANES(128, _mm_cvtepi32_ps(converted_vector_8), f32)[0];
-                    do
-                    {
-                      *(float *)&dword_140404A6C[3 * float_word_3 + 70687550] = (float)(converted_vector_10 + *(weighted_sum_3 - 2)) * weighted_sum_2;
-                      *(float *)&dword_140404A6C[3 * g_1510AB760 + 70687551] = (float)(converted_vector_11 + *(weighted_sum_3 - 1))
-                                                                                           * weighted_sum_2;
-                      *(float *)&dword_140404A6C[3 * g_1510AB760 + 70687552] = (float)(converted_vector_12 + *weighted_sum_3) * weighted_sum_2;
-                      dword_140404A6C[g_1510AB760 + 70933310] = (int)*(float *)&dword_140404A6C[3 * g_1510AB760 + 70687550];
-                      dword_140404A6C[g_1510AB760 + 70933310] |= (int)*(float *)&dword_140404A6C[3 * g_1510AB760 + 70687551] << 8;
-                      dword_140404A6C[g_1510AB760 + 70933310] |= (int)*(float *)&dword_140404A6C[3 * g_1510AB760 + 70687552] << 16;
-                      scaled_index_4 = 3LL * (int)g_1510AB760;
-                      *(float *)&dword_140404A6C[scaled_index_4 + 70687550] = converted_vector_4
-                                                                 + *(float *)&dword_140404A6C[3
-                                                                                            * g_1510AB760
-                                                                                            + 70687550];
-                      *(float *)&dword_140404A6C[scaled_index_4 + 70687551] = converted_vector_5 + *(float *)&dword_140404A6C[scaled_index_4 + 70687551];
-                      *(float *)&dword_140404A6C[scaled_index_4 + 70687552] = converted_vector_6 + *(float *)&dword_140404A6C[scaled_index_4 + 70687552];
-                      scaled_index_5 = 3LL * (int)g_1510AB760;
-                      *(float *)&dword_140404A6C[scaled_index_5 + 70687550] = *(float *)&dword_140404A6C[scaled_index_2 + 111579638]
-                                                                 + *(float *)&dword_140404A6C[3
-                                                                                            * g_1510AB760
-                                                                                            + 70687550];
-                      *(float *)&dword_140404A6C[scaled_index_5 + 70687551] = *(float *)&dword_140404A6C[scaled_index_2 + 111579639]
-                                                                 + *(float *)&dword_140404A6C[scaled_index_5 + 70687551];
-                      *(float *)&dword_140404A6C[scaled_index_5 + 70687552] = *(float *)&dword_140404A6C[scaled_index_2 + 111579640]
-                                                                 + *(float *)&dword_140404A6C[scaled_index_5 + 70687552];
-                      scaled_index_6 = 3LL * (int)g_1510AB760;
-                      dword_140404A6C[scaled_index_6 + 70736702] = *(_DWORD *)((char *)weighted_sum_3 + integer_difference - 8);
-                      dword_140404A6C[scaled_index_6 + 70736703] = *(running_total_2 - 1);
-                      dword_140404A6C[scaled_index_6 + 70736704] = *running_total_2;
-                      dword_140404A6C[g_1510AB760 + 70933310] |= (int)(float)(*(float *)&dword_140404A6C[3 * g_1510AB760 + 70736702]
-                                                                                          + 1.0) << 24;
-                      dword_140404A6C[g_1510AB760 + 70933310] |= (int)(float)(*(float *)&dword_140404A6C[3 * g_1510AB760 + 70736703]
-                                                                                          + 1.0) << 26;
-                      running_total_2 += 3;
-                      dword_140404A6C[g_1510AB760 + 70933310] |= (int)(float)(*(float *)&dword_140404A6C[3 * g_1510AB760 + 70736704]
-                                                                                          + 1.0) << 28;
-                      scaled_index_7 = 3LL * (int)g_1510AB760;
-                      dword_140404A6C[scaled_index_7 + 70785854] = *(_DWORD *)((char *)weighted_sum_3 + integer_difference_2 - 8);
-                      weighted_sum_3 += 3;
-                      dword_140404A6C[scaled_index_7 + 70785855] = *(running_total - 1);
-                      loaded_word_2 = *running_total;
-                      running_total += 3;
-                      dword_140404A6C[scaled_index_7 + 70785856] = loaded_word_2;
-                      dword_140404A6C[3 * g_1510AB760 + 70835006] = *(_DWORD *)(record_byte_offset_2 + masked_bits_4);
-                      dword_140404A6C[3 * g_1510AB760 + 70835007] = *(_DWORD *)(record_byte_offset_2 + masked_bits_4 + 4);
-                      record_byte_offset_2 += 8;
-                      dword_140404A6C[3 * g_1510AB760 + 70835008] = 0;
-                      dword_140404A6C[3 * g_1510AB760 + 70884158] = 1065353216;
-                      dword_140404A6C[3 * g_1510AB760 + 70884159] = 1065353216;
-                      dword_140404A6C[3 * g_1510AB760 + 70884160] = 1065353216;
-                      float_word_3 = ++g_1510AB760;
-                      --remaining_count;
-                    }
-                    while ( remaining_count );
+                    const WorldVoxelTemplateVertices vertices = {
+                        (const void *)(uintptr_t)*(_QWORD *)((char *)&g_145098C48 + scaled_index_3),
+                        (const void *)(uintptr_t)*(_QWORD *)((char *)&g_145098C50 + scaled_index_3),
+                        (const void *)(uintptr_t)*(_QWORD *)((char *)&g_145098C58 + scaled_index_3),
+                        (const void *)(uintptr_t)*(_QWORD *)((char *)&g_145098C60 + scaled_index_3),
+                    };
+                    const int32_t voxel[3] = { iteration_count_3, iteration_count, iteration_count_2 };
+                    const float block_origin[3] = { converted_vector_4, converted_vector_5, converted_vector_6 };
+                    const float *layer_origin = (const float *)&dword_140404A6C[scaled_index_2 + 111579638];
+                    world_emit_voxel_template_vertices(
+                        &vertices, masked_bits, voxel, block_origin, layer_origin,
+                        *(float *)&dword_140404A6C[scaled_index_2 + 111579653], 1);
+                    float_word_3 = g_1510AB760;
                     state_word = g_15155CFB4;
                     scaled_value = scaled_value_7;
                     *(float *)&state_address_2 = scaled_value_6;
@@ -4433,126 +3241,21 @@ __int64            sub_140013120(signed int a1, signed int a2)
                           scaled_value_7 = SR_VEC_LANES(128, saved_xor_vector, f32)[0];
                           scaled_value_6 = SR_VEC_LANES(128, saved_xor_vector_3, f32)[0];
                         }
-                        weighted_sum_11 = *(float *)&dword_140404A6C[scaled_index_2 + 111579654];
-                        weighted_sum_12 = *(float *)&dword_140404A6C[scaled_index_2 + 111579638];
-                        weighted_sum_13 = *(float *)&dword_140404A6C[scaled_index_2 + 111579639];
-                        weighted_sum_14 = *(float *)&dword_140404A6C[scaled_index_2 + 111579640];
-                        scaled_index_26 = 3LL * (int)dword_140404A6C[4 * g_1512DB764 + 70998847];
-                        state_address_3 = (float)(*(float *)&dword_140404A6C[3
-                                                                * dword_140404A6C[4 * g_1512DB764
-                                                                                + 70998847]
-                                                                + 70687550]
-                                     - saved_converted_vector_2)
-                             - weighted_sum_12;
-                        state_address_4 = (float)(*(float *)&dword_140404A6C[3
-                                                                * dword_140404A6C[4 * g_1512DB764
-                                                                                + 70998847]
-                                                                + 70687552]
-                                     - *(float *)&saved_converted_vector)
-                             - weighted_sum_14;
-                        state_address_5 = (float)(*(float *)&dword_140404A6C[3
-                                                                * dword_140404A6C[4 * g_1512DB764
-                                                                                + 70998847]
-                                                                + 70687551]
-                                     - *(float *)&saved_converted_vector_3)
-                             - weighted_sum_13;
-                        weighted_sum_15 = (float)((float)(SR_VEC_LANES(128, xor_vector_4, f32)[0] * state_address_5) + (float)(scaled_value_6 * state_address_3)) + (float)(scaled_value_7 * state_address_4);
-                        *(float *)&dword_140404A6C[scaled_index_26 + 70835006] = (float)((float)((float)(SR_VEC_LANES(128, xor_vector_5, f32)[0] * state_address_5)
-                                                                                    + (float)(SR_VEC_LANES(128, xor_vector_3, f32)[0] * state_address_3))
-                                                                            + (float)(SR_VEC_LANES(128, xor_vector_6, f32)[0] * state_address_4))
-                                                                    * weighted_sum_11;
-                        *(float *)&dword_140404A6C[scaled_index_26 + 70835007] = weighted_sum_15 * weighted_sum_11;
-                        scaled_index_27 = 3LL * (int)dword_140404A6C[4 * g_1512DB764 + 70998848];
-                        state_address_6 = (float)(*(float *)&dword_140404A6C[3
-                                                                * dword_140404A6C[4 * g_1512DB764
-                                                                                + 70998848]
-                                                                + 70687550]
-                                     - saved_converted_vector_2)
-                             - weighted_sum_12;
-                        state_address_7 = (float)(*(float *)&dword_140404A6C[3
-                                                                * dword_140404A6C[4 * g_1512DB764
-                                                                                + 70998848]
-                                                                + 70687551]
-                                     - *(float *)&saved_converted_vector_3)
-                             - weighted_sum_13;
-                        state_address_8 = (float)(*(float *)&dword_140404A6C[3
-                                                                * dword_140404A6C[4 * g_1512DB764
-                                                                                + 70998848]
-                                                                + 70687552]
-                                     - *(float *)&saved_converted_vector)
-                             - weighted_sum_14;
-                        weighted_sum_16 = (float)((float)(SR_VEC_LANES(128, xor_vector_4, f32)[0] * state_address_7) + (float)(scaled_value_6 * state_address_6)) + (float)(scaled_value_7 * state_address_8);
-                        *(float *)&dword_140404A6C[scaled_index_27 + 70835006] = (float)((float)((float)(SR_VEC_LANES(128, xor_vector_5, f32)[0] * state_address_7)
-                                                                                    + (float)(SR_VEC_LANES(128, xor_vector_3, f32)[0] * state_address_6))
-                                                                            + (float)(SR_VEC_LANES(128, xor_vector_6, f32)[0] * state_address_8))
-                                                                    * weighted_sum_11;
-                        *(float *)&dword_140404A6C[scaled_index_27 + 70835007] = weighted_sum_16 * weighted_sum_11;
-                        scaled_index_28 = 3LL * (int)dword_140404A6C[4 * g_1512DB764 + 70998849];
-                        state_address_9 = (float)(*(float *)&dword_140404A6C[3
-                                                                * dword_140404A6C[4 * g_1512DB764
-                                                                                + 70998849]
-                                                                + 70687550]
-                                     - saved_converted_vector_2)
-                             - weighted_sum_12;
-                        state_address_10 = (float)(*(float *)&dword_140404A6C[3
-                                                                * dword_140404A6C[4 * g_1512DB764
-                                                                                + 70998849]
-                                                                + 70687551]
-                                     - *(float *)&saved_converted_vector_3)
-                             - weighted_sum_13;
-                        scaled_value_2 = SR_VEC_LANES(128, xor_vector_5, f32)[0] * state_address_10;
-                        state_address_11 = (float)(*(float *)&dword_140404A6C[3
-                                                                * dword_140404A6C[4 * g_1512DB764
-                                                                                + 70998849]
-                                                                + 70687552]
-                                     - *(float *)&saved_converted_vector)
-                             - weighted_sum_14;
-                        scaled_value_3 = SR_VEC_LANES(128, xor_vector_4, f32)[0] * state_address_10;
-                        saved_scaled_value = scaled_value_6;
-                        weighted_sum_17 = scaled_value_2 + (float)(SR_VEC_LANES(128, xor_vector_3, f32)[0] * state_address_9);
-                        scaled_value_4 = scaled_value_6 * state_address_9;
-                        saved_scaled_value_2 = scaled_value_7;
-                        weighted_sum_18 = (float)(scaled_value_3 + scaled_value_4) + (float)(scaled_value_7 * state_address_11);
-                        *(float *)&dword_140404A6C[scaled_index_28 + 70835006] = (float)(weighted_sum_17 + (float)(SR_VEC_LANES(128, xor_vector_6, f32)[0] * state_address_11))
-                                                                    * weighted_sum_11;
-                        *(float *)&dword_140404A6C[scaled_index_28 + 70835007] = weighted_sum_18 * weighted_sum_11;
-                        scaled_index_29 = (int)dword_140404A6C[4 * g_1512DB764 + 70998850];
-                        state_address_12 = (float)(*(float *)&dword_140404A6C[3 * scaled_index_29 + 70687550] - saved_converted_vector_2) - weighted_sum_12;
-                        state_address_13 = (float)(*(float *)&dword_140404A6C[3 * scaled_index_29 + 70687551] - *(float *)&saved_converted_vector_3) - weighted_sum_13;
-                        state_address_14 = (float)(*(float *)&dword_140404A6C[3 * scaled_index_29 + 70687552] - *(float *)&saved_converted_vector) - weighted_sum_14;
-                        *(float *)&dword_140404A6C[3 * scaled_index_29 + 70835006] = (float)((float)((float)(SR_VEC_LANES(128, xor_vector_5, f32)[0] * state_address_13)
-                                                                                        + (float)(SR_VEC_LANES(128, xor_vector_3, f32)[0] * state_address_12))
-                                                                                + (float)(SR_VEC_LANES(128, xor_vector_6, f32)[0] * state_address_14))
-                                                                        * weighted_sum_11;
-                        *(float *)&dword_140404A6C[3 * scaled_index_29 + 70835007] = (float)((float)((float)(SR_VEC_LANES(128, xor_vector_4, f32)[0] * state_address_13)
-                                                                                        + (float)(saved_scaled_value * state_address_12))
-                                                                                + (float)(saved_scaled_value_2 * state_address_14))
-                                                                        * weighted_sum_11;
+                        const float block_origin[3] = {
+                            saved_converted_vector_2, *(float *)&saved_converted_vector_3,
+                            *(float *)&saved_converted_vector
+                        };
+                        const float *layer_origin = (const float *)&dword_140404A6C[scaled_index_2 + 111579638];
+                        const float u[3] = { SR_VEC_LANES(128, xor_vector_3, f32)[0],
+                                             SR_VEC_LANES(128, xor_vector_5, f32)[0],
+                                             SR_VEC_LANES(128, xor_vector_6, f32)[0] };
+                        const float v[3] = { scaled_value_6, SR_VEC_LANES(128, xor_vector_4, f32)[0],
+                                             scaled_value_7 };
+                        world_project_voxel_quad(block_origin, layer_origin, u, v,
+                            *(float *)&dword_140404A6C[scaled_index_2 + 111579654], 1);
                       }
-                      dword_140404A6C[g_1512DB764 + 71097151] = 0;
-                      if ( *record_byte_offset_5 < 0 )
-                        dword_140404A6C[g_1512DB764 + 71097151] = 128;
-                      weighted_sum_19 = *(float *)&dword_140404A6C[3 * dword_140404A6C[4 * g_1512DB764 + 70998847]
-                                                      + 70687551];
-                      weighted_sum_20 = *(float *)&dword_140404A6C[3 * dword_140404A6C[4 * g_1512DB764 + 70998847]
-                                                      + 70687552];
-                      scaled_index_30 = 3LL * (int)dword_140404A6C[4 * g_1512DB764 + 70998848];
-                      float_word_6 = dword_140404A6C[3 * dword_140404A6C[4 * g_1512DB764 + 70998847] + 70687550];
-                      combined_products_7 = *(float *)&dword_140404A6C[scaled_index_30 + 70687550] - *(float *)&float_word_6;
-                      weighted_sum_21 = *(float *)&dword_140404A6C[scaled_index_30 + 70687552];
-                      combined_products_8 = *(float *)&dword_140404A6C[scaled_index_30 + 70687551] - weighted_sum_19;
-                      scaled_index_31 = 3LL * (int)dword_140404A6C[4 * g_1512DB764 + 70998849];
-                      saved_weighted_sum = weighted_sum_19;
-                      component_delta = weighted_sum_21 - weighted_sum_20;
-                      combined_products_9 = *(float *)&dword_140404A6C[scaled_index_31 + 70687551] - weighted_sum_19;
-                      combined_products_10 = *(float *)&dword_140404A6C[scaled_index_31 + 70687552] - weighted_sum_20;
-                      combined_products_11 = *(float *)&dword_140404A6C[scaled_index_31 + 70687550] - *(float *)&float_word_6;
-                      weighted_sum_48 = weighted_sum_20;
-                      product_difference_2 = (float *)(((intptr_t)dword_140404A6C - 0x404a6cLL) + 12LL * (int)g_1512DB764 + 288667496);
-                      *product_difference_2 = (float)(combined_products_9 * component_delta) - (float)(combined_products_10 * combined_products_8);
-                      product_difference_2[1] = (float)(combined_products_7 * combined_products_10) - (float)(combined_products_11 * component_delta);
-                      product_difference_2[2] = (float)(combined_products_11 * combined_products_8) - (float)(combined_products_7 * combined_products_9);
-                      sr_math_vec3_normalize((__int64)product_difference_2, product_difference_2);
+                      dword_140404A6C[g_1512DB764 + 71097151] = *record_byte_offset_5 < 0 ? 128 : 0;
+                      world_update_voxel_quad_normal();
                       ++g_1512DB764;
                       record_byte_offset_4 += 16;
                       record_byte_offset_5 += 4;
@@ -4569,26 +3272,11 @@ __int64            sub_140013120(signed int a1, signed int a2)
                   masked_bits_12 = *(unsigned int *)((char *)&g_145098CA8 + scaled_index_3);
                   if ( masked_bits_12 > 0 )
                   {
-                    remaining_count_4 = (unsigned int)masked_bits_12;
-                    buffer_cursor = *(int **)((char *)&g_145098CB8 + scaled_index_3);
-                    state_address_15 = (_DWORD *)(*(_QWORD *)((char *)&g_145098CB0 + scaled_index_3) + 8LL);
-                    do
-                    {
-                      dword_140404A6C[3 * g_15138B768 + 71179072] = LODWORD(scaled_value) + *(state_address_15 - 2);
-                      dword_140404A6C[3 * g_15138B768 + 71179073] = LODWORD(scaled_value) + *(state_address_15 - 1);
-                      dword_140404A6C[3 * g_15138B768 + 71179074] = LODWORD(scaled_value) + *state_address_15;
-                      loaded_word_3 = *buffer_cursor;
-                      if ( (int)loaded_word_3 >= 8 )
-                        dword_140404A6C[g_15138B768 + 71277377] = 0;
-                      else
-                        dword_140404A6C[g_15138B768 + 71277377] = *((unsigned __int8 *)scratch_buffer + loaded_word_3);
-                      state_address_15 += 3;
-                      ++buffer_cursor;
-                      dword_140404A6C[g_15138B768 + 71293761] = 0;
-                      ++g_15138B768;
-                      --remaining_count_4;
-                    }
-                    while ( remaining_count_4 );
+                    world_emit_voxel_template_triangles(
+                        masked_bits_12, LODWORD(scaled_value),
+                        *(const uint32_t (**)[3])((char *)&g_145098CB0 + scaled_index_3),
+                        *(const int32_t **)((char *)&g_145098CB8 + scaled_index_3),
+                        (const uint8_t *)scratch_buffer);
                     state_word = g_15155CFB4;
                     float_word_3 = g_1510AB760;
                   }
@@ -4598,309 +3286,23 @@ __int64            sub_140013120(signed int a1, signed int a2)
                   iteration_count_2 = float_word_5;
                   iteration_count_3 = iteration_count_13;
                 }
-                ++iteration_count_3;
-                state_address = (int *)(buffer_cursor_6 + 1);
-                iteration_count_13 = iteration_count_3;
-                ++buffer_cursor_6;
               }
-              while ( iteration_count_3 < 8 );
-              float_word_5 = ++iteration_count_2;
             }
-            while ( iteration_count_2 < 8 );
-            ++iteration_count;
-            record_byte_offset += 8;
-            saved_iteration_count_2 = iteration_count;
-            element_index_6 = record_byte_offset;
           }
-          while ( iteration_count < 2 * (int)saved_state_address + 2 );
           saved_float_word_2 = 35876LL * state_word_6;
           state_address_16 = (int *)((char *)&g_151E46234 + saved_float_word_2);
           saved_converted_vector_3 = saved_float_word_2;
-          buffer_cursor_2 = (int *)((char *)&dword_140404A6C[64 * (__int64)(2 * (int)saved_state_address) + 83198967] + record_word_offset);
-          element_index_6 = 2 * saved_state_address;
-          *(unsigned int *)((char *)&g_151E46234 + saved_float_word_2) = 0;
-          scaled_index_32 = 0;
-          while ( 1 )
-          {
-            for ( i = 0; i < 8; ++i )
-            {
-              for ( j = 0; j < 8; ++j )
-              {
-                loaded_word_4 = *buffer_cursor_2;
-                if ( *buffer_cursor_2 <= 0 )
-                  goto LABEL_72;
-                masked_bits_13 = loaded_word_4 & 0x7F;
-                state_address_17 = (loaded_word_4 >> 12) & 0xFFF;
-                state_address_18 = (loaded_word_4 >> 10) & 3;
-                *(unsigned int *)((char *)&dword_140404A6C[15 * scaled_index_32 + 73991667] + saved_float_word_2) = masked_bits_13;
-                float_word_4 = dword_140404A6C[2310 * masked_bits_13 + 432533577];
-                float_word_6 = dword_140404A6C[2310 * masked_bits_13 + 432533576];
-                weighted_sum_48 = *(float *)&dword_140404A6C[2310 * masked_bits_13 + 432533578];
-                saved_weighted_sum = *(float *)&float_word_4;
-                switch ( state_address_18 )
-                {
-                  case 1:
-                    selection_code = 1070141403;
-                    break;
-                  case 2:
-                    selection_code = 1078530011;
-                    break;
-                  case 3:
-                    selection_code = 1083624420;
-                    break;
-                  default:
-                    goto LABEL_64;
-                }
-                sr_math_vec3_rotate((float *)&float_word_6, (float *)&dword_1402F6188, *(double *)&selection_code);
-LABEL_64:
-                weighted_sum_22 = *(float *)&dword_140404A6C[scaled_index_2 + 111579653];
-                *(float *)((char *)&dword_140404A6C[15 * *state_address_16 + 73991670] + saved_float_word_2) = (float)((float)((float)j + 0.5)
-                                                                                           * weighted_sum_22)
-                                                                                   + *(float *)&float_word_6;
-                weighted_sum_23 = (float)((float)((float)i + 0.5) * weighted_sum_22) + weighted_sum_48;
-                *(float *)((char *)&dword_140404A6C[15 * *state_address_16 + 73991671] + saved_float_word_2) = (float)((float)element_index_6 * weighted_sum_22) + saved_weighted_sum;
-                *(float *)((char *)&dword_140404A6C[15 * *state_address_16 + 73991672] + saved_float_word_2) = weighted_sum_23;
-                scaled_index_33 = saved_float_word_2 + 60LL * *state_address_16;
-                *(float *)((char *)&g_151E46244 + scaled_index_33) = converted_vector_4
-                                                                      + *(float *)((char *)&g_151E46244
-                                                                                 + scaled_index_33);
-                *(float *)((char *)&g_151E46248 + scaled_index_33) = converted_vector_5
-                                                                      + *(float *)((char *)&g_151E46248
-                                                                                 + scaled_index_33);
-                *(float *)((char *)&g_151E4624C + scaled_index_33) = converted_vector_6
-                                                                      + *(float *)((char *)&g_151E4624C
-                                                                                 + scaled_index_33);
-                scaled_index_34 = saved_float_word_2 + 60LL * *state_address_16;
-                *(float *)((char *)&g_151E46244 + scaled_index_34) = *(float *)&dword_140404A6C[scaled_index_2 + 111579638]
-                                                                      + *(float *)((char *)&g_151E46244
-                                                                                 + scaled_index_34);
-                *(float *)((char *)&g_151E46248 + scaled_index_34) = *(float *)((char *)&g_151E46248
-                                                                                 + scaled_index_34)
-                                                                      + *(float *)&dword_140404A6C[scaled_index_2 + 111579639];
-                *(float *)((char *)&g_151E4624C + scaled_index_34) = *(float *)((char *)&g_151E4624C
-                                                                                 + scaled_index_34)
-                                                                      + *(float *)&dword_140404A6C[scaled_index_2 + 111579640];
-                state_address_19 = (char *)&dword_140404A6C[15 * *state_address_16 + 73991673] + saved_float_word_2;
-                *(_QWORD *)state_address_19 = 1065353216;
-                *((_QWORD *)state_address_19 + 1) = 0;
-                *((_QWORD *)state_address_19 + 2) = 1065353216;
-                *((_QWORD *)state_address_19 + 3) = 0;
-                *((_DWORD *)state_address_19 + 8) = 1065353216;
-                switch ( state_address_18 )
-                {
-                  case 1:
-                    selection_code_2 = 1070141403;
-LABEL_70:
-                    sr_math_mat3_rotate_rows(
-                      (__int64)&dword_140404A6C[15 * *state_address_16 + 73991673] + saved_float_word_2,
-                      (float *)&dword_1402F6188,
-                      *(double *)&selection_code_2);
-                    break;
-                  case 2:
-                    selection_code_2 = 1078530011;
-                    goto LABEL_70;
-                  case 3:
-                    selection_code_2 = 1083624420;
-                    goto LABEL_70;
-                }
-                *(unsigned int *)((char *)&dword_140404A6C[15 * *state_address_16 + 73991668] + saved_float_word_2) = state_address_17;
-                *(unsigned int *)((char *)&dword_140404A6C[15 * *state_address_16 + 73991669] + saved_float_word_2) = ((_BYTE)state_address_18 - 2) & 3;
-                scaled_index_32 = *state_address_16 + 1;
-                *state_address_16 = scaled_index_32;
-LABEL_72:
-                ++buffer_cursor_2;
-              }
-            }
-            float_word_2 = saved_state_address;
-            ++element_index_6;
-            scaled_index_35 = 2 * saved_state_address + 2;
-            if ( element_index_6 >= scaled_index_35 )
-            {
-              iteration_count_5 = 2 * saved_state_address;
-              record_byte_offset_6 = (unsigned int *)((char *)&dword_140404A6C[64 * (__int64)(2 * (int)saved_state_address) + 83199991] + saved_record_word_offset);
-              *(unsigned int *)((char *)&g_151E48038 + saved_float_word_2) = 0;
-              masked_bits_14 = 0;
-              record_byte_offset_7 = 16 * float_word_2;
-              do
-              {
-                for ( k = 0; k < 8; ++k )
-                {
-                  for ( m = 0; m < 8; m += 4 )
-                  {
-                    scaled_index_36 = *(record_byte_offset_6 - 512);
-                    if ( scaled_index_36 )
-                    {
-                      weighted_sum_24 = *(float *)&dword_140404A6C[scaled_index_2 + 111579653];
-                      weighted_sum_25 = converted_vector_4 + *(float *)&dword_140404A6C[scaled_index_2 + 111579638];
-                      *(unsigned int *)((char *)&dword_140404A6C[7 * masked_bits_14 + 73993588] + saved_float_word_2) = *(record_byte_offset_6 - 512) & 0x3FF;
-                      weighted_sum_26 = (float)((float)((float)m + 0.5) * weighted_sum_24) + weighted_sum_25;
-                      weighted_sum_27 = converted_vector_5 + *(float *)&dword_140404A6C[scaled_index_2 + 111579639];
-                      *(unsigned int *)((char *)&dword_140404A6C[7
-                                                               * *(unsigned int *)((char *)&g_151E48038
-                                                                                 + saved_float_word_2)
-                                                               + 73993590]
-                                      + saved_float_word_2) = *record_byte_offset_6;
-                      *(unsigned int *)((char *)&dword_140404A6C[7
-                                                               * *(unsigned int *)((char *)&g_151E48038
-                                                                                 + saved_float_word_2)
-                                                               + 73993589]
-                                      + saved_float_word_2) = m + 8 * (record_byte_offset_7 + k);
-                      *(unsigned int *)((char *)&dword_140404A6C[7
-                                                               * *(unsigned int *)((char *)&g_151E48038
-                                                                                 + saved_float_word_2)
-                                                               + 73993591]
-                                      + saved_float_word_2) = HIBYTE(scaled_index_36) & 3;
-                      *(float *)((char *)&dword_140404A6C[7
-                                                        * *(unsigned int *)((char *)&g_151E48038 + saved_float_word_2)
-                                                        + 73993592]
-                               + saved_float_word_2) = weighted_sum_26;
-                      weighted_sum_28 = (float)((float)iteration_count_5 * weighted_sum_24) + weighted_sum_27;
-                      weighted_sum_29 = converted_vector_6 + *(float *)&dword_140404A6C[scaled_index_2 + 111579640];
-                      *(float *)((char *)&dword_140404A6C[7
-                                                        * *(unsigned int *)((char *)&g_151E48038 + saved_float_word_2)
-                                                        + 73993593]
-                               + saved_float_word_2) = weighted_sum_28;
-                      *(float *)((char *)&dword_140404A6C[7
-                                                        * *(unsigned int *)((char *)&g_151E48038 + saved_float_word_2)
-                                                        + 73993594]
-                               + saved_float_word_2) = (float)((float)((float)k + 0.5) * weighted_sum_24) + weighted_sum_29;
-                      masked_bits_14 = *(unsigned int *)((char *)&g_151E48038 + saved_float_word_2) + 1;
-                      *(unsigned int *)((char *)&g_151E48038 + saved_float_word_2) = masked_bits_14;
-                    }
-                    scaled_index_37 = *(record_byte_offset_6 - 511);
-                    if ( scaled_index_37 )
-                    {
-                      weighted_sum_30 = *(float *)&dword_140404A6C[scaled_index_2 + 111579653];
-                      weighted_sum_31 = converted_vector_4 + *(float *)&dword_140404A6C[scaled_index_2 + 111579638];
-                      *(unsigned int *)((char *)&dword_140404A6C[7 * masked_bits_14 + 73993588] + saved_float_word_2) = *(record_byte_offset_6 - 511) & 0x3FF;
-                      *(unsigned int *)((char *)&dword_140404A6C[7
-                                                               * *(unsigned int *)((char *)&g_151E48038
-                                                                                 + saved_float_word_2)
-                                                               + 73993590]
-                                      + saved_float_word_2) = record_byte_offset_6[1];
-                      *(unsigned int *)((char *)&dword_140404A6C[7
-                                                               * *(unsigned int *)((char *)&g_151E48038
-                                                                                 + saved_float_word_2)
-                                                               + 73993589]
-                                      + saved_float_word_2) = m + 8 * (record_byte_offset_7 + k) + 1;
-                      *(unsigned int *)((char *)&dword_140404A6C[7
-                                                               * *(unsigned int *)((char *)&g_151E48038
-                                                                                 + saved_float_word_2)
-                                                               + 73993591]
-                                      + saved_float_word_2) = HIBYTE(scaled_index_37) & 3;
-                      weighted_sum_32 = (float)((float)((float)(m + 1) + 0.5) * weighted_sum_30) + weighted_sum_31;
-                      weighted_sum_33 = converted_vector_5 + *(float *)&dword_140404A6C[scaled_index_2 + 111579639];
-                      *(float *)((char *)&dword_140404A6C[7
-                                                        * *(unsigned int *)((char *)&g_151E48038 + saved_float_word_2)
-                                                        + 73993592]
-                               + saved_float_word_2) = weighted_sum_32;
-                      weighted_sum_34 = (float)((float)iteration_count_5 * weighted_sum_30) + weighted_sum_33;
-                      weighted_sum_35 = converted_vector_6 + *(float *)&dword_140404A6C[scaled_index_2 + 111579640];
-                      *(float *)((char *)&dword_140404A6C[7
-                                                        * *(unsigned int *)((char *)&g_151E48038 + saved_float_word_2)
-                                                        + 73993593]
-                               + saved_float_word_2) = weighted_sum_34;
-                      *(float *)((char *)&dword_140404A6C[7
-                                                        * *(unsigned int *)((char *)&g_151E48038 + saved_float_word_2)
-                                                        + 73993594]
-                               + saved_float_word_2) = (float)((float)((float)k + 0.5) * weighted_sum_30) + weighted_sum_35;
-                      masked_bits_14 = *(unsigned int *)((char *)&g_151E48038 + saved_float_word_2) + 1;
-                      *(unsigned int *)((char *)&g_151E48038 + saved_float_word_2) = masked_bits_14;
-                    }
-                    scaled_index_38 = *(record_byte_offset_6 - 510);
-                    if ( scaled_index_38 )
-                    {
-                      weighted_sum_36 = *(float *)&dword_140404A6C[scaled_index_2 + 111579653];
-                      weighted_sum_37 = converted_vector_4 + *(float *)&dword_140404A6C[scaled_index_2 + 111579638];
-                      *(unsigned int *)((char *)&dword_140404A6C[7 * masked_bits_14 + 73993588] + saved_float_word_2) = *(record_byte_offset_6 - 510) & 0x3FF;
-                      *(unsigned int *)((char *)&dword_140404A6C[7
-                                                               * *(unsigned int *)((char *)&g_151E48038
-                                                                                 + saved_float_word_2)
-                                                               + 73993590]
-                                      + saved_float_word_2) = record_byte_offset_6[2];
-                      *(unsigned int *)((char *)&dword_140404A6C[7
-                                                               * *(unsigned int *)((char *)&g_151E48038
-                                                                                 + saved_float_word_2)
-                                                               + 73993589]
-                                      + saved_float_word_2) = m + 8 * (record_byte_offset_7 + k) + 2;
-                      *(unsigned int *)((char *)&dword_140404A6C[7
-                                                               * *(unsigned int *)((char *)&g_151E48038
-                                                                                 + saved_float_word_2)
-                                                               + 73993591]
-                                      + saved_float_word_2) = HIBYTE(scaled_index_38) & 3;
-                      weighted_sum_38 = (float)((float)((float)(m + 2) + 0.5) * weighted_sum_36) + weighted_sum_37;
-                      weighted_sum_39 = converted_vector_5 + *(float *)&dword_140404A6C[scaled_index_2 + 111579639];
-                      *(float *)((char *)&dword_140404A6C[7
-                                                        * *(unsigned int *)((char *)&g_151E48038 + saved_float_word_2)
-                                                        + 73993592]
-                               + saved_float_word_2) = weighted_sum_38;
-                      weighted_sum_40 = (float)((float)iteration_count_5 * weighted_sum_36) + weighted_sum_39;
-                      weighted_sum_41 = converted_vector_6 + *(float *)&dword_140404A6C[scaled_index_2 + 111579640];
-                      *(float *)((char *)&dword_140404A6C[7
-                                                        * *(unsigned int *)((char *)&g_151E48038 + saved_float_word_2)
-                                                        + 73993593]
-                               + saved_float_word_2) = weighted_sum_40;
-                      *(float *)((char *)&dword_140404A6C[7
-                                                        * *(unsigned int *)((char *)&g_151E48038 + saved_float_word_2)
-                                                        + 73993594]
-                               + saved_float_word_2) = (float)((float)((float)k + 0.5) * weighted_sum_36) + weighted_sum_41;
-                      masked_bits_14 = *(unsigned int *)((char *)&g_151E48038 + saved_float_word_2) + 1;
-                      *(unsigned int *)((char *)&g_151E48038 + saved_float_word_2) = masked_bits_14;
-                    }
-                    scaled_index_39 = *(record_byte_offset_6 - 509);
-                    if ( scaled_index_39 )
-                    {
-                      weighted_sum_42 = *(float *)&dword_140404A6C[scaled_index_2 + 111579653];
-                      weighted_sum_43 = converted_vector_4 + *(float *)&dword_140404A6C[scaled_index_2 + 111579638];
-                      *(unsigned int *)((char *)&dword_140404A6C[7 * masked_bits_14 + 73993588] + saved_float_word_2) = *(record_byte_offset_6 - 509) & 0x3FF;
-                      *(unsigned int *)((char *)&dword_140404A6C[7
-                                                               * *(unsigned int *)((char *)&g_151E48038
-                                                                                 + saved_float_word_2)
-                                                               + 73993590]
-                                      + saved_float_word_2) = record_byte_offset_6[3];
-                      *(unsigned int *)((char *)&dword_140404A6C[7
-                                                               * *(unsigned int *)((char *)&g_151E48038
-                                                                                 + saved_float_word_2)
-                                                               + 73993589]
-                                      + saved_float_word_2) = m + 8 * (record_byte_offset_7 + k) + 3;
-                      *(unsigned int *)((char *)&dword_140404A6C[7
-                                                               * *(unsigned int *)((char *)&g_151E48038
-                                                                                 + saved_float_word_2)
-                                                               + 73993591]
-                                      + saved_float_word_2) = HIBYTE(scaled_index_39) & 3;
-                      weighted_sum_44 = (float)((float)((float)(m + 3) + 0.5) * weighted_sum_42) + weighted_sum_43;
-                      weighted_sum_45 = converted_vector_5 + *(float *)&dword_140404A6C[scaled_index_2 + 111579639];
-                      *(float *)((char *)&dword_140404A6C[7
-                                                        * *(unsigned int *)((char *)&g_151E48038 + saved_float_word_2)
-                                                        + 73993592]
-                               + saved_float_word_2) = weighted_sum_44;
-                      weighted_sum_46 = (float)((float)iteration_count_5 * weighted_sum_42) + weighted_sum_45;
-                      weighted_sum_47 = converted_vector_6 + *(float *)&dword_140404A6C[scaled_index_2 + 111579640];
-                      *(float *)((char *)&dword_140404A6C[7
-                                                        * *(unsigned int *)((char *)&g_151E48038 + saved_float_word_2)
-                                                        + 73993593]
-                               + saved_float_word_2) = weighted_sum_46;
-                      *(float *)((char *)&dword_140404A6C[7
-                                                        * *(unsigned int *)((char *)&g_151E48038 + saved_float_word_2)
-                                                        + 73993594]
-                               + saved_float_word_2) = (float)((float)((float)k + 0.5) * weighted_sum_42) + weighted_sum_47;
-                      masked_bits_14 = *(unsigned int *)((char *)&g_151E48038 + saved_float_word_2) + 1;
-                      *(unsigned int *)((char *)&g_151E48038 + saved_float_word_2) = masked_bits_14;
-                    }
-                    record_byte_offset_6 += 4;
-                  }
-                }
-                ++iteration_count_5;
-                record_byte_offset_7 += 8;
-              }
-              while ( iteration_count_5 < scaled_index_35 );
-              scaled_index = cached_scaled_index_3;
-              LODWORD(float_word) = saved_running_total_3;
-              lookup_index = 0;
-              saved_state_word = state_word_6;
-              goto LABEL_91;
-            }
-          }
+          const float block_origin[3] = { converted_vector_4, converted_vector_5, converted_vector_6 };
+          const float *layer_origin = (const float *)&dword_140404A6C[scaled_index_2 + 111579638];
+          float_word_2 = saved_state_address;
+          masked_bits_14 = world_collect_voxel_quarter_objects(
+              saved_record_word_offset, saved_float_word_2, 2 * (int)float_word_2,
+              block_origin, layer_origin,
+              *(float *)&dword_140404A6C[scaled_index_2 + 111579653]);
+          scaled_index = cached_scaled_index_3;
+          LODWORD(float_word) = saved_running_total_3;
+          saved_state_word = state_word_6;
+          goto LABEL_91;
         }
         saved_state_word = state_word_6;
         saved_float_word_2 = 35876LL * state_word_6;
@@ -4915,542 +3317,30 @@ LABEL_91:
         {
           ++g_150F61024;
           sub_140185D00();
-          state_word_2 = g_151A84860;
-          state_word_3 = g_1512DB764;
-          iteration_count_6 = 0;
-          if ( (int)g_151A84860 < (int)g_1512DB764 )
-            state_word_2 = g_1512DB764;
-          g_151A84860 = state_word_2;
+          world_prepare_voxel_quarter_triangles();
+          remaining_count_5 = world_compact_voxel_vertices(1);
+          world_commit_voxel_mesh_slot(saved_float_word_2, scaled_index,
+                                       float_word, float_word_2, saved_state_word,
+                                       remaining_count_5);
+          world_find_voxel_quarter_neighbors();
           if ( (int)g_15138B768 > 0 )
           {
-            running_total_3 = 0;
-            running_total_4 = 0;
-            do
-            {
-              saved_running_total = running_total_3;
-              running_total_3 += 9;
-              saved_running_total_2 = running_total_4;
-              running_total_4 += 3;
-              dword_140404A6C[saved_running_total_2 + 71359297] = -1;
-              *(_QWORD *)&dword_140404A6C[saved_running_total + 71506753] = 0;
-              dword_140404A6C[saved_running_total + 71506755] = 0;
-              dword_140404A6C[saved_running_total_2 + 71359298] = -1;
-              *(_QWORD *)&dword_140404A6C[saved_running_total + 71506756] = 0;
-              dword_140404A6C[saved_running_total + 71506758] = 0;
-              dword_140404A6C[saved_running_total_2 + 71359299] = -1;
-              *(_QWORD *)&dword_140404A6C[saved_running_total + 71506759] = 0;
-              dword_140404A6C[saved_running_total + 71506761] = 0;
-              integer_sum = iteration_count_6++;
-              scaled_index_40 = 3 * integer_sum;
-              scaled_index_41 = 3LL * (int)dword_140404A6C[3 * integer_sum + 71179072];
-              dword_140404A6C[scaled_index_40 + 71310145] = dword_140404A6C[3 * dword_140404A6C[3 * integer_sum + 71179072] + 70736702];
-              dword_140404A6C[scaled_index_40 + 71310146] = dword_140404A6C[scaled_index_41 + 70736703];
-              dword_140404A6C[scaled_index_40 + 71310147] = dword_140404A6C[scaled_index_41 + 70736704];
-            }
-            while ( iteration_count_6 < (int)g_15138B768 );
-            state_word_3 = g_1512DB764;
-          }
-          saved_float_word_3 = 2;
-          element_index = 0;
-          saved_converted_vector = 2;
-          if ( state_word_3 > 0 )
-          {
-            do
-            {
-              saved_element_index = element_index;
-              scaled_index_42 = 2LL * element_index;
-              dword_140404A6C[3 * g_15138B768 + 71179072] = dword_140404A6C[4 * element_index + 70998847];
-              dword_140404A6C[3 * g_15138B768 + 71179073] = dword_140404A6C[4 * element_index + 70998848];
-              dword_140404A6C[3 * g_15138B768 + 71179074] = dword_140404A6C[4 * element_index + 70998849];
-              scaled_index_43 = 3LL * (int)dword_140404A6C[4 * element_index + 70998847];
-              scaled_index_44 = 3LL * (int)g_15138B768;
-              dword_140404A6C[scaled_index_44 + 71310145] = dword_140404A6C[3 * dword_140404A6C[4 * element_index + 70998847] + 70736702];
-              dword_140404A6C[scaled_index_44 + 71310146] = dword_140404A6C[scaled_index_43 + 70736703];
-              dword_140404A6C[scaled_index_44 + 71310147] = dword_140404A6C[scaled_index_43 + 70736704];
-              dword_140404A6C[g_15138B768 + 71277377] = dword_140404A6C[element_index + 71064383];
-              dword_140404A6C[g_15138B768 + 71293761] = dword_140404A6C[element_index + 71097151];
-              dword_140404A6C[3 * g_15138B768 + 71359297] = -1;
-              scaled_index_45 = 9 * g_15138B768;
-              *(_QWORD *)&dword_140404A6C[scaled_index_45 + 71506753] = 0;
-              dword_140404A6C[scaled_index_45 + 71506755] = 0;
-              dword_140404A6C[3 * g_15138B768 + 71359298] = -1;
-              scaled_index_46 = 9 * g_15138B768;
-              *(_QWORD *)&dword_140404A6C[scaled_index_46 + 71506756] = 0;
-              dword_140404A6C[scaled_index_46 + 71506758] = 0;
-              dword_140404A6C[3 * g_15138B768 + 71359299] = g_15138B768 + 1;
-              dword_140404A6C[6 * g_15138B768 + 71408454] = 2;
-              scaled_index_47 = 3LL * (int)dword_140404A6C[4 * element_index + 70998847];
-              scaled_index_48 = 9 * g_15138B768;
-              dword_140404A6C[scaled_index_48 + 71506759] = dword_140404A6C[3 * dword_140404A6C[4 * element_index + 70998847] + 70736702];
-              dword_140404A6C[scaled_index_48 + 71506760] = dword_140404A6C[scaled_index_47 + 70736703];
-              dword_140404A6C[scaled_index_48 + 71506761] = dword_140404A6C[scaled_index_47 + 70736704];
-              ++g_15138B768;
-              dword_140404A6C[3 * g_15138B768 + 71179072] = dword_140404A6C[4 * element_index + 70998847];
-              dword_140404A6C[3 * g_15138B768 + 71179073] = dword_140404A6C[4 * element_index++ + 70998849];
-              dword_140404A6C[3 * g_15138B768 + 71179074] = dword_140404A6C[2 * scaled_index_42 + 70998850];
-              scaled_index_49 = 3LL * (int)dword_140404A6C[2 * scaled_index_42 + 70998847];
-              scaled_index_50 = 3LL * (int)g_15138B768;
-              dword_140404A6C[scaled_index_50 + 71310145] = dword_140404A6C[3 * dword_140404A6C[2 * scaled_index_42 + 70998847] + 70736702];
-              dword_140404A6C[scaled_index_50 + 71310146] = dword_140404A6C[scaled_index_49 + 70736703];
-              dword_140404A6C[scaled_index_50 + 71310147] = dword_140404A6C[scaled_index_49 + 70736704];
-              dword_140404A6C[g_15138B768 + 71277377] = dword_140404A6C[saved_element_index + 71064383];
-              dword_140404A6C[g_15138B768 + 71293761] = dword_140404A6C[saved_element_index + 71097151];
-              dword_140404A6C[3 * g_15138B768 + 71359297] = g_15138B768 - 1;
-              dword_140404A6C[6 * g_15138B768 + 71408450] = 1;
-              scaled_index_51 = 3LL * (int)dword_140404A6C[2 * scaled_index_42 + 70998847];
-              scaled_index_52 = 9 * g_15138B768;
-              dword_140404A6C[scaled_index_52 + 71506753] = dword_140404A6C[3 * dword_140404A6C[2 * scaled_index_42 + 70998847] + 70736702];
-              dword_140404A6C[scaled_index_52 + 71506754] = dword_140404A6C[scaled_index_51 + 70736703];
-              dword_140404A6C[scaled_index_52 + 71506755] = dword_140404A6C[scaled_index_51 + 70736704];
-              dword_140404A6C[3 * g_15138B768 + 71359298] = -1;
-              scaled_index_53 = 9 * g_15138B768;
-              *(_QWORD *)&dword_140404A6C[scaled_index_53 + 71506756] = 0;
-              dword_140404A6C[scaled_index_53 + 71506758] = 0;
-              dword_140404A6C[3 * g_15138B768 + 71359299] = -1;
-              scaled_index_54 = 9 * g_15138B768;
-              *(_QWORD *)&dword_140404A6C[scaled_index_54 + 71506759] = 0;
-              dword_140404A6C[scaled_index_54 + 71506761] = 0;
-              ++g_15138B768;
-            }
-            while ( element_index < (int)g_1512DB764 );
-          }
-          remaining_count_5 = g_1510AB760;
-          for ( n = 0; n < (int)g_1510AB760; remaining_count_5 = g_1510AB760 )
-          {
-            integer_sum_2 = n++;
-            dword_140404A6C[integer_sum_2 + 70982462] = 0;
-          }
-          iteration_count_7 = 0;
-          if ( (int)g_15138B768 > 0 )
-          {
-            do
-            {
-              integer_sum_3 = iteration_count_7++;
-              dword_140404A6C[dword_140404A6C[3 * integer_sum_3 + 71179072] + 70982462] = 1;
-              dword_140404A6C[dword_140404A6C[3 * integer_sum_3 + 71179073] + 70982462] = 1;
-              dword_140404A6C[dword_140404A6C[3 * integer_sum_3 + 71179074] + 70982462] = 1;
-            }
-            while ( iteration_count_7 < (int)g_15138B768 );
-            remaining_count_5 = g_1510AB760;
-          }
-          element_index_2 = 0;
-          while ( element_index_2 < remaining_count_5 )
-          {
-            if ( dword_140404A6C[element_index_2 + 70982462] )
-            {
-              ++element_index_2;
-            }
-            else
-            {
-              g_1510AB760 = --remaining_count_5;
-              if ( element_index_2 >= remaining_count_5 )
-                break;
-              scaled_index_55 = 3LL * element_index_2;
-              dword_140404A6C[scaled_index_55 + 70687550] = dword_140404A6C[3 * remaining_count_5 + 70687550];
-              dword_140404A6C[scaled_index_55 + 70687551] = dword_140404A6C[3 * remaining_count_5 + 70687551];
-              dword_140404A6C[scaled_index_55 + 70687552] = dword_140404A6C[3 * remaining_count_5 + 70687552];
-              scaled_index_56 = 3LL * (int)g_1510AB760;
-              dword_140404A6C[scaled_index_55 + 70736702] = dword_140404A6C[3 * g_1510AB760 + 70736702];
-              dword_140404A6C[scaled_index_55 + 70736703] = dword_140404A6C[scaled_index_56 + 70736703];
-              dword_140404A6C[scaled_index_55 + 70736704] = dword_140404A6C[scaled_index_56 + 70736704];
-              scaled_index_57 = 3LL * (int)g_1510AB760;
-              dword_140404A6C[scaled_index_55 + 70785854] = dword_140404A6C[3 * g_1510AB760 + 70785854];
-              dword_140404A6C[scaled_index_55 + 70785855] = dword_140404A6C[scaled_index_57 + 70785855];
-              dword_140404A6C[scaled_index_55 + 70785856] = dword_140404A6C[scaled_index_57 + 70785856];
-              dword_140404A6C[scaled_index_55 + 70835006] = dword_140404A6C[3 * g_1510AB760 + 70835006];
-              dword_140404A6C[scaled_index_55 + 70835007] = dword_140404A6C[3 * g_1510AB760 + 70835007];
-              dword_140404A6C[scaled_index_55 + 70835008] = dword_140404A6C[3 * g_1510AB760 + 70835008];
-              scaled_index_58 = 3LL * (int)g_1510AB760;
-              dword_140404A6C[scaled_index_55 + 70884158] = dword_140404A6C[3 * g_1510AB760 + 70884158];
-              dword_140404A6C[scaled_index_55 + 70884159] = dword_140404A6C[scaled_index_58 + 70884159];
-              table_value_2 = dword_140404A6C[scaled_index_58 + 70884160];
-              iteration_count_8 = 0;
-              dword_140404A6C[scaled_index_55 + 70884160] = table_value_2;
-              dword_140404A6C[element_index_2 + 70933310] = dword_140404A6C[g_1510AB760 + 70933310];
-              dword_140404A6C[element_index_2 + 70982462] = dword_140404A6C[g_1510AB760 + 70982462];
-              remaining_count_5 = g_1510AB760;
-              if ( (int)g_15138B768 > 0 )
-              {
-                saved_element_index_2 = &g_15138B770;
-                do
-                {
-                  if ( *(saved_element_index_2 - 1) == remaining_count_5 )
-                  {
-                    *(saved_element_index_2 - 1) = element_index_2;
-                    remaining_count_5 = g_1510AB760;
-                  }
-                  if ( *saved_element_index_2 == remaining_count_5 )
-                  {
-                    *saved_element_index_2 = element_index_2;
-                    remaining_count_5 = g_1510AB760;
-                  }
-                  if ( saved_element_index_2[1] == remaining_count_5 )
-                  {
-                    saved_element_index_2[1] = element_index_2;
-                    remaining_count_5 = g_1510AB760;
-                  }
-                  ++iteration_count_8;
-                  saved_element_index_2 += 3;
-                }
-                while ( iteration_count_8 < (int)g_15138B768 );
-              }
-            }
-          }
-          masked_bits_15 = *(int *)((char *)&g_151E46224 + saved_float_word_2);
-          if ( (_DWORD)masked_bits_15 != -1 )
-            dword_140404A6C[6930 * masked_bits_15 + 83200503 + *(int *)((char *)&g_151E46228 + saved_float_word_2)] = -1;
-          ++g_16B27E3A8;
-          g_16B27E3A4 += remaining_count_5;
-          *(unsigned int *)((char *)&g_151E46224 + saved_float_word_2) = float_word;
-          *(unsigned int *)((char *)&g_151E46228 + saved_float_word_2) = float_word_2;
-          loword_result = LOWORD(g_151E46220) + 1;
-          dword_140404A6C[scaled_index + 83200503] = saved_state_word;
-          g_151E46220 = loword_result & 0x3FF;
-          if ( remaining_count_5 > 0 && (!g_16B27E3B0 || (int)g_16B27E3B0 > remaining_count_5) )
-            g_16B27E3B0 = remaining_count_5;
-          saved_remaining_count = g_16B27E3AC;
-          iteration_count_9 = 0;
-          if ( (int)g_16B27E3AC < remaining_count_5 )
-            saved_remaining_count = remaining_count_5;
-          g_16B27E3AC = saved_remaining_count;
-          if ( remaining_count_5 > 0 )
-          {
-            do
-            {
-              integer_sum_4 = iteration_count_9++;
-              HIBYTE(dword_140404A6C[integer_sum_4 + 70933310]) = 0;
-              dword_140404A6C[integer_sum_4 + 70966078] = -1;
-              remaining_count_5 = g_1510AB760;
-            }
-            while ( iteration_count_9 < (int)g_1510AB760 );
-          }
-          if ( (int)g_15138B768 > 0 )
-          {
-            running_total_5 = 0;
-            saved_scaled_value_3 = 0.0;
-            saved_iteration_count_2 = 0;
-            saved_scaled_value_4 = 0.0;
-            scaled_value_6 = 0.0;
-            scaled_value_7 = 0.0;
-            do
-            {
-              integer_sum_5 = lookup_index + 1;
-              scaled_index_72 = lookup_index + 1;
-              iteration_count_13 = lookup_index + 1;
-              if ( lookup_index + 1 < (int)g_15138B768 )
-              {
-                scaled_index_59 = 3LL * integer_sum_5;
-                state_address_20 = &dword_140404A6C[scaled_index_59 + 71310147];
-                running_total_6 = (_DWORD *)(((intptr_t)dword_140404A6C - 0x404a6cLL) + 36LL * integer_sum_5 + 290240376);
-                scratch_buffer[0] = (uint64)(uintptr_t)(running_total_6);
-                state_address_21 = &dword_140404A6C[scaled_index_59 + 71359297];
-                running_total_7 = 3LL * integer_sum_5;
-                state_address_22 = (_UNKNOWN *)((char *)&unk_1402F61A8 - scaled_index_59 * 4) - (_UNKNOWN *)&g_15143B770;
-                saved_running_total_3 = running_total_7;
-                saved_buffer_cursor = &dword_140404A6C[6 * integer_sum_5 + 71408450];
-                saved_state_address = state_address_22;
-                state_address_26 = &dword_140404A6C[scaled_index_59 + 71359297];
-                buffer_cursor_6 = saved_buffer_cursor;
-                do
-                {
-                  scaled_value_5 = scaled_value_7;
-                  saved_element_index_3 = LODWORD(saved_scaled_value_3);
-                  element_index_6 = LODWORD(saved_scaled_value_3);
-                  buffer_cursor_3 = (int *)&unk_1402F61A8;
-                  element_index_3 = 0;
-                  float_word_5 = LODWORD(scaled_value_7);
-                  element_index_4 = running_total_5;
-                  do
-                  {
-                    if ( dword_140404A6C[element_index_4 + 71359297] == -1 )
-                    {
-                      iteration_count_10 = 0;
-                      buffer_cursor_4 = state_address_21;
-                      do
-                      {
-                        if ( *buffer_cursor_4 == -1 )
-                        {
-                          loaded_word_5 = (int)dword_140404A6C[running_total_7 + 71179072 + *(int *)((char *)buffer_cursor_4 + state_address_22)];
-                          scaled_index_60 = 3LL * lookup_index;
-                          table_value_3 = (int)dword_140404A6C[element_index_3 + 71179072 + scaled_index_60];
-                          if ( dword_140404A6C[table_value_3 + 70933310] == dword_140404A6C[loaded_word_5 + 70933310] )
-                          {
-                            scaled_index_61 = (int)dword_140404A6C[scaled_index_60 + 71179072 + *buffer_cursor_3];
-                            scaled_index_62 = (int)*(buffer_cursor_4 - 180225);
-                            if ( dword_140404A6C[scaled_index_61 + 70933310] == dword_140404A6C[scaled_index_62 + 70933310] )
-                            {
-                              scaled_index_63 = 3 * loaded_word_5;
-                              if ( fabs(
-                                     *(float *)&dword_140404A6C[3 * table_value_3 + 70687550]
-                                   - *(float *)&dword_140404A6C[scaled_index_63 + 70687550]) < 0.000099999997
-                                && fabs(
-                                     *(float *)&dword_140404A6C[3 * table_value_3 + 70687551]
-                                   - *(float *)&dword_140404A6C[scaled_index_63 + 70687551]) < 0.000099999997
-                                && fabs(
-                                     *(float *)&dword_140404A6C[3 * table_value_3 + 70687552]
-                                   - *(float *)&dword_140404A6C[scaled_index_63 + 70687552]) < 0.000099999997
-                                && fabs(
-                                     *(float *)&dword_140404A6C[3 * scaled_index_61 + 70687550]
-                                   - *(float *)&dword_140404A6C[3 * scaled_index_62 + 70687550]) < 0.000099999997
-                                && fabs(
-                                     *(float *)&dword_140404A6C[3 * scaled_index_61 + 70687551]
-                                   - *(float *)&dword_140404A6C[3 * scaled_index_62 + 70687551]) < 0.000099999997
-                                && fabs(
-                                     *(float *)&dword_140404A6C[3 * scaled_index_61 + 70687552]
-                                   - *(float *)&dword_140404A6C[3 * scaled_index_62 + 70687552]) < 0.000099999997 )
-                              {
-                                dword_140404A6C[element_index_4 + 71359297] = iteration_count_13;
-                                dword_140404A6C[element_index_6 + 71408450] = (iteration_count_10 + 2) % 3;
-                                saved_float_word_4 = float_word_5;
-                                dword_140404A6C[float_word_5 + 71506753] = *(state_address_20 - 2);
-                                dword_140404A6C[saved_float_word_4 + 71506754] = *(state_address_20 - 1);
-                                dword_140404A6C[saved_float_word_4 + 71506755] = *state_address_20;
-                                LODWORD(saved_float_word_4) = saved_converted_vector;
-                                *buffer_cursor_4 = lookup_index;
-                                *saved_buffer_cursor = (element_index_4 + (int)saved_float_word_4) % 3;
-                                *(running_total_6 - 2) = dword_140404A6C[3 * lookup_index + 71310145];
-                                *(running_total_6 - 1) = dword_140404A6C[3 * lookup_index + 71310146];
-                                *running_total_6 = dword_140404A6C[3 * lookup_index + 71310147];
-                              }
-                            }
-                          }
-                          state_address_22 = saved_state_address;
-                          running_total_7 = saved_running_total_3;
-                        }
-                        ++iteration_count_10;
-                        saved_buffer_cursor += 2;
-                        running_total_6 += 3;
-                        ++buffer_cursor_4;
-                      }
-                      while ( iteration_count_10 < 3 );
-                      scaled_value_5 = *(float *)&float_word_5;
-                      saved_element_index_3 = element_index_6;
-                      running_total_6 = (_DWORD *)scratch_buffer[0];
-                      state_address_21 = state_address_26;
-                      saved_buffer_cursor = buffer_cursor_6;
-                    }
-                    saved_element_index_3 += 2;
-                    LODWORD(scaled_value_5) += 3;
-                    element_index_6 = saved_element_index_3;
-                    ++element_index_4;
-                    float_word_5 = LODWORD(scaled_value_5);
-                    ++element_index_3;
-                    ++buffer_cursor_3;
-                  }
-                  /* End of the three-entry table unk_1402F61A8. The original compares with the address of
-                     the symbol that follows it (dword_1402F61B4), which is not adjacent in this build. */
-                  while ( (__int64)buffer_cursor_3 < (__int64)((int *)&unk_1402F61A8 + 3) );
-                  running_total_7 += 3;
-                  saved_scaled_value_3 = scaled_value_6;
-                  saved_buffer_cursor += 6;
-                  ++iteration_count_13;
-                  running_total_6 += 9;
-                  saved_running_total_3 = running_total_7;
-                  state_address_21 += 3;
-                  buffer_cursor_6 = saved_buffer_cursor;
-                  state_address_22 -= 12LL;
-                  scratch_buffer[0] = (uint64)(uintptr_t)(running_total_6);
-                  state_address_20 += 3;
-                  state_address_26 = state_address_21;
-                  running_total_5 = saved_iteration_count_2;
-                  saved_state_address = state_address_22;
-                }
-                while ( iteration_count_13 < (int)g_15138B768 );
-                saved_float_word_3 = saved_converted_vector;
-                saved_scaled_value_4 = scaled_value_7;
-                integer_sum_5 = scaled_index_72;
-              }
-              LODWORD(saved_scaled_value_4) += 9;
-              LODWORD(saved_scaled_value_3) += 6;
-              running_total_5 += 3;
-              scaled_value_7 = saved_scaled_value_4;
-              saved_float_word_3 -= 3;
-              scaled_value_6 = saved_scaled_value_3;
-              lookup_index = integer_sum_5;
-              saved_iteration_count_2 = running_total_5;
-              saved_converted_vector = saved_float_word_3;
-            }
-            while ( integer_sum_5 < (int)g_15138B768 );
-            remaining_count_5 = g_1510AB760;
             saved_float_word_2 = saved_converted_vector_3;
             saved_state_word = state_word_6;
           }
-          element_index_5 = 0;
-          if ( (int)g_15138B768 > 0 )
-          {
-            running_total_8 = 0;
-            running_total_9 = 3;
-            do
-            {
-              dword_140404A6C[running_total_9 + 71408446] = dword_140404A6C[3 * element_index_5 + 71179072];
-              integer_difference_3 = running_total_9 - 2;
-              table_value_4 = dword_140404A6C[running_total_8 + 71359297];
-              if ( table_value_4 == -1 )
-              {
-                scaled_index_64 = dword_140404A6C[3 * element_index_5 + 71179072];
-              }
-              else
-              {
-                table_value_5 = dword_140404A6C[integer_difference_3 + 71408449];
-                if ( table_value_5 > 2 )
-                {
-                  dword_140404A6C[integer_difference_3 + 71408449] = 0;
-                  table_value_5 = 0;
-                  table_value_4 = dword_140404A6C[running_total_8 + 71359297];
-                }
-                scaled_index_64 = dword_140404A6C[3 * table_value_4 + 71179072 + table_value_5];
-              }
-              dword_140404A6C[running_total_9 + 71408447] = scaled_index_64;
-              dword_140404A6C[running_total_9 + 71408448] = dword_140404A6C[3 * element_index_5 + 71179073];
-              if ( dword_140404A6C[running_total_8 + 71359298] == -1 )
-              {
-                scaled_index_65 = dword_140404A6C[3 * element_index_5 + 71179073];
-              }
-              else
-              {
-                table_value_6 = dword_140404A6C[running_total_9 + 71408449];
-                if ( table_value_6 > 2 )
-                {
-                  dword_140404A6C[running_total_9 + 71408449] = 0;
-                  table_value_6 = 0;
-                }
-                scaled_index_65 = dword_140404A6C[3 * dword_140404A6C[running_total_8 + 71359298] + 71179072 + table_value_6];
-              }
-              dword_140404A6C[running_total_9 + 71408449] = scaled_index_65;
-              dword_140404A6C[running_total_9 + 71408450] = dword_140404A6C[3 * element_index_5 + 71179074];
-              if ( dword_140404A6C[running_total_8 + 71359299] == -1 )
-              {
-                scaled_index_66 = dword_140404A6C[3 * element_index_5 + 71179074];
-              }
-              else
-              {
-                table_value_7 = dword_140404A6C[running_total_9 + 71408451];
-                if ( table_value_7 > 2 )
-                {
-                  dword_140404A6C[running_total_9 + 71408451] = 0;
-                  table_value_7 = 0;
-                }
-                scaled_index_66 = dword_140404A6C[3 * dword_140404A6C[running_total_8 + 71359299] + 71179072 + table_value_7];
-              }
-              ++element_index_5;
-              dword_140404A6C[running_total_9 + 71408451] = scaled_index_66;
-              running_total_8 += 3;
-              running_total_9 += 6;
-            }
-            while ( element_index_5 < (int)g_15138B768 );
-            remaining_count_5 = g_1510AB760;
-          }
+          world_pack_voxel_adjacency();
+          remaining_count_5 = g_1510AB760;
           *(unsigned int *)((char *)&g_151E4622C + saved_float_word_2) = remaining_count_5;
-          iteration_count_11 = 0;
-          if ( remaining_count_5 > 0 )
-          {
-            record_byte_offset_8 = 0;
-            do
-            {
-              saved_record_byte_offset = record_byte_offset_8;
-              record_byte_offset_8 += 16;
-              integer_sum_6 = iteration_count_11++;
-              *(_QWORD *)&dword_140404A6C[saved_record_byte_offset + 70425406] = *(_QWORD *)&dword_140404A6C[3 * integer_sum_6 + 70687550];
-              dword_140404A6C[saved_record_byte_offset + 70425408] = dword_140404A6C[3 * integer_sum_6 + 70687552];
-              *(_QWORD *)&dword_140404A6C[saved_record_byte_offset + 70425409] = *(_QWORD *)&dword_140404A6C[3 * integer_sum_6 + 70736702];
-              dword_140404A6C[saved_record_byte_offset + 70425411] = dword_140404A6C[3 * integer_sum_6 + 70736704];
-              *(_QWORD *)&dword_140404A6C[saved_record_byte_offset + 70425412] = *(_QWORD *)&dword_140404A6C[3 * integer_sum_6 + 70785854];
-              dword_140404A6C[saved_record_byte_offset + 70425414] = dword_140404A6C[3 * integer_sum_6 + 70785856];
-              *(_QWORD *)&dword_140404A6C[saved_record_byte_offset + 70425415] = *(_QWORD *)&dword_140404A6C[3 * integer_sum_6 + 70835006];
-              dword_140404A6C[saved_record_byte_offset + 70425417] = dword_140404A6C[3 * integer_sum_6 + 70835008];
-              remaining_count_5 = g_1510AB760;
-            }
-            while ( iteration_count_11 < (int)g_1510AB760 );
-          }
+          world_pack_voxel_vertices(remaining_count_5);
           sub_140193FE0(0, saved_state_word, (__int64)&g_1510AB764, remaining_count_5 << 6);
           state_word_4 = g_15138B768;
-          integer_sum_7 = 0;
-          *(unsigned int *)((char *)&g_151E46230 + saved_float_word_2) = g_15138B768;
-          g_1513BB76C = 0;
-          LODWORD(masked_bits_16) = 0;
-          *(unsigned int *)((char *)&g_151E48E3C + saved_float_word_2) = 0;
-          for ( ii = 0; ii < 256; ++ii )
-          {
-            iteration_count_12 = 0;
-            *((_BYTE *)&dword_140404A6C[3 * (int)masked_bits_16 + 73994485] + saved_float_word_2) = ii;
-            *(unsigned int *)((char *)&dword_140404A6C[3 * *(unsigned int *)((char *)&g_151E48E3C + saved_float_word_2)
-                                                     + 73994486]
-                            + saved_float_word_2) = 0;
-            *(unsigned int *)((char *)&dword_140404A6C[3 * *(unsigned int *)((char *)&g_151E48E3C + saved_float_word_2)
-                                                     + 73994487]
-                            + saved_float_word_2) = integer_sum_7;
-            if ( state_word_4 > 0 )
-            {
-              state_address_23 = &g_15138B76C;
-              buffer_cursor_5 = &g_1513EB770;
-              do
-              {
-                if ( *buffer_cursor_5 == ii )
-                {
-                  scaled_index_67 = (int)(3 * integer_sum_7);
-                  *(_QWORD *)&dword_140404A6C[scaled_index_67 + 71228225] = *(_QWORD *)state_address_23;
-                  dword_140404A6C[scaled_index_67 + 71228227] = state_address_23[2];
-                  masked_bits_17 = *(int *)((char *)&g_151E48E3C + saved_float_word_2);
-                  state_word_4 = g_15138B768;
-                  integer_sum_7 = ++g_1513BB76C;
-                  ++*(unsigned int *)((char *)&dword_140404A6C[3 * masked_bits_17 + 73994486] + saved_float_word_2);
-                }
-                ++iteration_count_12;
-                ++buffer_cursor_5;
-                state_address_23 += 3;
-              }
-              while ( iteration_count_12 < state_word_4 );
-            }
-            masked_bits_16 = *(int *)((char *)&g_151E48E3C + saved_float_word_2);
-            if ( *(int *)((char *)&dword_140404A6C[3 * masked_bits_16 + 73994486] + saved_float_word_2) > 0 )
-            {
-              LODWORD(masked_bits_16) = masked_bits_16 + 1;
-              *(unsigned int *)((char *)&g_151E48E3C + saved_float_word_2) = masked_bits_16;
-            }
-          }
+          *(unsigned int *)((char *)&g_151E46230 + saved_float_word_2) = state_word_4;
+          world_group_voxel_triangles(
+              (uint32_t *)((char *)&g_151E48E3C + saved_float_word_2));
           sub_140193FE0(3, saved_state_word, (__int64)&g_1513BB770, 12 * state_word_4);
           sub_140193FE0(5, saved_state_word, (__int64)&g_15146B770, 24 * g_15138B768);
-          state_word_5 = g_15155CFB4;
-          *(unsigned int *)((char *)&g_151E49A44 + saved_float_word_2) = g_15155CFB4;
-          if ( state_word_5 > 0 )
-          {
-            remaining_count_6 = (unsigned int)state_word_5;
-            state_address_24 = (char *)&g_151E49A68 + saved_float_word_2;
-            state_address_25 = &g_15155CFD4;
-            do
-            {
-              scaled_index_68 = *(state_address_25 - 7);
-              table_value_8 = state_address_25[9];
-              state_address_25 += 20;
-              *((_DWORD *)state_address_24 - 7) = scaled_index_68;
-              scaled_index_69 = *(state_address_25 - 26);
-              *((_DWORD *)state_address_24 - 8) = 1;
-              *((_DWORD *)state_address_24 - 6) = scaled_index_69;
-              state_address_24 += 84;
-              *((_DWORD *)state_address_24 - 26) = *(state_address_25 - 25);
-              *((_DWORD *)state_address_24 - 25) = *(state_address_25 - 24);
-              *((_DWORD *)state_address_24 - 24) = *(state_address_25 - 23);
-              *((_DWORD *)state_address_24 - 23) = *(state_address_25 - 22);
-              *((_DWORD *)state_address_24 - 22) = *(state_address_25 - 21);
-              *((_DWORD *)state_address_24 - 21) = *(state_address_25 - 20);
-              *((_DWORD *)state_address_24 - 20) = *(state_address_25 - 19);
-              *((_DWORD *)state_address_24 - 19) = *(state_address_25 - 18);
-              *((_DWORD *)state_address_24 - 18) = *(state_address_25 - 17);
-              *((_DWORD *)state_address_24 - 17) = *(state_address_25 - 16);
-              *((_DWORD *)state_address_24 - 16) = *(state_address_25 - 15);
-              *((_DWORD *)state_address_24 - 15) = *(state_address_25 - 14);
-              scaled_index_70 = *(state_address_25 - 13);
-              *((_DWORD *)state_address_24 - 12) = table_value_8;
-              scaled_index_71 = *(state_address_25 - 10);
-              *((_DWORD *)state_address_24 - 14) = scaled_index_70;
-              *((_DWORD *)state_address_24 - 13) = *(state_address_25 - 12);
-              *((_DWORD *)state_address_24 - 11) = scaled_index_71;
-              *((_DWORD *)state_address_24 - 10) = *(state_address_25 - 9);
-              *((_DWORD *)state_address_24 - 9) = *(state_address_25 - 8);
-              --remaining_count_6;
-            }
-            while ( remaining_count_6 );
-          }
+          world_store_voxel_mesh_parts(
+              (uint32_t *)((char *)&g_151E49A44 + saved_float_word_2));
         }
         else
         {
@@ -5461,7 +3351,6 @@ LABEL_91:
   }
   return 0; /* compatibility result discarded by all reviewed callers */
 }
-#undef unused_frame_slot_0
 #undef scaled_value_6
 #undef scaled_value_7
 #undef element_index_6
@@ -8280,365 +6169,9 @@ LABEL_137:
 //----- (0000000140022DF0) ----------------------------------------------------
 double            sub_140022DF0(int a1, int a2)
 {
-  __int64 element_index;
-  __int64 human_record_offset;
-  __int64 float_word;
-  __int64 input_value;
-  unsigned int table_value;
-  unsigned int comparison_result;
-  unsigned int table_value_2;
-  __int64 saved_comparison_result;
-  __int64 lookup_index;
-  __int64 table_value_3;
-  unsigned int running_total;
-  int table_value_4;
-  __int64 scaled_index;
-  __int64 record_word_offset;
-  __int64 record_word_offset_2;
-  unsigned int masked_bits;
-  float weighted_sum;
-  unsigned int masked_bits_2;
-  float weighted_sum_2;
-  __int64 scaled_index_2;
-  __int64 scaled_index_3;
-  __int64 scaled_index_4;
-  float weighted_sum_3;
-  float weighted_sum_4;
-  float weighted_sum_5;
-  unsigned int masked_bits_3;
-  __int64 scaled_index_5;
-  float weighted_sum_6;
-  float weighted_sum_7;
-  float weighted_sum_8;
-  float square_root;
-  float scaled_ratio;
-  float scaled_ratio_2;
-  float scaled_ratio_3;
-  __int64 table_value_5;
-  __int64 scaled_index_6;
-  __int64 scaled_index_7;
-  float weighted_sum_9;
-  float state_address;
-  float weighted_sum_10;
-  float weighted_sum_11;
-  float weighted_sum_12;
-  float weighted_sum_13;
-  float weighted_sum_14;
-  unsigned int masked_bits_4;
-  unsigned int masked_bits_5;
-  float combined_products;
-  float combined_products_2;
-  float weighted_sum_15;
-  float weighted_sum_16;
-  float combined_products_3;
-  float combined_products_4;
-  float combined_products_5;
-  __int64 scaled_index_8;
-  float weighted_sum_17;
-  float state_address_2;
-  float state_address_3;
-  float weighted_sum_18;
-  float weighted_sum_19;
-  float component_sum;
-  float weighted_sum_20;
-  float weighted_sum_21;
-  __int64 scaled_index_9;
-  __int64 scaled_index_10;
-  __int64 scaled_index_11;
-  __int64 scaled_index_12;
-  __int64 scaled_index_13;
-  __int64 scaled_index_14;
-  __int64 scaled_index_15;
-  __int64 scaled_index_16;
-  __int64 scaled_index_17;
-  __int64 scaled_index_18;
-  __int64 scaled_index_19;
-  __int64 scaled_index_20;
-  __int64 scaled_index_21;
-  __int64 scaled_index_22;
-  __int64 scaled_index_23;
-  __int64 scaled_index_24;
-  double result;
-  unsigned int running_total_2;
-  int scaled_index_25;
-  int table_value_6;
-  unsigned int scaled_index_26;
-  /* Stack locals keep their original frame adjacency (see frameify.py). */
-  _Alignas(16) unsigned char sr_frame_140022DF0[16];
-#define lookup_index_2 (*(__int64 (*))(void *)(sr_frame_140022DF0 + 0)) /* [rsp+120h] */
-#define scaled_index_27 (*(__int64 (*))(void *)(sr_frame_140022DF0 + 8)) /* [rsp+128h] */
-
-  element_index = 0;
-  human_record_offset = 7166LL * a1;
-  float_word = a1;
-  input_value = a2;
-  table_value = dword_140404A6C[human_record_offset + 280658445];
-  comparison_result = table_value == 1;
-  if ( table_value == 2 )
-  {
-    comparison_result = 2;
-  }
-  else if ( table_value == 3 )
-  {
-    comparison_result = 3;
-  }
-  table_value_2 = dword_140404A6C[human_record_offset + 280658439];
-  saved_comparison_result = comparison_result + 8;
-  if ( table_value_2 != 1 )
-    saved_comparison_result = comparison_result;
-  lookup_index = (unsigned int)saved_comparison_result;
-  table_value_3 = (int)dword_140404A6C[saved_comparison_result + 283827638];
-  running_total = dword_140404A6C[908 * table_value_3 + 178527465];
-  if ( (int)dword_140404A6C[human_record_offset + 280658447] > 0 )
-    running_total += dword_140404A6C[908 * dword_140404A6C[2 * table_value_2 + 16 + 283827638] + 178527465];
-  table_value_4 = dword_140404A6C[human_record_offset + 280658449];
-  if ( table_value_4 > 0 )
-    running_total += dword_140404A6C[908 * dword_140404A6C[table_value_4 + 2 * table_value_2 + 283827657] + 178527465];
-  scaled_index = 908 * input_value;
-  lookup_index_2 = input_value;
-  scaled_index_27 = 908 * input_value;
-  if ( dword_140404A6C[908 * input_value + 178527465] != running_total )
-  {
-    dword_140404A6C[scaled_index + 178527465] = running_total;
-    dword_140404A6C[scaled_index + 178527462] = 8;
-    dword_140404A6C[scaled_index + 178527475] = dword_140404A6C[908 * table_value_3 + 178527465];
-    dword_140404A6C[scaled_index + 178527484] = table_value_3;
-  }
-  record_word_offset = 344LL * a1;
-  record_word_offset_2 = 240LL * a1;
-  *(float *)&masked_bits = *(float *)&dword_140404A6C[record_word_offset + 284956344]
-                 - (float)(*(float *)&dword_140404A6C[record_word_offset + 284956350] * 0.125);
-  weighted_sum = *(float *)&dword_140404A6C[record_word_offset + 284956351] * 0.125;
-  dword_140404A6C[record_word_offset_2 + 23875734] = dword_140404A6C[record_word_offset + 284956345];
-  dword_140404A6C[record_word_offset_2 + 23875735] = dword_140404A6C[record_word_offset + 284956346];
-  dword_140404A6C[record_word_offset_2 + 23875733] = masked_bits;
-  *(float *)&masked_bits_2 = *(float *)&dword_140404A6C[record_word_offset_2 + 23875734] - weighted_sum;
-  weighted_sum_2 = *(float *)&dword_140404A6C[record_word_offset + 284956352] * 0.125;
-  dword_140404A6C[record_word_offset_2 + 23875734] = masked_bits_2;
-  *(float *)&dword_140404A6C[record_word_offset_2 + 23875735] = *(float *)&dword_140404A6C[record_word_offset_2 + 23875735] - weighted_sum_2;
-  do
-  {
-    scaled_index_2 = 25 * element_index;
-    scaled_index_3 = record_word_offset * 4 + 84 * element_index;
-    scaled_index_4 = record_word_offset_2 * 4 + 36 * element_index;
-    weighted_sum_3 = *(float *)((char *)&g_18430A564 + scaled_index_3);
-    weighted_sum_4 = *(float *)((char *)&g_18430A568 + scaled_index_3);
-    weighted_sum_5 = *(float *)((char *)&g_18430A56C + scaled_index_3);
-    *(unsigned int *)((char *)&g_145F18D80 + scaled_index_4) = *(unsigned int *)((char *)&g_18430A558
-                                                                                  + scaled_index_3);
-    *(unsigned int *)((char *)&g_145F18D84 + scaled_index_4) = *(unsigned int *)((char *)&g_18430A55C
-                                                                                  + scaled_index_3);
-    *(unsigned int *)((char *)&g_145F18D88 + scaled_index_4) = *(unsigned int *)((char *)&g_18430A560
-                                                                                  + scaled_index_3);
-    masked_bits_3 = *(unsigned int *)((char *)&g_18430A570 + scaled_index_3);
-    *(float *)((char *)&g_145F18D8C + scaled_index_4) = weighted_sum_3;
-    *(float *)((char *)&g_145F18D90 + scaled_index_4) = weighted_sum_4;
-    *(float *)((char *)&g_145F18D94 + scaled_index_4) = weighted_sum_5;
-    *(unsigned int *)((char *)&g_145F18D98 + scaled_index_4) = masked_bits_3;
-    *(unsigned int *)((char *)&g_145F18D9C + scaled_index_4) = *(unsigned int *)((char *)&g_18430A574
-                                                                                  + scaled_index_3);
-    *(unsigned int *)((char *)&g_145F18DA0 + scaled_index_4) = *(unsigned int *)((char *)&g_18430A578
-                                                                                  + scaled_index_3);
-    if ( !element_index )
-      goto LABEL_38;
-    scaled_index_5 = 786828 * lookup_index + 24 * element_index;
-    weighted_sum_6 = *(float *)((char *)&g_166A649D8 + scaled_index_5);
-    weighted_sum_7 = *(float *)((char *)&g_166A649DC + scaled_index_5);
-    weighted_sum_8 = *(float *)((char *)&g_166A649E0 + scaled_index_5);
-    if ( (unsigned __int64)(element_index - 1) <= 1 )
-      weighted_sum_7 = 0.25;
-    if ( element_index == 10 || element_index == 13 )
-      weighted_sum_7 = 0.125;
-    if ( (unsigned __int64)(element_index - 5) <= 1 || (unsigned __int64)(element_index - 8) <= 1 )
-    {
-      square_root = fsqrt((float)((float)(weighted_sum_7 * weighted_sum_7) + (float)(weighted_sum_6 * weighted_sum_6)) + (float)(weighted_sum_8 * weighted_sum_8));
-      if ( square_root == 0.0 )
-      {
-        scaled_ratio = 0.0;
-        scaled_ratio_2 = 0.0;
-        scaled_ratio_3 = 0.0;
-      }
-      else
-      {
-        scaled_ratio = weighted_sum_6 * (float)(1.0 / square_root);
-        scaled_ratio_2 = weighted_sum_7 * (float)(1.0 / square_root);
-        scaled_ratio_3 = weighted_sum_8 * (float)(1.0 / square_root);
-      }
-      weighted_sum_6 = scaled_ratio * 0.328125;
-      weighted_sum_7 = scaled_ratio_2 * 0.328125;
-      weighted_sum_8 = scaled_ratio_3 * 0.328125;
-    }
-    if ( element_index == 4 )
-    {
-      weighted_sum_6 = -0.1875;
-    }
-    else
-    {
-      if ( element_index != 7 )
-        goto LABEL_31;
-      weighted_sum_6 = 0.1875;
-    }
-    weighted_sum_7 = 0.125;
-LABEL_31:
-    table_value_5 = (int)dword_140404A6C[scaled_index_2 + 282486045];
-    scaled_index_6 = record_word_offset_2 * 4 + 36 * table_value_5;
-    scaled_index_7 = 3 * (element_index + 80 * float_word);
-    weighted_sum_9 = *(float *)((char *)&g_145F18D90 + scaled_index_6);
-    state_address = (float)(weighted_sum_8 * *(float *)((char *)&g_145F18D98 + scaled_index_6))
-        + (float)(weighted_sum_6 * *(float *)((char *)&g_145F18D80 + scaled_index_6));
-    weighted_sum_10 = *(float *)((char *)&g_145F18D94 + scaled_index_6);
-    weighted_sum_11 = *(float *)((char *)&g_145F18D88 + scaled_index_6);
-    weighted_sum_12 = weighted_sum_8 * *(float *)((char *)&g_145F18D9C + scaled_index_6);
-    weighted_sum_13 = weighted_sum_6 * *(float *)((char *)&g_145F18D84 + scaled_index_6);
-    weighted_sum_14 = weighted_sum_8 * *(float *)((char *)&g_145F18DA0 + scaled_index_6);
-    *(float *)&dword_140404A6C[scaled_index_7 + 23875733] = state_address
-                                               + (float)((float)(weighted_sum_7
-                                                               * *(float *)((char *)&g_145F18D8C + scaled_index_6))
-                                                       + *(float *)&dword_140404A6C[240 * float_word + 23875733 + 3 * table_value_5]);
-    *(float *)&dword_140404A6C[scaled_index_7 + 23875734] = (float)(weighted_sum_12 + weighted_sum_13)
-                                               + (float)((float)(weighted_sum_7 * weighted_sum_9)
-                                                       + *(float *)&dword_140404A6C[240 * float_word + 23875734 + 3 * table_value_5]);
-    *(float *)&dword_140404A6C[scaled_index_7 + 23875735] = (float)((float)(weighted_sum_6 * weighted_sum_11) + weighted_sum_14)
-                                               + (float)((float)(weighted_sum_7 * weighted_sum_10)
-                                                       + *(float *)&dword_140404A6C[240 * float_word + 23875735 + 3 * table_value_5]);
-    if ( element_index == 4 || element_index == 7 )
-    {
-      *(float *)&masked_bits_4 = (float)(weighted_sum_4 * 0.1640625) + *(float *)((char *)&g_18430A550 + scaled_index_3);
-      *(float *)&masked_bits_5 = (float)(weighted_sum_5 * 0.1640625) + *(float *)((char *)&g_18430A554 + scaled_index_3);
-      *(float *)&dword_140404A6C[240 * float_word + 23875733 + 3 * element_index] = (float)(weighted_sum_3 * 0.1640625)
-                                                               + *(float *)((char *)&g_18430A54C + scaled_index_3);
-      dword_140404A6C[240 * float_word + 23875734 + 3 * element_index] = masked_bits_4;
-      dword_140404A6C[240 * float_word + 23875735 + 3 * element_index] = masked_bits_5;
-    }
-    combined_products = *(float *)&dword_140404A6C[25 * table_value_5 + 282486050] - *(float *)&dword_140404A6C[25 * table_value_5 + 282486047];
-    combined_products_2 = *(float *)&dword_140404A6C[25 * table_value_5 + 282486051] - *(float *)&dword_140404A6C[25 * table_value_5 + 282486048];
-    if ( element_index == 12 || element_index == 15 )
-    {
-      combined_products_2 = combined_products_2 - 0.0625;
-      combined_products = combined_products - 0.09375;
-    }
-    weighted_sum_15 = *(float *)((char *)&g_145F18D94 + scaled_index_6);
-    weighted_sum_16 = *(float *)((char *)&g_145F18DA0 + scaled_index_6);
-    combined_products_3 = *(float *)&dword_140404A6C[scaled_index_2 + 282486050] - combined_products;
-    combined_products_4 = *(float *)&dword_140404A6C[scaled_index_2 + 282486049]
-        - (float)(*(float *)&dword_140404A6C[25 * table_value_5 + 282486049] - *(float *)&dword_140404A6C[25 * table_value_5 + 282486046]);
-    combined_products_5 = *(float *)&dword_140404A6C[scaled_index_2 + 282486051] - combined_products_2;
-    scaled_index_8 = human_record_offset * 4 + 312 * element_index;
-    weighted_sum_17 = combined_products_3 * *(float *)((char *)&g_145F18D90 + scaled_index_6);
-    state_address_2 = (float)(*(float *)((char *)&g_145F18D9C + scaled_index_6) * combined_products_5)
-        + (float)(*(float *)((char *)&g_145F18D84 + scaled_index_6) * combined_products_4);
-    state_address_3 = (float)((float)(combined_products_5 * *(float *)((char *)&g_145F18D98 + scaled_index_6))
-                + (float)(combined_products_4 * *(float *)((char *)&g_145F18D80 + scaled_index_6)))
-        + (float)((float)(combined_products_3 * *(float *)((char *)&g_145F18D8C + scaled_index_6))
-                + *(float *)&dword_140404A6C[240 * float_word + 23875733 + 3 * table_value_5]);
-    weighted_sum_18 = *(float *)((char *)&g_145F18D88 + scaled_index_6) * combined_products_4;
-    *(float *)&dword_140404A6C[240 * float_word + 23875733 + 3 * element_index] = state_address_3;
-    weighted_sum_19 = weighted_sum_17 + *(float *)&dword_140404A6C[240 * float_word + 23875734 + 3 * table_value_5];
-    *(float *)((char *)&g_18329E64C + scaled_index_8) = state_address_3;
-    component_sum = state_address_2 + weighted_sum_19;
-    *(float *)&dword_140404A6C[240 * float_word + 23875734 + 3 * element_index] = component_sum;
-    weighted_sum_20 = (float)(weighted_sum_15 * combined_products_3) + *(float *)&dword_140404A6C[240 * float_word + 23875735 + 3 * table_value_5];
-    *(float *)((char *)&g_18329E650 + scaled_index_8) = component_sum;
-    weighted_sum_21 = (float)((float)(weighted_sum_16 * combined_products_5) + weighted_sum_18) + weighted_sum_20;
-    *(float *)&dword_140404A6C[240 * float_word + 23875735 + 3 * element_index] = weighted_sum_21;
-    *(float *)((char *)&g_18329E654 + scaled_index_8) = weighted_sum_21;
-LABEL_38:
-    ++element_index;
-  }
-  while ( element_index < 16 );
-  scaled_index_9 = 240 * float_word;
-  dword_140404A6C[scaled_index_9 + 23875685] = dword_140404A6C[196707 * lookup_index + 161054680];
-  dword_140404A6C[scaled_index_9 + 23875686] = dword_140404A6C[196707 * lookup_index + 161054681];
-  dword_140404A6C[scaled_index_9 + 23875687] = dword_140404A6C[196707 * lookup_index + 161054682];
-  scaled_index_10 = 240 * float_word;
-  dword_140404A6C[scaled_index_10 + 23875688] = dword_140404A6C[196707 * lookup_index + 161054686];
-  dword_140404A6C[scaled_index_10 + 23875689] = dword_140404A6C[196707 * lookup_index + 161054687];
-  dword_140404A6C[scaled_index_10 + 23875690] = dword_140404A6C[196707 * lookup_index + 161054688];
-  scaled_index_11 = 240 * float_word;
-  dword_140404A6C[scaled_index_11 + 23875691] = dword_140404A6C[196707 * lookup_index + 161054692];
-  dword_140404A6C[scaled_index_11 + 23875692] = dword_140404A6C[196707 * lookup_index + 161054693];
-  dword_140404A6C[scaled_index_11 + 23875693] = dword_140404A6C[196707 * lookup_index + 161054694];
-  scaled_index_12 = 240 * float_word;
-  dword_140404A6C[scaled_index_12 + 23875694] = dword_140404A6C[196707 * lookup_index + 161054698];
-  dword_140404A6C[scaled_index_12 + 23875695] = dword_140404A6C[196707 * lookup_index + 161054699];
-  dword_140404A6C[scaled_index_12 + 23875696] = dword_140404A6C[196707 * lookup_index + 161054700];
-  scaled_index_13 = 240 * float_word;
-  dword_140404A6C[scaled_index_13 + 23875697] = dword_140404A6C[196707 * lookup_index + 161054704];
-  dword_140404A6C[scaled_index_13 + 23875698] = dword_140404A6C[196707 * lookup_index + 161054705];
-  dword_140404A6C[scaled_index_13 + 23875699] = dword_140404A6C[196707 * lookup_index + 161054706];
-  scaled_index_14 = 240 * float_word;
-  dword_140404A6C[scaled_index_14 + 23875700] = dword_140404A6C[196707 * lookup_index + 161054710];
-  dword_140404A6C[scaled_index_14 + 23875701] = dword_140404A6C[196707 * lookup_index + 161054711];
-  dword_140404A6C[scaled_index_14 + 23875702] = dword_140404A6C[196707 * lookup_index + 161054712];
-  scaled_index_15 = 240 * float_word;
-  dword_140404A6C[scaled_index_15 + 23875703] = dword_140404A6C[196707 * lookup_index + 161054716];
-  dword_140404A6C[scaled_index_15 + 23875704] = dword_140404A6C[196707 * lookup_index + 161054717];
-  dword_140404A6C[scaled_index_15 + 23875705] = dword_140404A6C[196707 * lookup_index + 161054718];
-  scaled_index_16 = 240 * float_word;
-  dword_140404A6C[scaled_index_16 + 23875706] = dword_140404A6C[196707 * lookup_index + 161054722];
-  dword_140404A6C[scaled_index_16 + 23875707] = dword_140404A6C[196707 * lookup_index + 161054723];
-  dword_140404A6C[scaled_index_16 + 23875708] = dword_140404A6C[196707 * lookup_index + 161054724];
-  scaled_index_17 = 240 * float_word;
-  dword_140404A6C[scaled_index_17 + 23875709] = dword_140404A6C[196707 * lookup_index + 161054728];
-  dword_140404A6C[scaled_index_17 + 23875710] = dword_140404A6C[196707 * lookup_index + 161054729];
-  dword_140404A6C[scaled_index_17 + 23875711] = dword_140404A6C[196707 * lookup_index + 161054730];
-  scaled_index_18 = 240 * float_word;
-  dword_140404A6C[scaled_index_18 + 23875712] = dword_140404A6C[196707 * lookup_index + 161054734];
-  dword_140404A6C[scaled_index_18 + 23875713] = dword_140404A6C[196707 * lookup_index + 161054735];
-  dword_140404A6C[scaled_index_18 + 23875714] = dword_140404A6C[196707 * lookup_index + 161054736];
-  scaled_index_19 = 240 * float_word;
-  dword_140404A6C[scaled_index_19 + 23875715] = dword_140404A6C[196707 * lookup_index + 161054740];
-  dword_140404A6C[scaled_index_19 + 23875716] = dword_140404A6C[196707 * lookup_index + 161054741];
-  dword_140404A6C[scaled_index_19 + 23875717] = dword_140404A6C[196707 * lookup_index + 161054742];
-  scaled_index_20 = 240 * float_word;
-  dword_140404A6C[scaled_index_20 + 23875718] = dword_140404A6C[196707 * lookup_index + 161054746];
-  dword_140404A6C[scaled_index_20 + 23875719] = dword_140404A6C[196707 * lookup_index + 161054747];
-  dword_140404A6C[scaled_index_20 + 23875720] = dword_140404A6C[196707 * lookup_index + 161054748];
-  scaled_index_21 = 240 * float_word;
-  dword_140404A6C[scaled_index_21 + 23875721] = dword_140404A6C[196707 * lookup_index + 161054752];
-  dword_140404A6C[scaled_index_21 + 23875722] = dword_140404A6C[196707 * lookup_index + 161054753];
-  dword_140404A6C[scaled_index_21 + 23875723] = dword_140404A6C[196707 * lookup_index + 161054754];
-  scaled_index_22 = 240 * float_word;
-  dword_140404A6C[scaled_index_22 + 23875724] = dword_140404A6C[196707 * lookup_index + 161054758];
-  dword_140404A6C[scaled_index_22 + 23875725] = dword_140404A6C[196707 * lookup_index + 161054759];
-  dword_140404A6C[scaled_index_22 + 23875726] = dword_140404A6C[196707 * lookup_index + 161054760];
-  scaled_index_23 = 240 * float_word;
-  dword_140404A6C[scaled_index_23 + 23875727] = dword_140404A6C[196707 * lookup_index + 161054764];
-  dword_140404A6C[scaled_index_23 + 23875728] = dword_140404A6C[196707 * lookup_index + 161054765];
-  dword_140404A6C[scaled_index_23 + 23875729] = dword_140404A6C[196707 * lookup_index + 161054766];
-  scaled_index_24 = 240 * float_word;
-  dword_140404A6C[scaled_index_24 + 23875730] = dword_140404A6C[196707 * lookup_index + 161054770];
-  dword_140404A6C[scaled_index_24 + 23875731] = dword_140404A6C[196707 * lookup_index + 161054771];
-  dword_140404A6C[scaled_index_24 + 23875732] = dword_140404A6C[196707 * lookup_index + 161054772];
-  glBindBufferBase(35982, 0, dword_140404A6C[2 * dword_140404A6C[lookup_index_2 + 283790166] + 283793813]);
-  result = sub_14011E730(a1, lookup_index);
-  running_total_2 = dword_140404A6C[908 * dword_140404A6C[lookup_index + 283827638] + 178527465];
-  if ( (int)dword_140404A6C[human_record_offset + 280658447] > 0 )
-  {
-    scaled_index_25 = 2 * dword_140404A6C[human_record_offset + 280658439] + 16;
-    glBindBufferRange(35982,
-      0,
-      dword_140404A6C[2 * dword_140404A6C[lookup_index_2 + 283790166] + 283793813],
-      (int)(12 * running_total_2 * dword_140404A6C[scaled_index_27 + 178527462]),
-      (int)(12 * dword_140404A6C[scaled_index_27 + 178527462] * dword_140404A6C[908 * dword_140404A6C[scaled_index_25 + 283827638] + 178527465]));
-    result = sub_14011E730(a1, scaled_index_25);
-    running_total_2 += dword_140404A6C[908 * dword_140404A6C[scaled_index_25 + 283827638] + 178527465];
-  }
-  table_value_6 = dword_140404A6C[human_record_offset + 280658449];
-  if ( table_value_6 > 0 )
-  {
-    scaled_index_26 = table_value_6 + 2 * dword_140404A6C[human_record_offset + 280658439];
-    glBindBufferRange(35982,
-      0,
-      dword_140404A6C[2 * dword_140404A6C[lookup_index_2 + 283790166] + 283793813],
-      (int)(12 * running_total_2 * dword_140404A6C[scaled_index_27 + 178527462]),
-      (int)(12 * dword_140404A6C[scaled_index_27 + 178527462] * dword_140404A6C[908 * dword_140404A6C[scaled_index_26 + 283827657] + 178527465]));
-    return sub_14011E730(a1, scaled_index_26 + 19);
-  }
-  return result;
+  model_skin_character(a1, a2);
+  return 0.0;
 }
-#undef lookup_index_2
-#undef scaled_index_27
 
 //----- (0000000140037FE0) ----------------------------------------------------
 void sub_140037FE0()
@@ -9680,81 +7213,8 @@ LABEL_41:
 //----- (00000001400A63E0) ----------------------------------------------------
 __int64 sub_1400A63E0()
 {
-       char *source_text;
-  char *destination_text;
-  bool comparison_result;
-  _QWORD *state_address;
-  char *destination_text_2;
-       char *graphics_query_result;
-       char *graphics_query_result_2;
-       char *graphics_query_result_3;
-  char *destination_text_3;
-  _WORD *state_address_2;
-  int call_result;
-  char *destination_text_4;
-  char *destination_text_5;
-  __int64 unused_local;
-  /* Stack locals keep their original frame adjacency (see frameify.py). */
-  _Alignas(16) unsigned char sr_frame_1400A63E0[4112];
-#define source_text_2 (*(char (*)[4096])(void *)(sr_frame_1400A63E0 + 0)) /* [rsp+10h] */
-#define unused_frame_slot_4096 (*(__int64 (*))(void *)(sr_frame_1400A63E0 + 4096)) /* [rsp+1010h] */
-
-  LOBYTE(g_154151240) = 0;
-  source_text = (     char *)sub_140198E51();
-  destination_text = (char *)&g_15415123C + 3;
-  do
-    comparison_result = *++destination_text == 0;
-  while ( !comparison_result );
-  strcpy(destination_text, source_text);
-  state_address = (_QWORD *)((char *)&g_15415123C + 3);
-  do
-  {
-    comparison_result = *((_BYTE *)state_address + 1) == 0;
-    state_address = (_QWORD *)((char *)state_address + 1);
-  }
-  while ( !comparison_result );
-  destination_text_2 = (char *)&g_15415123C + 3;
-  *state_address = 0x7469622D343620LL;
-  do
-    comparison_result = *++destination_text_2 == 0;
-  while ( !comparison_result );
-  strcpy(destination_text_2, "\n\n");
-  graphics_query_result = (     char *)glGetString(7936);
-  graphics_query_result_2 = (     char *)glGetString(7937);
-  graphics_query_result_3 = (     char *)glGetString(7938);
-  crt_sprintf(source_text_2, "GL_VENDOR: %s\nGL_RENDERER: %s\nGL_VERSION: %s\n", graphics_query_result, graphics_query_result_2, graphics_query_result_3);
-  destination_text_3 = (char *)&g_15415123C + 3;
-  do
-    comparison_result = *++destination_text_3 == 0;
-  while ( !comparison_result );
-  strcpy(destination_text_3, source_text_2);
-  state_address_2 = (_WORD *)((char *)&g_15415123C + 3);
-  do
-  {
-    comparison_result = *((_BYTE *)state_address_2 + 1) == 0;
-    state_address_2 = (_WORD *)((char *)state_address_2 + 1);
-  }
-  while ( !comparison_result );
-  *state_address_2 = 10;
-  call_result = sub_140198EB1();
-  crt_sprintf(source_text_2, "RAM: %d MB\n", call_result);
-  destination_text_4 = (char *)&g_15415123C + 3;
-  do
-    comparison_result = *++destination_text_4 == 0;
-  while ( !comparison_result );
-  strcpy(destination_text_4, source_text_2);
-  if ( (unsigned int)sub_140198EAB() )
-  {
-    destination_text_5 = (char *)&g_15415123C + 3;
-    do
-      comparison_result = *++destination_text_5 == 0;
-    while ( !comparison_result );
-    strcpy(destination_text_5, "SSE2\n");
-  }
-  return sub_140198EA5(); /* 0x1400A6580: the result of this call is still in rax at the exit */
+  return (unsigned)render_copy_diagnostics();
 }
-#undef source_text_2
-#undef unused_frame_slot_4096
 
 //----- (00000001400D6B60) ----------------------------------------------------
 int                sub_1400D6B60(float *a1, float *a2, float *a3, __int64 a4, float *a5, float *a6)

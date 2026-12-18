@@ -1,3 +1,4 @@
+#include "gl_loader.h"
 #include "gl_proc.h"
 #include "memory.h"
 #include <stdint.h>
@@ -23,4 +24,34 @@ long long gl_proc_resolve(const char *name)
             return resolved;
     }
     return GetProcAddress((void *)(uintptr_t)SR_GLOBAL(uint64_t, 0x144980D88ULL), name);
+}
+
+/* 0x14010E030. Load the Windows GL module and install the WGL resolver. */
+int gl_proc_open_module(void)
+{
+    extern void *LoadLibraryW(const uint16_t *name);
+    static const uint16_t library[] = {'o','p','e','n','g','l','3','2','.','d','l','l',0};
+
+    void *module = LoadLibraryW(library);
+    SR_GLOBAL(uint64_t, 0x144980D88ULL) = (uintptr_t)module;
+    if (!module)
+        return 0;
+    long long hook = GetProcAddress(module, "wglGetProcAddress");
+    SR_GLOBAL(uint64_t, 0x144980D90ULL) = (uint64_t)hook;
+    return hook != 0;
+}
+
+/* 0x1400A6670. Hold a module reference while initializing the GL tables. */
+int gl_initialize_windows(void)
+{
+    extern int FreeLibrary(void *module);
+    if (!gl_proc_open_module())
+        return 0;
+    int result = gl_initialize(gl_proc_resolve);
+    uint64_t *module = &SR_GLOBAL(uint64_t, 0x144980D88ULL);
+    if (*module) {
+        FreeLibrary((void *)(uintptr_t)*module);
+        *module = 0;
+    }
+    return result;
 }

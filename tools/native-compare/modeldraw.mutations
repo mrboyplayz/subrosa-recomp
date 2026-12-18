@@ -1,16 +1,24 @@
 model not reset at the end
+       0x1A724E6C0) from the matrices the camera holds. */
     camera_reset_model();
 ----
+       0x1A724E6C0) from the matrices the camera holds. */
     (void)0;
 ====
 size applied to one axis only
     camera_scale_model(size, size, size);
+    glUniformMatrix4fv
 ----
     camera_scale_model(size, 1.0f, 1.0f);
+    glUniformMatrix4fv
 ====
 position and rotation swapped
+    const ModelMesh *mesh = &model_meshes[model];
+
     camera_set_model(position, rotation);
 ----
+    const ModelMesh *mesh = &model_meshes[model];
+
     camera_set_model(rotation, position);
 ====
 buffer table stride halved
@@ -39,22 +47,58 @@ mesh indexed through the table
     const ModelMesh *mesh = &model_meshes[model_mesh(model)];
 ====
 buffer not unbound
+    glDisableVertexAttribArray(0);
     glBindBuffer(0x8892, 0);
+    /* The original's
 ----
-    (void)0;
+    glDisableVertexAttribArray(0);
+    /* The original's
 ====
 attribute left enabled
+    glDrawArrays(4, 0, 3 * mesh->triangle_count);
     glDisableVertexAttribArray(0);
 ----
-    (void)0;
+    glDrawArrays(4, 0, 3 * mesh->triangle_count);
 ====
 uniform uploaded before the model is set
     glUniformMatrix4fv(renderer_ui_matrix_uniform, 1, 0, renderer_camera->model_view_projection);
-    glBindBuffer
+    glBindBuffer(0x8892, (GLuint)model_vertex_buffer(model));
 ----
-    glBindBuffer
+    glBindBuffer(0x8892, (GLuint)model_vertex_buffer(model));
 ====
 no draw
     glDrawArrays(4, 0, 3 * mesh->triangle_count);
 ----
     (void)0;
+====
+indexed draw binds no index buffer
+    glBindBuffer(0x8893, mesh->index_buffer);
+----
+    glBindBuffer(0x8893, 0);
+====
+indexed draw counts triangles not indices
+    glDrawElements(4, multiply_int(3, mesh->triangle_count), 0x1405, NULL);
+----
+    glDrawElements(4, mesh->triangle_count, 0x1405, NULL);
+====
+indexed draw uses 16-bit indices
+    glDrawElements(4, multiply_int(3, mesh->triangle_count), 0x1405, NULL);
+----
+    glDrawElements(4, multiply_int(3, mesh->triangle_count), 0x1403, NULL);
+====
+oriented draw drops the turn
+    camera_set_model(position, rotation);
+    camera_scale_model(size, size, size);
+    draw_indexed(slot);
+----
+    camera_set_model(position, NULL);
+    camera_scale_model(size, size, size);
+    draw_indexed(slot);
+====
+indexed draw leaves the model scaled
+    glBindBuffer(0x8892, 0);
+    camera_reset_model();
+}
+----
+    glBindBuffer(0x8892, 0);
+}

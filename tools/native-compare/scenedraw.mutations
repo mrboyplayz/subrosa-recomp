@@ -1,0 +1,9 @@
+draw flagged entries regardless of pass
+if ((entry->flags & 2) && !include_flagged)
+----
+if ((entry->flags & 4) && !include_flagged)
+====
+reverse scene submission order
+&scene_queue[draw_scene_order[i]]
+----
+&scene_queue[draw_scene_order[scene_queue_count - 1 - i]]

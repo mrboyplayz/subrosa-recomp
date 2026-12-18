@@ -1,0 +1,36 @@
+reverse depth clear uses wrong value
+        glClearDepth(0.0);
+----
+        glClearDepth(1.0);
+====
+misread vertex page size
+        const int32_t *vertices = vertex_allocations + 6 * block;
+----
+        const int32_t *vertices = vertex_allocations;
+====
+make the reflection plane upside down
+    const float clip[4] = {0, 1, 0, -height};
+----
+    const float clip[4] = {0, -1, 0, -height};
+====
+source incorrect land mask index offsets
+                                     (const void *const *)(draw_index_offsets_unsigned + start),
+----
+                                     (const void *const *)(draw_index_offsets + start),
+====
+use incorrect back face stencil step
+    glStencilOpSeparate(GL_BACK, GL_KEEP, GL_KEEP, GL_DECR_WRAP);
+----
+    glStencilOpSeparate(GL_BACK, GL_KEEP, GL_KEEP, GL_INCR_WRAP);
+====
+wrong reflection camera clear color
+    attach_and_clear_scene_texture(scene_reflection_texture, 0.375f);
+----
+    attach_and_clear_scene_texture(scene_reflection_texture, 0.5f);
+====
+draw the resolve quad with a swapped winding
+    renderer_batch_vertex3f(-1, 1, 0);
+    renderer_batch_vertex3f(1, 1, 0);
+----
+    renderer_batch_vertex3f(1, 1, 0);
+    renderer_batch_vertex3f(-1, 1, 0);

@@ -1,5 +1,7 @@
 # Engine (clean C)
 
+[Routine inventory](routine-inventory.tsv) and [renderer recovery notes](renderer-recovery.md).
+
 A rewrite of the Sub Rosa client as ordinary, readable C, one routine at a
 time. The goal is the same game exactly: the same data files, the same
 simulation results on every tick, the same OpenGL calls, the same network
@@ -16,9 +18,25 @@ The table records the recovered routines by original address. Recovery is incomp
 
 | File | Contents | Original routines |
 |---|---|---|
+| `scene_world.c`, `scene_queue.h` | World scene queue, palettes, vehicle marks and depth ordering | 0x1400212E0 |
+| `render_scene_motion.c`, `render_scene_motion.h` | Snapshot interpolation and follow camera | 0x1400932D0, 0x14002FA00 |
+| `render_scene_hud.c`, `render_scene_hud.h` | Speech labels and voice indicators | 0x140092370, 0x140092D70 |
+| `render_scene_passes.c`, `render_scene_passes.h` | World frame, reflection and land mask | 0x14011FD00, 0x140094A90, 0x140123190 |
+| `render_world_stream.c`, `render_world_stream.h` | Visible block collection, material buckets and streamed draws | 0x14011CC30, 0x14011E210 |
+| `terrain_geometry.c`, `terrain_geometry.h` | Coarse tile uploads and subdivision selection | 0x1400D00F0, 0x1400D26A0 |
+| `render_debug.c`, `render_debug.h` | Editor grid, selection bounds, roads, spawn markers and world debug geometry | 0x14008D800, 0x14011E9B0 |
+| `render_targets.c`, `render_targets.h` | Framebuffer allocation and Practice map capture | 0x14013D1B0, 0x140124320 |
+| `shader_bindings.c`, `shader_bindings.h` | Shader program setup, sampler assignments and uniform locations | 0x14014B2A0 |
+| `render_generated_text.c`, `render_generated_text.h` | Tile previews, editor and page text, street name textures | 0x14009C040, 0x14009C680, 0x14009CD10, 0x14009D210, 0x14009DA10 |
+| `texture_atlas_pack.c`, `texture_atlas_pack.h` | Atlas image placement and texture coordinates | 0x140068FC0 |
+| `render_texture_arrays.c`, `render_texture_arrays.h` | Painted layers and material texture arrays | 0x1400990A0, 0x140099DD0 |
+| `model_debug_sphere.c`, `model_draw.h` | Indexed debug spheres at seven subdivision levels | 0x14014CBE0 |
+| `character_mesh.c`, `character_mesh.h` | CMC bind pose, skin weights and vertex upload | 0x1400E8580 |
+| `gpu_buffers.c`, `gpu_buffers.h` | Streamed mesh draws, surface mark queue, shadow volumes, page usage and GPU buffer allocation | 0x14011E090, 0x140193FE0, 0x1401941F0, 0x1400C2DB0, 0x14011C950, 0x1400946D0, 0x1400817C0, 0x14011DA50, 0x14011DDB0 |
 | `renderer.c` | 2D drawing: the vertex batch behind lines and shapes, textured and flat rectangles, atlas sprites; the radix sort that orders things back to front | 0x14007D420, 0x14007D230, 0x14007D520, 0x14007D320, 0x14006E0D0, 0x14006E2D0, 0x14006CFF0, 0x14006D660, 0x14006D300, 0x14007D710 |
-| `renderer_state.c`, `renderer_state.h` | the fixed-function render-pass state setups: stencil-notequal, stencil-equal, opaque and shadow-volume depth/stencil state, every GL call the passes issue | 0x1400A6DF0, 0x1400A6E90, 0x1400A6F30, 0x1400A6FB0 |
-| `camera.c` | window letterbox, viewport and scissor from canvas rectangles, 2D/orthographic/perspective setup, view and model matrices and their products | 0x14006C780, 0x14007BB00, 0x14007A2C0, 0x14007A570, 0x14007BE20, 0x14007B990, 0x14007B6F0, 0x14007B7E0 |
+| `renderer_state.c`, `renderer_state.h` | Fixed-function depth, stencil, culling and color-mask state for render passes | 0x1400A6DF0, 0x1400A6E90, 0x1400A6F30, 0x1400A6FB0, 0x140094690, 0x1401386C0 |
+| `renderer_light.c`, `renderer_light.h` | Sky light color and ambient and diffuse light calculations | 0x1400A5890, 0x1400A5D30 |
+| `camera.c` | window letterbox, viewport and scissor from canvas rectangles, 2D/orthographic/perspective and offscreen perspective setup, view and model matrices and their products | 0x14006C780, 0x14007BB00, 0x14007A2C0, 0x14007A570, 0x14007A8C0, 0x14007BE20, 0x14007B990, 0x14007B6F0, 0x14007B7E0 |
 | `math3d.c` | the frame across a direction (shared by bullets and decals), vector normalize and rotation, angle difference, triangle normal, point-to-segment distance, vector-matrix and matrix products, orthographic matrix, rotation of a basis about an axis | 0x14007A240, 0x14007B4D0, 0x14000B5F0, 0x14006EC40, 0x14007ABA0, 0x14007B0F0, 0x140079D60, 0x14007A010, 0x14007AE70, 0x14007A0E0, 0x140079F00, 0x14007B2A0, quaternion product 0x140105930 |
 | `text.c` | text drawing and measuring | 0x14006D930, 0x14006DB90, 0x14006E530, 0x14006F060 |
 | `physics.c`, `physics_bonds.c` | joint preparation, point and joint impulse kernels, bond expiry and removal, contacts against the level and between two bodies | 0x14001C780, 0x14001CBB0, 0x14001BF70, 0x14001FB90, 0x14007F370, 0x140005160, 0x1400052C0 |
@@ -45,7 +63,7 @@ The table records the recovered routines by original address. Recovery is incomp
 | `physics_solve.c` | the bond solver of a tick | 0x14001D080 |
 | `physics_rotation.c` | rotation of a body over a tick (fourth-order Runge-Kutta) | 0x14012B2D0 |
 | `physics_tick.c` | the physics tick: order of its stages, gravity, grid clearing, item voxels and lifetimes | 0x140116210 |
-| `world_grid.c` | insertion into the spatial grid and deduplicated item queries over a voxel box | 0x140037DE0, 0x140038230 |
+| `world_grid.c` | insertion into the spatial grid, a cell's block allocation, and deduplicated item queries over a voxel box | 0x140037DE0, 0x140038130, 0x140038230 |
 | `world_items.c` | tick stage: items follow their bodies; boxes and voxels they occupy; removing an item, detaching it from its parent, taking it out of a human's hand or slot | 0x1400C9D20, 0x14007F970, 0x1400CA9B0, 0x1400CA7C0 |
 | `item_contacts.c`, `item_state.c`, `item.h` | item/item and item/human contacts, cash insertion/removal and valuation, inventory append, item attachment/transfer and link registration, broken block parts becoming items and returning to their origins | 0x1400CA1C0, 0x1400CA430, 0x1400CA740, 0x1400C3AB0, 0x1400C3BA0, 0x1400C3D10, 0x1400C3C90, 0x1400E38A0, 0x1400E35D0, 0x1400CDBD0, 0x1400CDFF0 |
 | `item_physics.c` | item physics for a tick: expiry, held/static bodies, world contacts and settling | 0x1400CE370 |
@@ -56,7 +74,7 @@ The table records the recovered routines by original address. Recovery is incomp
 | `world_street_mesh.c` | the three street meshes (embankments, ground between the rails, track) and their GL upload; the Steam encrypted app ticket staged for the master handshake | 0x140188B80, 0x1401880C0 |
 | `collision.c`, `collision.h` | swept-sphere collision: segment-segment, line-plane, line-triangle, sphere-triangle; sweeps against vehicle hulls and trains (faces and unbroken windows); rays against vehicles (faces, windows, wheels); a hit point's weights in a triangle; face-only sphere sweep | 0x1400D6890, 0x1400779F0, 0x140077FA0, 0x140035690, 0x140035B70, 0x14002D370, 0x140035E50, 0x140037220, 0x1400DFB70, 0x1400DF380 |
 | `collision_mesh.c` | contact between two convex meshes (vehicle type 17 against items), with the original's overlapping frame tables; its parts: mesh transform, point sweep against faces, closest points of two edges, edge side test; point sweep against a placed mesh | 0x140048DA0, 0x14004A480, 0x14004A1D0, 0x14008CEB0, 0x140187410, 0x14004A130 |
-| `collision_placed.c`, `collision_placed.h` | item mesh placement and capsule contacts against its grouped triangles and quads | 0x14011BF40, 0x140033BE0 |
+| `collision_placed.c`, `collision_placed.h` | Item mesh placement, capsule contacts, and closest segment hits against grouped triangles and quads | 0x14011BF40, 0x140033BE0, 0x140033B50, 0x1400DA8E0, 0x1400DA960 |
 | `world_particles.c`, `particle.h` | particles (pieces thrown off vehicles): spawning one with a random spin; the tick's flight, bounce off the level, landing sound and coming to rest in two static lists; the upload and drawing of those lists | 0x14005F150, 0x140158CD0, 0x1401259B0 |
 | `human_ragdoll.c`, `human.h` | the active ragdoll: target poses of a human's joints (the look pose) and the per-tick drive | 0x1400AD030, 0x1400AD2B0 |
 | `human_walk.c` | walking: the ground probe (level and near vehicles), the ground ahead (how level it is, how it rises, the vehicle stood on), the walk point's height, the walk point's move from the player's input (speed by mode, stamina, leans, the pull of a held item of type 28) | 0x1400B91E0, 0x1400AC890, 0x1400B2440, 0x1400B40B0 |
@@ -97,9 +115,9 @@ The table records the recovered routines by original address. Recovery is incomp
 | `roads.c`, `roads.h` | the road records: a random road with both +0x30/+0x34 words at most 3, and queueing a road's links | 0x140130000, 0x14018C250 |
 | `block_chunks.c`, `block_chunks.h` | the sparse 8 x 8 x 8 block chunk table: a block's cell, last matching record wins | 0x1400D5950 |
 | `human_net_fields.c`, `human_net_fields.h` | the human state fields packed into the outgoing packet in the original's order and widths, the last transfer a tail call | 0x14010EE20 |
-| `gl_proc.c`, `gl_proc.h` | the GL module's procedure resolver: the zero-handle early return, the custom hook tried first, and the GetProcAddress fallback with the handle re-read | 0x14009E190 |
+| `gl_proc.c`, `gl_proc.h` | Windows OpenGL module startup, custom procedure hook and GetProcAddress fallback | 0x14009E190, 0x14010E030 |
 | `state_forward.c`, `state_forward.h` | the unsigned short state read the original kept as a forwarding routine | 0x1400A54F0 |
-| `gl_loader.c`, `gl_loader.h` | the OpenGL function loaders, one table per version: a version flag read as a dword gates a list of names, each handed to the resolver and stored in its slot (zero when the driver lacks it), plus the glClipControl loader that returns its argument when the flag is clear | 0x1400E3B90, 0x1400E3BC0, 0x1400E3EE0, 0x1400E3FD0, 0x1400E4030, 0x1400E40E0, 0x1400E4190, 0x1400E42E0, 0x1400E48D0, 0x1400E4950, 0x1400E4EB0, 0x1400E4FC0, 0x1400E5110 |
+| `gl_loader.c`, `gl_loader.h` | OpenGL version and extension discovery and procedure tables through OpenGL 3.3 | 0x140091880, 0x140091BA0, 0x14009E070, 0x1400A6700, 0x1400E3B90, 0x1400E3BC0, 0x1400E3EE0, 0x1400E3FD0, 0x1400E4030, 0x1400E40E0, 0x1400E4190, 0x1400E42E0, 0x1400E48D0, 0x1400E4950, 0x1400E4EB0, 0x1400E4FC0, 0x1400E5110 |
 | `vehicle_hull.c`, `vehicle_hull.h` | the collision hull lists of a vehicle type: an edge appended unless present in either direction, and a face appended with its four links set to -1 | 0x14010C850, 0x14010C900 |
 | `city_names.c`, `city_names.h` | the city name lists matched against four game tables: the last equal entry's index, zero for none | 0x140027690, 0x140027A60, 0x140027B40, 0x140027C20 |
 | `spawn_requests.c`, `spawn_requests.h` | the queue of 1,024 spawn requests: the first free record cleared and filled | 0x14004DA50 |
@@ -114,9 +132,19 @@ The table records the recovered routines by original address. Recovery is incomp
 | `corner_flip.c` | the 4 x 12 corner table turned one step per count with the face tag along its cycle | 0x14001B5C0 |
 | `item_text.c` | a row of an item's text filled from a string, padded with spaces, with a colour per cell | 0x1400C6AB0 |
 | `texture_solid.c`, `texture_solid.h` | a texture record made 1 x 1 in one colour, its old pixels freed | 0x140138590 |
-| `texture_upload.c` | a texture record uploaded: the bind, the four sampler words and one image call per level, freeing the level pointers when asked | 0x14014D3E0 |
+| `texture_upload.c` | World and client texture uploads and CPU mipmap generation | 0x14014D3E0, 0x14007BCB0, 0x14009A370 |
 | `atlas_create.c`, `atlas_create.h` | the first atlas texture: buffer of 0xFF, texture object, clamped linear filtering | 0x14006CA30 |
-| `model_draw.c`, `model_draw.h` | a loaded mesh drawn at a position: the camera's model set and scaled, the matrix uniform, the vertex buffer and attribute setup, the draw, then the model reset to the identity | 0x140125270 |
+| `model_draw.c`, `model_draw.h` | Mesh uploads, GPU skinning, placed meshes, indexed debug meshes and adjacency shadow volumes | 0x140125270, 0x140125670, 0x140125860, 0x140124FE0, 0x14011E730, 0x14004CE30, 0x140022DF0, 0x1401449C0 |
+| `terrain_render.c`, `terrain_render.h` | Terrain tile draws, LOD index grids and base-vertex submission, reflection and polygon-offset state | 0x1400D2B90, 0x140123F80, 0x1401241B0, 0x1400D3190, 0x1400D2C90, 0x1400D22E0 |
+| `renderer_boxes.c`, `renderer_boxes.h` | 24-vertex wireframe boxes from opposite corners, a corner and sizes, or a model transform and half-extents | 0x14007DDF0, 0x14007E010, 0x14008D280, 0x14008D560 |
+| `renderer_shapes.c`, `renderer_shapes.h` | circle outline, filled circle, direction markers, a heading line and wireframe cylinders and capsules | 0x140081DA0, 0x140081F20, 0x140082110, 0x140088000, 0x1400891B0, 0x14007E9D0, 0x14007E2A0 |
+| `renderer_atlas.c`, `renderer_atlas.h` | atlas tile blocks, fixed-cell characters and two-layer bitmap glyphs | 0x140187860, 0x140187A40, 0x140187C70 |
+| `render_display.c`, `render_display.h` | SDL display-mode enumeration, fallback resolution and framebuffer capture | 0x1400E3AB0, 0x1400FB4D0 |
+| `render_frame.c`, `render_frame.h` | Cubemap mip filtering, sky, world geometry, scene draw submission, water, item highlights, shading cubemap and character preview | 0x14001B6A0, 0x1401253C0, 0x140122690, 0x140122CA0, 0x140189E80, 0x1401945F0, 0x140124AF0, 0x140093E60, 0x1400FBA50 |
+| `shader_program.c`, `shader_program.h` | Shader stage compilation and linking, UI draw initialization and client texture names | 0x14004C4E0, 0x140077660, 0x140077710 |
+| `texture_load.c`, `texture_load.h` | Client image decode and upload and world material pair loading | 0x140079840, 0x140079AA0, 0x1400E65F0, 0x1400E7410 |
+| `render_maps.c`, `render_maps.h` | Procedural terrain, reflection, detail and material textures | 0x1400D4360, 0x140099730, 0x14009A5F0 |
+| `net_replication_encode.c` | the distance priority, the fixed and adaptive delta encoders, the peer catch-up | 0x140105BD0, 0x14010E6C0, 0x14010E9B0, 0x140106160 (not wired) |
 | `camera.c` (fixed) | the model from the original's identity rows, the position and the untransposed rotation, and the reset the mesh draw ends with | 0x14007B990, 0x14007B6F0 |
 | `gl.h` | OpenGL entry points with their real prototypes | |
 | `memory.h` | access to the game state shared with `src/client/` | |
@@ -124,7 +152,20 @@ The table records the recovered routines by original address. Recovery is incomp
 
 The engine objects are linked into the client. Restored routines retain
 their original client entry points, including helpers with no current
-exported callers. `renderer_batch_vertex2f` (0x14007D230) still has no wrapper.
+exported callers.
+
+The `renderershapes` native comparison exercises the four 2D shapes, the
+transformed box and the scalar 2D vertex writer (0x14007D230). It compares
+the batch uploads, OpenGL calls and final camera state over 3,000 cases in
+both engine and client-wrapper modes. The HUD circle accumulates the angle
+with a double-precision step, narrowing to float after each segment. The
+standalone circles use the same step rounded to float first.
+
+The `worldrender` suite compares the viewport, scissor and camera matrices
+for both depth modes, shadow-volume uniforms and adjacency draws, and the
+terrain reflection pass through its real 64 tile draws. The `textureupload`
+suite seeds the 0xB0-byte world and 0xA8-byte client texture records
+independently and compares image uploads, mipmap generation and pixel frees.
 
 The rows above added on 2026-10-12/13 were compared against the installed
 Steam build (`cc667f7d…`, see `scripts/client_target.py`) with the rebuilt
@@ -132,6 +173,21 @@ harness in `tools/native-compare/` (`run.py`, `mutate.py`). Earlier rows were
 verified against the export build (`e9500422…`) with the earlier, lost harness;
 of those, 0x1400A56B0, 0x14007A240, 0x14007B4D0, 0x14006EC40, 0x14007ABA0 and
 0x1400C3BA0 have been re-checked against the installed build so far.
+
+### Render-support ports
+
+The [routine inventory](routine-inventory.tsv) maps all 82 entries to their
+original addresses and client wrappers.
+
+| Implementation | Responsibility |
+| --- | --- |
+| `menu_draw.c`, `menu_panels.c` | Widget drawing, overlays, and panels |
+| `menu_screens.c`, `menu_launch.c`, `menu_servers.c`, `menu_options.c` | Main and in-game screens, session setup, and endpoint selection |
+| `hud_debug.c`, `hud_round.c`, `hud_status.c`, `hud_inventory.c`, `scoreboard.c` | HUD, map, diagnostics, and scoreboards |
+| `controller_poll.c`, `pause_input.c` | Controller handling, pause state, and input dispatch |
+| `font_load.c`, `asset_stream.c` | Font loading and asset transfer |
+| `startup_client.c`, `client_bootstrap.c`, `client_loop.c` | Startup, simulation pacing, and frame presentation |
+| `world_assets.c`, `world_load.c`, `game_reset.c` | Graphics setup, world loading, and round reset |
 
 ## Rules
 

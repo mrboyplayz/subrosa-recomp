@@ -6,6 +6,21 @@
 #define MENU_WIDGET_CAPACITY 1024
 
 #pragma pack(push, 4)
+typedef struct MenuPanel {
+    int status, id, parent, unused, order;
+    int reserved[4];
+    float border;
+    int padding[4];
+    float scroll, unused_scroll, limit;
+    char title[256];
+    int hide_title;
+    float outer[4], heading[4], content[4];
+    int tail[4];
+} MenuPanel;
+
+_Static_assert(sizeof(MenuPanel) == 392, "panel stride");
+#define menu_panels (&SR_GLOBAL(MenuPanel, 0x151028198ULL))
+
 typedef struct MenuWidget {
     int32_t status;
     uint32_t id;
@@ -135,6 +150,9 @@ static inline int32_t *menu_grid_slot(uint32_t row, uint32_t column) {
 
 uint32_t menu_allocate_widget(uint32_t id, float x, float y,
                               float width, float height, uint32_t style); /* 0x140070380 */
+unsigned menu_test_popup(const unsigned char *label);
+unsigned menu_end_panel(void);
+void menu_file_dialog(int index, unsigned mode, const char *folder, const char *pattern);
 uint32_t menu_button(const unsigned char *label); /* 0x14006F1F0 */
 uint32_t menu_selectable(const unsigned char *label, int32_t *value, uint32_t option); /* 0x14006F5A0 */
 uint32_t menu_toggle(const unsigned char *label, uint32_t *value); /* 0x140071910 */

@@ -1,6 +1,8 @@
 #include "shared_client.h"
+#include "../engine/collision_placed.h"
 #include "../engine/physics.h"
 #include "../engine/physics_kernels.h"
+#include "../engine/world.h"
 
 //----- (0000000140020000) ----------------------------------------------------
 unsigned int *sub_140020000()
@@ -2432,29 +2434,12 @@ _BOOL8            sub_140033610(float *a1, int *a2, float *a3, float *a4, int a5
 #undef distance
 
 //----- (0000000140033B50) ----------------------------------------------------
-__int64            sub_140033B50(float *a1, __int64 a2, float *a3, float *a4)
+__int64 sub_140033B50(float *hit, __int64 mesh, float *position, float *rotation,
+                       float *from, float *to, float radius)
 {
-  float *from;
-  float *to;
-  __int64 unused_local;
-  /* Stack locals keep their original frame adjacency (see frameify.py). */
-  _Alignas(16) unsigned char sr_frame_140033B50[6272];
-#define placed (*(_BYTE (*)[6144])(void *)(sr_frame_140033B50 + 0)) /* [rsp+10h] */
-#define unused_frame_slot_6144 (*(__int64 (*))(void *)(sr_frame_140033B50 + 6144)) /* [rsp+1810h] */
-#define record_pointer (*(float * (*))(void *)(sr_frame_140033B50 + 6240)) /* [rsp+1870h] */
-#define record_pointer_2 (*(float * (*))(void *)(sr_frame_140033B50 + 6248)) /* [rsp+1878h] */
-#define radius (*(int (*))(void *)(sr_frame_140033B50 + 6256)) /* [rsp+1880h] */
-
-  from = record_pointer;
-  to = record_pointer_2;
-  sr_collision_place_mesh((__int64)placed, a2, a3, a4);
-  return sr_collision_capsule_placed_mesh(a1, a2, (__int64)placed, from, to, radius); /* 0x140033BB6: the result of this call is still in rax at the exit */
+  return collision_capsule_mesh((PlacedMeshHit *)hit, (const PlacedMesh *)(uintptr_t)mesh,
+                                position, rotation, from, to, radius);
 }
-#undef placed
-#undef unused_frame_slot_6144
-#undef record_pointer
-#undef record_pointer_2
-#undef radius
 
 //----- (0000000140034370) ----------------------------------------------------
 _BOOL8            sub_140034370(
@@ -3215,16 +3200,9 @@ _BOOL8            sub_140034AE0(
 #undef saved_weighted_sum_3
 
 //----- (0000000140038130) ----------------------------------------------------
-__int64            sub_140038130(int a1, int a2, int a3, int a4)
+__int64            sr_world_grid_alloc_cell_block(int a1, int a2, int a3, int a4)
 {
-  __int64 integer_sum;
-
-  integer_sum = (int)world_grid_block_count++;
-  *(_DWORD *)(*(_QWORD *)&dword_140404A6C[2 * a1 + 421506981]
-            + 4LL
-            * (int)(a2 + dword_140404A6C[263004 * a1 + 111579650] * (a4 + a3 * dword_140404A6C[263004 * a1 + 111579652]))) = integer_sum;
-  crt_memset((void *)(uintptr_t)(&dword_140404A6C[512 * integer_sum + 421506990]), 0xFFu, 0x800u);
-  return (unsigned int)integer_sum;
+  return (unsigned int)world_grid_alloc_cell_block(a1, a2, a3, a4);
 }
 
 //----- (0000000140038480) ----------------------------------------------------

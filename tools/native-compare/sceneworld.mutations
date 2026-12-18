@@ -1,0 +1,14 @@
+Wrong palette midpoint
+value * 0.0625f + 0.03125f
+----
+value * 0.0625f + 0.0625f
+====
+Shift parked origin
+basis[6 + k] * 1.5f
+----
+basis[6 + k] * 1.0f
+====
+Change stack spacing
+count * 0.0068359375f
+----
+count * 0.005f

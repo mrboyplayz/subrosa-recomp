@@ -1,0 +1,4 @@
+omit rasterizer discard
+    glEnable(GL_RASTERIZER_DISCARD);
+----
+

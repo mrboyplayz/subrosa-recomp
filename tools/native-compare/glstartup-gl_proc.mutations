@@ -1,0 +1,4 @@
+resolve the wrong WGL procedure
+GetProcAddress(module, "wglGetProcAddress")
+----
+GetProcAddress(module, "glGetProcAddress")

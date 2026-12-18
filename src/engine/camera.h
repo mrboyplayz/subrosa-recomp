@@ -35,6 +35,11 @@ typedef struct RendererDisplay {
 #define renderer_canvas_width  SR_GLOBAL(float, 0x1A8BF79C4ULL)
 #define renderer_canvas_height SR_GLOBAL(float, 0x1A8BF79C8ULL)
 
+/* Offscreen render target dimensions and depth convention. */
+#define renderer_target_width  SR_GLOBAL(int32_t, 0x182A7D55CULL)
+#define renderer_target_height SR_GLOBAL(int32_t, 0x182A7D560ULL)
+#define renderer_reverse_depth SR_GLOBAL(uint32_t, 0x151E46194ULL)
+
 /* Fits the letterbox rectangle to the current window size. 0x14006C780 */
 void camera_update_letterbox(void);
 
@@ -52,13 +57,19 @@ typedef struct RendererCamera {
 
 #define renderer_camera (&SR_GLOBAL(RendererCamera, 0x1A724E580ULL))
 
-/* Font table, 0x1519A4060, 14,368 bytes each. Only what the camera layer uses
-   is named so far. */
+/* Font table, 0x1519A4060, 14,368 bytes each. The glyph tables are shared by both font loaders. */
 typedef struct RendererFont {
     int32_t loaded;
     uint32_t texture;
-    uint8_t unknown_8[0x3820 - 8];  /* glyph advances and texture coordinates */
+    uint32_t cursor_texture;
+    int32_t width, height, reserved;
+    uint32_t *pixels;
+    float advance[256];
+    float uv[256][8];
+    float reserved_metrics[256];
+    float box[256][4];
 } RendererFont;
+_Static_assert(sizeof(RendererFont) == 0x3820, "font stride");
 
 #define renderer_fonts        (&SR_GLOBAL(RendererFont, 0x1519A4060ULL))
 #define renderer_current_font SR_GLOBAL(int32_t, 0x1A8BF79C0ULL)
@@ -81,6 +92,11 @@ void camera_begin_orthographic(int x, int y, int width, int height,
    0x14007A570 */
 void camera_begin_perspective(int x, int y, int width, int height,
                               float z_near, float z_far, float tan_half_fov);
+
+/* Sets both viewport and scissor in render-target pixels and respects the
+   target's reverse-depth mode. 0x14007A8C0 */
+void camera_begin_target_perspective(int x, int y, int width, int height,
+                                     float z_near, float z_far, float tan_half_fov);
 
 /* View from eye with the given orientation (a 3x3 rotation, rows are the
    camera's axes); either may be NULL for none. Model becomes identity.

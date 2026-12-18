@@ -1,4 +1,5 @@
 #include "shared_client.h"
+#include "../engine/text.h"
 #include "../engine/menu.h"
 #include "../engine/audio.h"
 #include "../engine/math3d.h"
@@ -62,10 +63,10 @@ float            sr_text_width(int a1, _BYTE *a2, float a3)
 //----- (000000014007C920) ----------------------------------------------------
 _BYTE *sub_14007C920(_BYTE *a1, _BYTE *a2, ...)
 {
-  va_list va;
-
-  va_start(va, a2);
-  sr_text_format(a1, a2, 1024, (__int64)va);
+  va_list args;
+  va_start(args, a2);
+  text_format_buffer((char *)a1, (const char *)a2, (const uint64_t *)args);
+  va_end(args);
   return a1;
 }
 

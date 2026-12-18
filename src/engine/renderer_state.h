@@ -28,4 +28,8 @@ void renderer_opaque_state(void);
    passing. */
 void renderer_shadow_volume_state(void);
 
+void renderer_reset_cull_depth(void); /* 0x140094690 */
+void renderer_set_stencil_faces(unsigned back_test, unsigned front_test, int ref, unsigned mask,
+                                const unsigned back_ops[3], const unsigned front_ops[3]); /* 0x1401386C0 */
+
 #endif

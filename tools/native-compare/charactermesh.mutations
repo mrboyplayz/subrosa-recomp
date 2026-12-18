@@ -1,0 +1,19 @@
+Ignore fourth weight
+vertex->count < 4
+----
+vertex->count < 3
+====
+Change bind pose
+identity[3 + k] * 0.1640625f
+----
+identity[3 + k] * 0.125f
+====
+Wrong UV channel
+out->uv[0] = 18.5f
+----
+out->uv[0] = 17.5f
+====
+Skip slot 23 correction
+slot == 22 || slot == 23
+----
+slot == 22

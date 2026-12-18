@@ -1,4 +1,4 @@
-// NC_WRAPPERS: 140125270
+// NC_WRAPPERS: 140125270 140125670 140125860
 /* Drawing a mesh at a position: the camera's model set and scaled, the matrix
  * uniform, the buffer bind, the attribute setup, the draw, and the tail that
  * puts the model back to the identity and retakes the products. The size is
@@ -24,6 +24,10 @@ static void gl_vertex_attrib_pointer(GLuint i, GLint size, GLenum type, GLboolea
     nc_line("glVertexAttribPointer %u %d %#x %u %d %p", i, size, type, norm, stride, p);
 }
 static void gl_draw_arrays(GLenum mode, GLint first, GLsizei count) { nc_line("glDrawArrays %#x %d %d", mode, first, count); }
+static void gl_draw_elements(GLenum mode, GLsizei count, GLenum type, const void *p)
+{
+    nc_line("glDrawElements %#x %d %#x %p", mode, count, type, p);
+}
 
 /* The slots live in the state region, which the original reads: the stubs are
  * installed after every restore. */
@@ -35,6 +39,7 @@ static void install_gl(void)
     *(void **)slot_glDisableVertexAttribArray = (void *)gl_disable_attrib;
     *(void **)slot_glVertexAttribPointer = (void *)gl_vertex_attrib_pointer;
     *(void **)slot_glDrawArrays = (void *)gl_draw_arrays;
+    *(void **)&flt_140384000[131076] = (void *)gl_draw_elements;
 }
 
 #ifdef NC_NATIVE
@@ -48,6 +53,21 @@ long long sub_140125270(int, unsigned *, unsigned *, long long, float);
 #define draw model_draw_at
 #endif
 
+/* The indexed draws: (position, size, slot) and (position, rotation, size,
+   slot). */
+#ifdef NC_NATIVE
+#define draw_indexed(p, s, k) ((int64_t (*)(const float *, float, int))NC_ADDR(0x140125670))(p, s, k)
+#define draw_oriented(p, r, s, k)     ((int64_t (*)(const float *, const float *, float, int))NC_ADDR(0x140125860))(p, r, s, k)
+#elif defined(NC_CLIENT_WRAPPERS)
+long long sub_140125670(unsigned *, float, int);
+long long sub_140125860(unsigned *, int *, float, int);
+#define draw_indexed(p, s, k) sub_140125670((unsigned *)(p), s, k)
+#define draw_oriented(p, r, s, k) sub_140125860((unsigned *)(p), (int *)(r), s, k)
+#else
+#define draw_indexed model_draw_indexed_at
+#define draw_oriented model_draw_indexed_oriented
+#endif
+
 int main(void)
 {
     nc_map_image();
@@ -56,6 +76,7 @@ int main(void)
     nc_save(model_meshes, sizeof(ModelMesh) * 3);
     nc_save(model_table, 4);
     nc_save(model_buffers, 0x20);
+    nc_save(indexed_meshes, sizeof(IndexedMesh) * 4);
     for (int n = 0; n < nc_cases(2000); n++) {
         nc_seed((uint64_t)n);
         nc_restore();
@@ -75,7 +96,20 @@ int main(void)
         for (int k = 0; k < 9; k++)
             rotation[k] = nc_float(-1, 1);
         float size = nc_float(-4, 4);
-        draw(model, position, rotation, size);
+        for (size_t k = 0; k < sizeof(IndexedMesh) * 4; k++)
+            ((uint8_t *)indexed_meshes)[k] = (uint8_t)nc_rand();
+        int slot = (int)nc_rand_below(4);
+        switch (n % 4) {
+        case 0: case 1:
+            draw(model, position, rotation, size);
+            break;
+        case 2:
+            draw_indexed(nc_chance(15) ? NULL : position, size, slot);
+            break;
+        default:
+            draw_oriented(nc_chance(15) ? NULL : position, nc_chance(15) ? NULL : rotation, size, slot);
+            break;
+        }
         /* NaN payloads may differ (the processor may pass either operand's);
            every NaN hashes the same. */
         uint32_t words[96];

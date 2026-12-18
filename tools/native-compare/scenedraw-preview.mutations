@@ -1,0 +1,9 @@
+Change preview field of view
+1024, 640, 0.125f
+----
+1024, 640, 0.25f
+====
+Change palette sampling
+selection->color_1 + 0.5f
+----
+selection->color_1 + 0.25f

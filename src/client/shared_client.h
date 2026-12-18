@@ -311,7 +311,7 @@ _BOOL8            sub_140033610(float *a1, int *a2, float *a3, float *a4, int a5
 
 _BOOL8            sub_1400337B0(float *a1, __int64 a2, float *a3, float *a4, int a5);
 
-__int64            sub_140033B50(float *a1, __int64 a2, float *a3, float *a4);
+__int64            sub_140033B50(float *a1, __int64 a2, float *a3, float *a4, float *a5, float *a6, float a7);
 
 _BOOL8            sr_collision_capsule_placed_mesh(float *a1, __int64 a2, __int64 a3, float *a4, float *a5, int a6);
 
@@ -335,7 +335,7 @@ void            sub_140037DE0(signed int a1, int a2, unsigned int a3, unsigned i
 
 void sub_140037FE0();
 
-__int64            sub_140038130(int a1, int a2, int a3, int a4);
+__int64            sr_world_grid_alloc_cell_block(int a1, int a2, int a3, int a4);
 
 void            sr_world_grid_query_items(int *a1, int *a2, int *a3);
 
@@ -1459,7 +1459,7 @@ _BOOL8            sub_1400DA300(__int64 a1, int *a2, float *a3, float *a4);
 
 _BOOL8            sub_1400DA580(__int64 a1, __int64 a2, float *a3, float *a4);
 
-__int64            sub_1400DA8E0(__int64 a1, __int64 a2, float *a3, float *a4);
+__int64            sub_1400DA8E0(__int64 a1, __int64 a2, float *a3, float *a4, float *a5, float *a6);
 
 _BOOL8            sub_1400DA960(__int64 a1, __int64 a2, __int64 a3, float *a4, float *a5);
 
@@ -11628,7 +11628,7 @@ _BOOL8            sub_1400337B0(float *a1, __int64 a2, float *a3, float *a4, int
 ;
 
 //----- (0000000140033B50) ----------------------------------------------------
-__int64            sub_140033B50(float *a1, __int64 a2, float *a3, float *a4)
+__int64            sub_140033B50(float *a1, __int64 a2, float *a3, float *a4, float *a5, float *a6, float a7)
 ;
 
 //----- (0000000140033BE0) ----------------------------------------------------
@@ -11722,7 +11722,7 @@ void sub_140037FE0()
 ;
 
 //----- (0000000140038130) ----------------------------------------------------
-__int64            sub_140038130(int a1, int a2, int a3, int a4)
+__int64            sr_world_grid_alloc_cell_block(int a1, int a2, int a3, int a4)
 ;
 
 //----- (0000000140038230) ----------------------------------------------------
@@ -14327,7 +14327,7 @@ _BOOL8            sub_1400DA580(__int64 a1, __int64 a2, float *a3, float *a4)
 ;
 
 //----- (00000001400DA8E0) ----------------------------------------------------
-__int64            sub_1400DA8E0(__int64 a1, __int64 a2, float *a3, float *a4)
+__int64            sub_1400DA8E0(__int64 a1, __int64 a2, float *a3, float *a4, float *a5, float *a6)
 ;
 
 //----- (00000001400DA960) ----------------------------------------------------

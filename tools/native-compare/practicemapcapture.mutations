@@ -1,0 +1,9 @@
+Shift map center
+practice_map_origin[0] + 1024.0f
+----
+practice_map_origin[0] + 512.0f
+====
+Wrong clear alpha
+glClearColor(0.0f, 0.0f, 0.0f, 1.0f)
+----
+glClearColor(0.0f, 0.0f, 0.0f, 0.0f)

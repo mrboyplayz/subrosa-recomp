@@ -1,0 +1,9 @@
+Offset root
+pose[6 + k] * 0.125f
+----
+pose[6 + k] * 0.25f
+====
+Change joint adjustment
+delta -= 0.09375f
+----
+delta -= 0.125f

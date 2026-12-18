@@ -1,0 +1,78 @@
+page count read from the target word
+    int32_t limit = subtract_int(first->page_count, 1);
+----
+    int32_t limit = subtract_int(first->target, 1);
+====
+page search accepts a full page
+    if (add_int(page->used_bytes, size) < first->stride
+----
+    if (add_int(page->used_bytes, size) <= first->stride
+====
+entry gets size in its offset field
+    entry->offset = page->used_bytes;
+----
+    entry->offset = size;
+====
+entry records the page not the mesh
+    entry->mesh = mesh;
+----
+    entry->mesh = page_index;
+====
+allocation stores the page as its entry
+    allocation->entry = page->used_entries;
+----
+    allocation->entry = page_index;
+====
+release drops the page count bound
+    if (page_index < 0 || page_index >= subtract_int(first->page_count, 1)
+----
+    if (page_index < 0
+====
+release does not decrement used entries
+    page->used_entries = subtract_int(page->used_entries, 1);
+----
+    (void)0;
+====
+compaction uses the next entry's mesh
+    gpu_allocation(channel, next->mesh).entry = i;
+----
+    gpu_allocation(channel, mesh).entry = i;
+====
+draw reads the wrong enabled flag
+        if (mesh_words[780]) {
+----
+        if (mesh_words[779]) {
+====
+draw uses four index components
+        glDrawElements(12, multiply_int(6, gpu_mesh_triangles(mesh)),
+----
+        glDrawElements(12, multiply_int(4, gpu_mesh_triangles(mesh)),
+====
+vertex offset omits the page base
+        (const void *)(intptr_t)(int64_t)add_int(entry->offset, multiply_int(vertex.page, gpu_page(0, 0).stride)));
+----
+        (const void *)(intptr_t)(int64_t)entry->offset);
+====
+element offset omits the entry offset
+                                                           element->offset));
+----
+                                                           0));
+====
+upload takes the target from the allocated page
+        glBufferSubData(first->target,
+----
+        glBufferSubData(page->target,
+====
+batched compaction takes the target from the released page
+        glCopyBufferSubData(first->target, GPU_SCRATCH_TARGET,
+                            (GLintptr)(int64_t)add_int(multiply_int(page_index, stride), source), 0, bytes);
+----
+        glCopyBufferSubData(page->target, GPU_SCRATCH_TARGET,
+                            (GLintptr)(int64_t)add_int(multiply_int(page_index, stride), source), 0, bytes);
+====
+per-entry compaction takes the target from the released page
+            glCopyBufferSubData(first->target, GPU_SCRATCH_TARGET,
+                                (GLintptr)(int64_t)add_int(base, next->offset), 0, next->size);
+----
+            glCopyBufferSubData(page->target, GPU_SCRATCH_TARGET,
+                                (GLintptr)(int64_t)add_int(base, next->offset), 0, next->size);

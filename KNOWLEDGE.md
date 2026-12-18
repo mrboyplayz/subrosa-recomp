@@ -195,5 +195,21 @@ Nobody trusts "looks right". A routine is done when:
   Nothing from that batch is in the tree. If a routine from it is wanted,
   re-port it through the gate above rather than resurrecting the branch.
 
+- **Known-open suite failures on master (2026-11-19), not caused by any batch:**
+  `audiomixer1`, `cosblend` (native crashes), `costest` (CRT vs mingw cos edge),
+  `rotencode` (uses undeclared `dword_140301DCC..DF4`). Each fails the same on
+  a clean checkout. `adaptivevalue` failed to build once and passed on retry.
+- `run.py` stops at the first suite that fails to build. To run the whole
+  directory, call it once per suite.
+
 ## Where we are
-Progress lives in `scripts/progress.py` (currently **332 / 1,119** game routines restored). The 3,110 runtime/stb routines stay as decompiled C — they are not the work. The root README progress image is recomputed by `.github/workflows/progress.yml` after every merge to master.
+Progress lives in `scripts/progress.py` (currently **573 / 1,119** game routines restored in this checkout). The 3,110 runtime/stb routines stay as decompiled C — they are not the work. The root README progress image is recomputed by `.github/workflows/progress.yml` after every merge to master.
+
+The placed-mesh recovery adds the capsule sweep at `0x140033B50` and the segment traces at `0x1400DA8E0` and `0x1400DA960`. The two placement entry points take both endpoints on the stack. The capsule entry point also takes a stack-passed float radius. The original segment trace keeps the closest fraction, shares a normal between both halves of a quad, and sets only the fraction to 1 on a miss. The port keeps the 512-point scratch capacity used by the original placement entry points.
+
+The `placedtrace` suite matched across 1,000 cases in direct engine and client wrapper mode (output SHA-256 prefix `b389fb49716cfc72`). It detected all five mutations. The `lineplane`, `segmentplane`, `polygon` and `terrainray` suites also matched across 1,000 cases each. The full and quick builds had identical `.text` sections. Three full-build launches entered Practice on `test2`. Their game logs recorded at least 40 seconds of rising completed physics ticks per run and zero exceptions.
+
+The [routine inventory](src/engine/routine-inventory.tsv) lists every game address and its current implementation status.
+All 162 renderer routines and all 82 render-support routines now call engine implementations. The [renderer recovery notes](src/engine/renderer-recovery.md) record the ports and their comparison results.
+
+The profile directory routines at 0x1400E5EB0 and 0x14012C450 now live in client_bootstrap.c. The profiledirs suite records directory and formatting calls with stubs. Direct and wrapper runs matched the original for 2,000 cases per routine (608f4d08df155d83). All four mutations were detected. The clientbootstrap comparison and module checks passed. Full and quick builds had identical .text sections. Practice on test2 advanced beyond 2,500 physics ticks on launches 1, 2 and 4. Launch 3 stopped logging at 22 seconds and 900 ticks for an unknown reason. No launch logged an exception.

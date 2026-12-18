@@ -1,0 +1,25 @@
+put both rings on the same end
+point[0] = cap ? half_height : -half_height;
+----
+point[0] = half_height;
+====
+skip the cap diameter line
+        point[2] = radius;
+        renderer_batch_vertex3fv(point);
+----
+        point[2] = radius;
+====
+double the ring angular step
+angle += 0x1.921fb6p-3f;
+----
+angle += 0x1.921fb6p-2f;
+====
+skip the last connection
+int i = 0; i < 16; i++
+----
+int i = 0; i < 15; i++
+====
+leave the model transform installed
+    camera_reset_model();
+----
+

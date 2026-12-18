@@ -1,0 +1,24 @@
+include mode 512
+if (mode < 512)
+----
+if (mode <= 512)
+====
+stop on a zero-height match
+if (height != 0)
+----
+if (height == 0)
+====
+use refresh rate as height
+int height = mode_info.height;
+----
+int height = mode_info.refresh_rate;
+====
+append a wrong fallback height
+display_modes[3 * records + 1] = 640;
+----
+display_modes[3 * records + 1] = 480;
+====
+preserve the first match height
+record[1] = height;
+----
+record[1] = record[1];

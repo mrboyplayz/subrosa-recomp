@@ -1,0 +1,14 @@
+draw the main sky at the cubemap depth
+out[2] = -0x1.ffff8p+13f;
+----
+out[2] = 0.0f;
+====
+reverse the sky face basis offset
+- rotation[6 + axis];
+----
++ rotation[6 + axis];
+====
+use the base mesh stride for the detail mesh
+world_vertex_attributes(multiply_int(4, world_vertex_data[4]), mode);
+----
+world_vertex_attributes(multiply_int(4, world_vertex_data[0]), mode);

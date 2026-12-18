@@ -42,7 +42,7 @@ void renderer_batch_vertex3f(float x, float y, float z)
     batch_finish_vertex(vertex);
 }
 
-void renderer_batch_vertex2f(float x, float y)
+uint32_t renderer_batch_vertex2f(float x, float y)
 {
     float *vertex = batch_next_vertex(RENDERER_BATCH_CAPACITY);
 
@@ -50,6 +50,7 @@ void renderer_batch_vertex2f(float x, float y)
     vertex[1] = y;
     vertex[2] = 0.0f;
     batch_finish_vertex(vertex);
+    return (uint32_t)(vertex - renderer_batch->vertex_data);
 }
 
 void renderer_batch_vertex3fv(const float *position)

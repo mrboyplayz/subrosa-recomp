@@ -1,0 +1,24 @@
+drop the first active slot
+int item_index = 0;
+----
+int item_index = 1;
+====
+reject the last slot
+item_index < WORLD_ITEM_CAPACITY;
+----
+item_index < WORLD_ITEM_CAPACITY - 1;
+====
+shrink the additive scale
+(float)ticks * 0.015625f
+----
+(float)ticks * 0.0078125f
+====
+extend the wrong indexed tip
+local_z *= vertex == 1
+----
+local_z *= vertex == 2
+====
+leave additive blending enabled
+glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+----
+glBlendFunc(GL_SRC_ALPHA, GL_ONE);

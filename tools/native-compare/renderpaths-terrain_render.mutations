@@ -1,0 +1,11 @@
+reverse the last triangle in each grid cell
+                *out++ = below + 1;
+                *out++ = below;
+----
+                *out++ = below;
+                *out++ = below + 1;
+====
+change section stride
+multiply_int(4, level[0])
+----
+multiply_int(8, level[0])

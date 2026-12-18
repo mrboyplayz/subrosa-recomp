@@ -1,0 +1,30 @@
+exclude the last reflection pixel
+(uint32_t)(x - 256) <= 0xBF
+----
+(uint32_t)(x - 256) < 0xBF
+====
+drop the row seed
+row_seed += 57;
+----
+row_seed += 1;
+====
+shift the detail alpha cutoff
+if (noise > 0.25f)
+----
+if (noise > 0.5f)
+====
+use the wrong byte order
+if (render_map_channel_order)
+----
+if (!render_map_channel_order)
+====
+always build mipmaps
+    if (mipmaps)
+        sub_14009A370(texture);
+----
+    sub_14009A370(texture);
+====
+retain pixels after upload
+texture_upload(texture, 1);
+----
+texture_upload(texture, 0);

@@ -69,3 +69,24 @@ void renderer_shadow_volume_state(void)
     glStencilMaskSeparate(GL_FRONT, 0xFFFFFFFFu);
     glStencilOpSeparate(GL_FRONT, GL_KEEP, GL_KEEP, GL_INCR_WRAP);
 }
+
+/* 0x140094690. Toggle culling and the depth test back on in driver order. */
+void renderer_reset_cull_depth(void)
+{
+    glDisable(GL_CULL_FACE);
+    glDisable(GL_DEPTH_TEST);
+    glEnable(GL_CULL_FACE);
+    glEnable(GL_DEPTH_TEST);
+}
+
+/* 0x1401386C0. Apply stencil state to the back face before the front face. */
+void renderer_set_stencil_faces(unsigned back_test, unsigned front_test, int ref, unsigned mask,
+                                const unsigned back_ops[3], const unsigned front_ops[3])
+{
+    glStencilFuncSeparate(GL_BACK, back_test, ref, mask);
+    glStencilMaskSeparate(GL_BACK, 0xFFFFFFFFu);
+    glStencilOpSeparate(GL_BACK, back_ops[0], back_ops[1], back_ops[2]);
+    glStencilFuncSeparate(GL_FRONT, front_test, ref, mask);
+    glStencilMaskSeparate(GL_FRONT, 0xFFFFFFFFu);
+    glStencilOpSeparate(GL_FRONT, front_ops[0], front_ops[1], front_ops[2]);
+}

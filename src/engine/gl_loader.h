@@ -5,6 +5,7 @@
  * function the driver lacks. The slots are the ones the game calls through. */
 #ifndef SR_ENGINE_GL_LOADER_H
 #define SR_ENGINE_GL_LOADER_H
+#include <stdint.h>
 
 /* What the loaders are given: the original passes it in rcx and calls it
  * with a function name. */
@@ -26,4 +27,9 @@ void gl_load_3_3(GlResolver resolve); /* OpenGL 3.3: 58 functions, 0x1400E5110 *
 /* glClipControl alone, behind its own flag. Returns the resolver itself when
  * the flag is clear, as the original leaves rcx in rax. 0x1400E3B90 */
 long long gl_load_clip_control(GlResolver resolve);
+uint32_t gl_read_version(void);             /* 0x140091880 */
+int gl_read_extensions(void);               /* 0x14009E070 */
+int gl_find_clip_control(void);             /* 0x140091BA0 */
+int gl_initialize(GlResolver resolve);      /* 0x1400A6700 */
+
 #endif

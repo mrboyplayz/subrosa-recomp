@@ -1,0 +1,14 @@
+Wrong index count
+multiply_int(draw->triangles, 3)
+----
+multiply_int(draw->triangles, 2)
+====
+Wrong first element
+multiply_int(draw->first_triangle, 3)
+----
+multiply_int(draw->first_triangle, 1)
+====
+Wrong vertex stride
+vertex_bytes / WORLD_STREAM_VERTEX_BYTES
+----
+vertex_bytes / 32

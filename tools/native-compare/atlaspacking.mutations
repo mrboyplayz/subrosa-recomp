@@ -1,0 +1,24 @@
+Remove the atlas capacity check
+    if (atlas->count >= ATLAS_IMAGE_CAPACITY || !texture_read_client_pixels(path))
+----
+    if (!texture_read_client_pixels(path) || atlas->count >= ATLAS_IMAGE_CAPACITY)
+====
+Ignore the leftmost occupied column
+            int32_t column = x;
+----
+            int32_t column = x + 1;
+====
+Reject the last fitting vertical position
+    for (int32_t y = 0; y <= atlas_height - height; ++y) {
+----
+    for (int32_t y = 0; y < atlas_height - height; ++y) {
+====
+Use the whole padded image for texture coordinates
+            float left = (float)(x + 1) / (float)atlas_width;
+----
+            float left = (float)x / (float)atlas_width;
+====
+Use opaque padding
+                    uint32_t pixel = 0;
+----
+                    uint32_t pixel = UINT32_MAX;

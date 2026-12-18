@@ -1,0 +1,9 @@
+Move icon
+position[1] + 1.125f
+----
+position[1] + 1.0f
+====
+Wrong opacity
+level * 0.75f
+----
+level * 0.25f

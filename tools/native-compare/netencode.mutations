@@ -1,0 +1,47 @@
+out-of-range deltas take the 9-bit form
+    if (!use_delta || ((uint32_t)(delta + 8) > 0xF && (uint32_t)(delta + 256) > 0x1FF)) {
+----
+    if (!use_delta) {
+====
+the 4-bit range loses its top value
+    if ((uint32_t)(delta + 8) <= 0xF) {
+----
+    if ((uint32_t)(delta + 8) < 0xF) {
+====
+the 9-bit delta is cut to 8 bits
+        result = inline_write_bits(delta & 0x1FFu, 9);
+----
+        result = inline_write_bits(delta & 0xFFu, 8);
+====
+the priority exponent drops to 1.5
+    double raised = pow((double)distance, 1.75);
+----
+    double raised = pow((double)distance, 1.5);
+====
+the priority truncates through int64
+    return (unsigned int)truncate_float(inverse * 256.0f);
+----
+    return (unsigned int)(int64_t)(inverse * 256.0f);
+====
+the zero delta is sent in full
+        if (net_replication_delta_markers && scratch == 0)
+----
+        if (net_replication_delta_markers && scratch == 1)
+====
+the small range test is inclusive at the top
+            && (int32_t)scratch < net_replication_small_delta_half)
+----
+            && (int32_t)scratch <= net_replication_small_delta_half)
+====
+the medium code skips its 0 bit
+        net_write_bits(&one, 1);
+        net_write_bits(&zero, 1);
+        bits = net_replication_medium_delta_bits;
+----
+        net_write_bits(&one, 1);
+        bits = net_replication_medium_delta_bits;
+====
+the full form sends the delta, not the field
+        source = field;
+----
+        source = &scratch;

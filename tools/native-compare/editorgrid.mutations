@@ -1,0 +1,19 @@
+Move grid origin
+center - 64 - horizontal
+----
+center - 63 - horizontal
+====
+Shrink selection
+corner, 4.25f
+----
+corner, 4.0f
+====
+Wrong lane spacing
+p[0] += 4*x
+----
+p[0] += 2*x
+====
+Change spawn heading
+basis + 3, spawn[3]
+----
+basis + 3, -spawn[3]

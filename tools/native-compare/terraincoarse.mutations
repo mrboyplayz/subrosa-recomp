@@ -1,0 +1,29 @@
+About-face tile buffer name
+    glBindBuffer(GL_ARRAY_BUFFER, model_buffers[2 * (int64_t)terrain_tile_vertex_slots[index]]);
+----
+    glBindBuffer(GL_ARRAY_BUFFER, model_buffers[2 * (int64_t)terrain_tile_vertex_slots[index] + 1]);
+====
+Do not lower the reflection skirt
+                height -= 16.0f;
+----
+                height -= 0.0f;
+====
+Wrong normal z direction
+            float dz = back - front;
+----
+            float dz = front - back;
+====
+Use static buffer storage
+                 terrain_tile_vertex_scratch, GL_DYNAMIC_DRAW);
+----
+                 terrain_tile_vertex_scratch, GL_STATIC_DRAW);
+====
+Sample the wrong tile grid row
+    return terrain_geometry_tiles[tile_x + 8 * tile_z].heights[local_x + TERRAIN_GRID_STRIDE * local_z];
+----
+    return terrain_geometry_tiles[tile_x + 8 * tile_z].heights[local_x + TERRAIN_TILE_SIZE * local_z];
+====
+Retain NaN normals
+            if (is_zero_or_nan_quiet(length)) {
+----
+            if (length == 0.0f) {
